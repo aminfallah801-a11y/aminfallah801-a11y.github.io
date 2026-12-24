@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Prospect 1 • Review (L1–3) &amp; Photo Dictionary | Amin Fallah</title>
+<style>
+:root {
+  --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F1F5F9;
+  --text: #0F172A; --text-muted: #475569; --text-soft: #64748B; --border: #E2E8F0;
+  --accent: #4F46E5; --accent-hover: #4338CA; --accent-soft: #EEF2FF;
+  --teal: #0D9488; --teal-dark: #0F766E; --teal-soft: #F0FDFA;
+  --emerald: #10B981; --emerald-dark: #059669; --emerald-soft: #ECFDF5;
+  --amber: #F59E0B; --amber-dark: #D97706; --amber-soft: #FFFBEB;
+  --rose: #F43F5E; --rose-dark: #E11D48; --rose-soft: #FFF1F2;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+  --radius: 16px; --radius-lg: 20px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  --bg: #0F172A; --surface: #1E293B; --surface-2: #0B1120;
+  --text: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B; --border: #334155;
+  --accent: #818CF8; --accent-hover: #6366F1; --accent-soft: rgba(129, 140, 248, 0.16);
+  --teal: #2DD4BF; --teal-dark: #14B8A6; --teal-soft: rgba(45, 212, 191, 0.14);
+  --emerald: #34D399; --emerald-dark: #10B981; --emerald-soft: rgba(16, 185, 129, 0.15);
+  --amber: #FBBF24; --amber-dark: #F59E0B; --amber-soft: rgba(245, 158, 11, 0.15);
+  --rose: #FB7185; --rose-dark: #F43F5E; --rose-soft: rgba(244, 63, 94, 0.15);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3); --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.5);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg); color: var(--text); min-height: 100vh;
+  display: flex; flex-direction: column; line-height: 1.65;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.ltr { direction: ltr; text-align: left; unicode-bidi: isolate; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.rtl { direction: rtl; text-align: right; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", sans-serif; }
+.en-bdi {
+  direction: ltr; unicode-bidi: isolate; display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 700; color: var(--accent); background: var(--accent-soft);
+  padding: 0 6px; border-radius: 6px; margin: 0 2px;
+}
+button, input, select { font-family: inherit; color: inherit; touch-action: manipulation; }
+button { cursor: pointer; border: none; background: none; }
+.card, .grid-2 > *, .grid-3 > *, .container, .header-inner { min-width: 0; }
+
+/* Animations */
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes gentleShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-3px)} }
+@keyframes softGlow { 0%{box-shadow:0 0 0 0 rgba(16,185,129,0.45)} 100%{box-shadow:0 0 0 12px rgba(16,185,129,0)} }
+@keyframes speakPulse { 0%{box-shadow:0 0 0 0 rgba(79,70,229,0.45)} 70%{box-shadow:0 0 0 8px rgba(79,70,229,0)} 100%{box-shadow:0 0 0 0 rgba(79,70,229,0)} }
+@keyframes confettiFall { 0%{transform:translateY(0) rotate(0deg);opacity:0.95} 100%{transform:translateY(102vh) rotate(540deg);opacity:0} }
+.shake { animation: gentleShake 0.36s var(--ease); }
+.glow-ok { animation: softGlow 0.55s var(--ease); }
+.speaking { animation: speakPulse 0.9s infinite; border-color: var(--accent) !important; color: var(--accent) !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Header */
+.app-header {
+  position: sticky; top: 0; z-index: 800;
+  background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="dark"] .app-header { background: rgba(15, 23, 42, 0.88); }
+.header-inner { max-width: 1160px; margin: 0 auto; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--teal)); color: #fff;
+  font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.brand-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.brand-title { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-credit { font-size: 11px; font-weight: 600; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-cluster { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.h-pill, .h-star, .h-icon {
+  min-height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  font-size: 12.5px; font-weight: 700; transition: transform 0.14s var(--ease), background 0.18s, border-color 0.18s;
+}
+.h-pill { padding: 6px 12px; }
+.h-pill:hover, .h-icon:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.h-pill:active, .h-icon:active { transform: scale(0.96); }
+.h-star { padding: 6px 11px; background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.3); color: var(--amber-dark); font-weight: 800; }
+[data-theme="dark"] .h-star { color: var(--amber); }
+.h-star.pop { transform: scale(1.12); }
+.h-icon { width: 44px; font-size: 16px; }
+@media (max-width: 520px) {
+  .header-inner { padding: 6px 10px; gap: 6px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 11.5px; }
+  .brand-title { font-size: 12.5px; }
+  .h-pill, .h-star { padding: 5px 9px; font-size: 11.5px; }
+}
+
+/* Student Bar */
+.student-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 14px; }
+.student-bar-inner { max-width: 1160px; margin: 0 auto; }
+.student-form {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 14px;
+}
+.student-input {
+  min-height: 44px; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--surface); font-size: 16px; font-weight: 600; outline: none; flex: 1; min-width: 165px;
+}
+.student-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.student-input.invalid { border-color: var(--rose); background: var(--rose-soft); }
+.name-warn { width: 100%; font-size: 12px; font-weight: 700; color: var(--rose-dark); background: var(--rose-soft); padding: 7px 11px; border-radius: 10px; display: none; }
+[data-theme="dark"] .name-warn { color: var(--rose); }
+.name-warn.show { display: block; }
+.student-pill-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border);
+}
+@media (max-width: 540px) {
+  .student-form { flex-direction: column; align-items: stretch; }
+  .student-input { width: 100%; max-width: 100% !important; }
+  .student-form .btn { width: 100%; }
+  .student-pill-bar { border-radius: 14px; }
+}
+
+/* Navigation */
+.main-nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-grid { max-width: 1160px; margin: 0 auto; padding: 8px 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.nav-tab {
+  min-height: 46px; padding: 8px 10px; border-radius: 12px; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 700;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+.nav-tab:hover { background: var(--surface-2); color: var(--text); }
+.nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+.nav-ic { font-size: 16px; line-height: 1; }
+.nav-lbl { white-space: nowrap; }
+@media (max-width: 768px) {
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .main-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 900; border-bottom: none;
+    border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-bottom: env(safe-area-inset-bottom);
+  }
+  [data-theme="dark"] .main-nav { background: rgba(15, 23, 42, 0.94); }
+  .nav-grid { padding: 6px 6px 8px; gap: 4px; }
+  .nav-tab { flex-direction: column; min-height: 52px; padding: 5px 2px; gap: 2px; }
+  .nav-ic { font-size: 18px; }
+  .nav-lbl { font-size: 10.5px; }
+}
+
+/* Common Layout & UI */
+.container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px 14px 32px; flex: 1; }
+.tab-panel, .sub-panel { display: none; }
+.tab-panel.active, .sub-panel.active { display: block; animation: fadeSlideUp 0.3s var(--ease); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); margin-bottom: 18px; }
+.card-title { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
+.badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+.badge-amber { background: var(--amber-soft); color: var(--amber-dark); }
+.badge-rose { background: var(--rose-soft); color: var(--rose-dark); }
+[data-theme="dark"] .badge-teal { color: var(--teal); } [data-theme="dark"] .badge-emerald { color: var(--emerald); }
+[data-theme="dark"] .badge-amber { color: var(--amber); } [data-theme="dark"] .badge-rose { color: var(--rose); }
+
+.btn {
+  min-height: 44px; padding: 9px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  transition: transform 0.14s var(--ease), background 0.18s, border-color 0.18s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.btn-emerald:hover:not(:disabled) { background: var(--emerald-dark); border-color: var(--emerald-dark); color: #fff; }
+.btn-rose { background: var(--rose); border-color: var(--rose); color: #fff; }
+.btn-sm { min-height: 44px; padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+
+.input-field { width: 100%; min-height: 46px; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: 16px; font-weight: 600; outline: none; }
+.input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+@media (max-width: 680px) {
+  .pill-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .pill-row::-webkit-scrollbar { display: none; }
+}
+.pill {
+  min-height: 44px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+  transition: all 0.18s var(--ease);
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.progress-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.4s var(--ease); }
+
+/* Textbook Practice Boxes */
+.tb-box { direction: ltr; text-align: left; unicode-bidi: isolate; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: var(--surface); }
+.tb-head { padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tb-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+.tb-sub { font-size: 12px; color: var(--text-muted); }
+.tb-head-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tb-cols { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; padding: 8px 16px; background: var(--surface-2); font-size: 11px; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.tb-row { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+.tb-ans { color: var(--accent); font-weight: 700; }
+.tb-btns { display: flex; gap: 6px; }
+.tb-fa { direction: rtl; text-align: right; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", sans-serif; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+.tb-box.hide-fa .tb-fa { display: none; }
+@media (max-width: 640px) {
+  .tb-cols { display: none; }
+  .tb-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 14px; }
+  .tb-ans { padding-left: 10px; border-left: 2px solid var(--accent); }
+}
+
+.teacher-note {
+  direction: rtl; text-align: right; unicode-bidi: isolate;
+  background: var(--bg); border: 1px solid var(--border); border-right: 3px solid var(--accent);
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.9;
+}
+.teacher-note-title { font-weight: 800; color: var(--accent); margin-bottom: 8px; font-size: 14.5px; }
+.gram-list { display: flex; flex-direction: column; gap: 8px; }
+.gram-item { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 13px; line-height: 1.85; }
+.teen-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; direction: ltr; }
+
+.drill-box { border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); padding: 16px; margin-top: 6px; }
+.drill-item { border: 1px solid var(--border); border-radius: 13px; background: var(--bg); padding: 12px 14px; margin-bottom: 10px; }
+.drill-item:last-child { margin-bottom: 0; }
+.drill-sent { direction: ltr; text-align: left; font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+.drill-blank { display: inline-block; min-width: 64px; padding: 0 8px; border-bottom: 2px dashed var(--accent); color: var(--accent); text-align: center; font-weight: 800; }
+.drill-blank.ok { border-bottom-style: solid; border-color: var(--emerald); color: var(--emerald-dark); }
+.drill-opts { display: flex; flex-wrap: wrap; gap: 7px; direction: ltr; }
+.drill-fb { margin-top: 8px; font-size: 12.5px; font-weight: 700; display: none; }
+.drill-fb.show { display: block; }
+
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; direction: ltr; margin-bottom: 14px; }
+.styled-table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 13.5px; direction: ltr; text-align: left; }
+.styled-table th, .styled-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+.styled-table th { background: var(--bg); font-weight: 700; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+.trap-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+
+/* Sentence Builder */
+.chip-group { margin-bottom: 14px; }
+.chip-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; direction: ltr; }
+.chip { min-height: 44px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; font-weight: 600; transition: all 0.16s var(--ease); }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lab-stage { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 14px; }
+.lab-dialogue { direction: ltr; text-align: left; display: flex; flex-direction: column; gap: 7px; font-size: 15.5px; font-weight: 700; margin-bottom: 12px; }
+.lab-fa { direction: rtl; text-align: right; font-size: 13.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+
+/* Photo Dictionary */
+.dict-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .dict-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .dict-grid { grid-template-columns: 1fr; } }
+.flip-card { perspective: 1000px; height: 224px; cursor: pointer; user-select: none; touch-action: manipulation; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.55s var(--ease); transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.flip-front { background: var(--surface); }
+.flip-card.learned .flip-front { border-color: var(--emerald); }
+.flip-back { transform: rotateY(180deg); background: var(--accent); color: #fff; border-color: var(--accent); }
+.vc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.vc-center { text-align: center; margin: auto 0; }
+.vc-vis { font-size: 32px; font-weight: 800; line-height: 1.1; margin-bottom: 6px; color: var(--accent); }
+.vc-word { font-size: 17.5px; font-weight: 800; direction: ltr; }
+.vc-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; direction: ltr; }
+.vc-fa { font-size: 18px; font-weight: 800; text-align: center; }
+.spell-banner { background: var(--surface); border: 1px solid var(--accent); border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.spell-banner.show { display: flex; }
+.letter-tiles { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; direction: ltr; }
+.letter-tile { min-width: 30px; height: 34px; padding: 0 6px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+.letter-tile.active { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.14); }
+
+/* Practice, Exam, Games & Report Cards */
+.lvl-card {
+  min-height: 88px; padding: 15px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+  text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; transition: all 0.16s var(--ease);
+}
+.lvl-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.lvl-card.active-easy { border-color: var(--emerald); background: var(--emerald-soft); }
+.lvl-card.active-normal { border-color: var(--amber); background: var(--amber-soft); }
+.lvl-card.active-hard { border-color: var(--rose); background: var(--rose-soft); }
+.q-box { direction: ltr; text-align: left; font-size: 16px; font-weight: 700; padding: 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 10px; }
+.q-helper { direction: rtl; text-align: right; font-size: 13px; font-weight: 600; color: var(--text-muted); background: var(--accent-soft); border-right: 3px solid var(--accent); padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; }
+.opt-btn { width: 100%; min-height: 48px; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); direction: ltr; text-align: left; font-size: 14.5px; font-weight: 600; transition: all 0.14s var(--ease); }
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-dark); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-dark); font-weight: 700; }
+.scramble-zone { direction: ltr; min-height: 58px; padding: 12px; border-radius: 14px; border: 1.5px dashed var(--accent); background: var(--bg); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.w-chip { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 700; direction: ltr; }
+.w-chip.picked { background: var(--accent); border-color: var(--accent); color: #fff; }
+.exam-pills { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; direction: ltr; }
+@media (max-width: 600px) { .exam-pills { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.epill { min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.epill.answered { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); }
+.epill.current { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bee-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0; direction: ltr; }
+.bee-slot { width: 38px; height: 44px; border-radius: 10px; border: 1.5px dashed var(--border); background: var(--bg); font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+.bee-slot.filled { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.bee-slot.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-dark); }
+
+/* Report Card + SVG Ring */
+.report-card { max-width: 560px; margin: 0 auto 16px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); direction: rtl; text-align: right; animation: fadeSlideUp 0.35s var(--ease); }
+.report-top { background: linear-gradient(135deg, var(--accent), var(--teal)); color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.report-body { padding: 16px 18px; }
+.report-stu { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; }
+.report-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+.ring-wrap { position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ring-svg { transform: rotate(-90deg); width: 96px; height: 96px; }
+.ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 8; }
+.ring-fg { fill: none; stroke: var(--emerald); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.85s var(--ease); }
+.ring-pct { position: absolute; font-size: 18px; font-weight: 800; color: var(--text); direction: ltr; }
+.report-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: 1; min-width: 200px; }
+.r-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
+.r-stat-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.r-stat-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+.report-foot { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+
+.modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; }
+.modal-overlay.open { display: flex; }
+.modal-box { width: 100%; max-width: 580px; max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 950; overflow: hidden; }
+.confetti-piece { position: absolute; top: -10px; width: 7px; height: 11px; border-radius: 2px; animation: confettiFall 2.2s linear forwards; }
+.app-footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 14px; font-size: 12px; font-weight: 600; margin-top: auto; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-group">
+      <div class="brand-mark">P1</div>
+      <div class="brand-meta">
+        <div class="brand-title">Prospect 1 • L1–3</div>
+        <div class="brand-credit ltr">Amin Fallah</div>
+      </div>
+    </div>
+    <div class="header-cluster">
+      <button type="button" class="h-pill rtl" data-action="open-report">📸 کارنامه</button>
+      <div id="star-pill" class="h-star">⭐ <span id="star-val">0</span></div>
+      <button type="button" class="h-icon" id="theme-btn" data-action="toggle-theme" aria-label="Toggle Theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="student-bar" dir="rtl">
+  <div class="student-bar-inner" id="student-bar-inner"></div>
+</div>
+
+<nav class="main-nav">
+  <div class="nav-grid">
+    <button type="button" class="nav-tab active" data-action="switch-tab" data-tab="guide"><span class="nav-ic">📘</span><span class="nav-lbl rtl">گرامر</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="lab"><span class="nav-ic">🧪</span><span class="nav-lbl rtl">جمله‌ساز</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="dict"><span class="nav-ic">🖼️</span><span class="nav-lbl rtl">واژگان</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="practice"><span class="nav-ic">🎯</span><span class="nav-lbl rtl">تمرین</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="exam"><span class="nav-ic">📝</span><span class="nav-lbl rtl">آزمون</span></button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: GRAMMAR & PRACTICES -->
+  <section id="tab-guide" class="tab-panel active">
+    <div class="pill-row" id="guide-pills">
+      <button type="button" class="pill active rtl" data-action="switch-gsub" data-gsub="l1">درس ۱ (My Name)</button>
+      <button type="button" class="pill rtl" data-action="switch-gsub" data-gsub="l2">درس ۲ (My Classmates)</button>
+      <button type="button" class="pill rtl" data-action="switch-gsub" data-gsub="l3">درس ۳ (My Age)</button>
+      <button type="button" class="pill rtl" data-action="switch-gsub" data-gsub="compare">مقایسه و تله‌ها (Compare &amp; Traps)</button>
+    </div>
+
+    <!-- LESSON 1 -->
+    <div id="gsub-l1" class="sub-panel active">
+      <div class="card">
+        <div id="l1-boxes"></div>
+        <div class="teacher-note" dir="rtl">
+          <div class="teacher-note-title">💡 نکات گرامری مهم درس ۱ (My Name)</div>
+          <div class="gram-list">
+            <div class="gram-item"><strong>۱. صفات ملکی <bdi dir="ltr" class="en-bdi">my</bdi> و <bdi dir="ltr" class="en-bdi">your</bdi>:</strong> برای گفتن «اسم من» از <bdi dir="ltr" class="en-bdi">my name</bdi> و برای «اسم تو» از <bdi dir="ltr" class="en-bdi">your name</bdi> استفاده می‌کنیم (<bdi dir="ltr" class="en-bdi">I → my</bdi> ، <bdi dir="ltr" class="en-bdi">you → your</bdi>).</div>
+            <div class="gram-item"><strong>۲. مخفف‌سازی (Contractions):</strong> <bdi dir="ltr" class="en-bdi">What is = What's</bdi> و <bdi dir="ltr" class="en-bdi">I am = I'm</bdi>. در مکالمه روزمره فرم کوتاه رایج‌تر است.</div>
+            <div class="gram-item"><strong>۳. القاب رسمی (Titles) — تله امتحانی:</strong> <bdi dir="ltr" class="en-bdi">Mr.</bdi> (آقا)، <bdi dir="ltr" class="en-bdi">Mrs.</bdi> (خانم متأهل)، <bdi dir="ltr" class="en-bdi">Miss</bdi> (خانم مجرد)، <bdi dir="ltr" class="en-bdi">Ms.</bdi> (خانم - بدون اشاره به تأهل) فقط و فقط قبل از <strong>نام خانوادگی</strong> می‌آیند (✅ <bdi dir="ltr" class="en-bdi">Mr. Karimi</bdi> / ❌ <bdi dir="ltr" class="en-bdi">Mr. Ali</bdi>).</div>
+            <div class="gram-item"><strong>۴. سلام بر اساس ساعت روز:</strong> صبح <bdi dir="ltr" class="en-bdi">Good morning</bdi>، بعدازظهر <bdi dir="ltr" class="en-bdi">Good afternoon</bdi>، عصر <bdi dir="ltr" class="en-bdi">Good evening</bdi>، شب هنگام خداحافظی <bdi dir="ltr" class="en-bdi">Good night</bdi>.</div>
+            <div class="gram-item"><strong>۵. حروف بزرگ (Capitalization):</strong> ضمیر <bdi dir="ltr" class="en-bdi">I</bdi>، اول جمله، نام و نام خانوادگی و القاب (<bdi dir="ltr" class="en-bdi">Mr.</bdi>) همیشه با حرف بزرگ نوشته می‌شوند.</div>
+          </div>
+        </div>
+        <div class="drill-box">
+          <div class="card-title" style="font-size:15px;">✏️ Interactive Book Drill <span class="badge rtl">تمرین تعاملی درس ۱</span></div>
+          <div id="drill-l1"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 2 -->
+    <div id="gsub-l2" class="sub-panel">
+      <div class="card">
+        <div id="l2-boxes"></div>
+        <div class="teacher-note" dir="rtl">
+          <div class="teacher-note-title">💡 نکات گرامری مهم درس ۲ (My Classmates)</div>
+          <div class="gram-list">
+            <div class="gram-item"><strong>۱. تفاوت <bdi dir="ltr" class="en-bdi">He's</bdi> و <bdi dir="ltr" class="en-bdi">His</bdi> (تله بزرگ امتحانی):</strong> <bdi dir="ltr" class="en-bdi">He's</bdi> مخفف <bdi dir="ltr" class="en-bdi">He is</bdi> (او هست) است و به تنهایی فعل دارد (<bdi dir="ltr" class="en-bdi">He's Ali</bdi>). اما <bdi dir="ltr" class="en-bdi">His</bdi> صفت ملکی (مال او) است و حتماً باید قبل از یک اسم بیاید (<bdi dir="ltr" class="en-bdi">His name is Ali</bdi>).</div>
+            <div class="gram-item"><strong>۲. تفاوت <bdi dir="ltr" class="en-bdi">She's</bdi> و <bdi dir="ltr" class="en-bdi">Her</bdi>:</strong> برای دختر/زن، <bdi dir="ltr" class="en-bdi">She's = She is</bdi> (<bdi dir="ltr" class="en-bdi">She's Mina</bdi>) و <bdi dir="ltr" class="en-bdi">Her</bdi> صفت ملکی است (<bdi dir="ltr" class="en-bdi">Her name is Mina</bdi>).</div>
+            <div class="gram-item"><strong>۳. تفاوت <bdi dir="ltr" class="en-bdi">Who</bdi> و <bdi dir="ltr" class="en-bdi">What</bdi>:</strong> با <bdi dir="ltr" class="en-bdi">Who</bdi> درباره <strong>هویت/شخص</strong> می‌پرسیم (<bdi dir="ltr" class="en-bdi">Who is that boy?</bdi>)، اما با <bdi dir="ltr" class="en-bdi">What</bdi> درباره <strong>اسم یا چیزها</strong> (<bdi dir="ltr" class="en-bdi">What's his name?</bdi>).</div>
+            <div class="gram-item"><strong>۴. ساختار معرفی با <bdi dir="ltr" class="en-bdi">This is ...</bdi>:</strong> برای معرفی یک نفر کنار خودمان همیشه می‌گوییم <bdi dir="ltr" class="en-bdi">This is my friend / classmate / teacher, ...</bdi> (نه <bdi dir="ltr" class="en-bdi">It is</bdi>).</div>
+            <div class="gram-item"><strong>۵. کاربرد <bdi dir="ltr" class="en-bdi">, too</bdi> (هم / نیز):</strong> در پایان جمله مثبت می‌آید و قبل از آن ویرگول می‌گذاریم (<bdi dir="ltr" class="en-bdi">Nice to meet you, too.</bdi>).</div>
+          </div>
+        </div>
+        <div class="drill-box">
+          <div class="card-title" style="font-size:15px;">✏️ Interactive Book Drill <span class="badge badge-teal rtl">تمرین تعاملی درس ۲</span></div>
+          <div id="drill-l2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 3 -->
+    <div id="gsub-l3" class="sub-panel">
+      <div class="card">
+        <div id="l3-boxes"></div>
+        <div class="teacher-note" dir="rtl">
+          <div class="teacher-note-title">💡 نکات گرامری مهم درس ۳ (My Age)</div>
+          <div class="gram-list">
+            <div class="gram-item"><strong>۱. تله بزرگ سن (<bdi dir="ltr" class="en-bdi">am/is/are</bdi> به جای <bdi dir="ltr" class="en-bdi">have</bdi>):</strong> در فارسی می‌گوییم «من ۱۲ سال دارم»، اما در انگلیسی هرگز از <bdi dir="ltr" class="en-bdi">have</bdi> برای سن استفاده نمی‌کنیم! همیشه از <bdi dir="ltr" class="en-bdi">am / is / are</bdi> استفاده می‌کنیم: ✅ <bdi dir="ltr" class="en-bdi">I am 12 (years old).</bdi> | ❌ <bdi dir="ltr" class="en-bdi">I have 12.</bdi> همچنین <bdi dir="ltr" class="en-bdi">years old</bdi> اختیاری است، اما اگر بنویسید <bdi dir="ltr" class="en-bdi">year</bdi> باید جمع (<bdi dir="ltr" class="en-bdi">years</bdi>) باشد.</div>
+            <div class="gram-item"><strong>۲. حرف اضافه ماه‌ها (<bdi dir="ltr" class="en-bdi">in</bdi>) و روزها (<bdi dir="ltr" class="en-bdi">on</bdi>):</strong> قبل از <strong>نام ماه‌ها</strong> همیشه <bdi dir="ltr" class="en-bdi">in</bdi> (<bdi dir="ltr" class="en-bdi">in Mehr, in May</bdi>) و قبل از <strong>روزهای هفته</strong> همیشه <bdi dir="ltr" class="en-bdi">on</bdi> (<bdi dir="ltr" class="en-bdi">on Monday</bdi>) می‌آید. نام ماه‌ها و روزهای هفته همیشه با حرف بزرگ شروع می‌شوند.</div>
+            <div class="gram-item"><strong>۳. مالکیت با <bdi dir="ltr" class="en-bdi">'s</bdi>:</strong> برای گفتن «تولد علی» می‌گوییم <bdi dir="ltr" class="en-bdi">Ali's birthday</bdi> (اول اسم صاحب + <bdi dir="ltr" class="en-bdi">'s</bdi> + چیز).</div>
+            <div class="gram-item"><strong>۴. کاربرد <bdi dir="ltr" class="en-bdi">It's</bdi> برای تاریخ و تولد:</strong> چون <bdi dir="ltr" class="en-bdi">birthday</bdi> غیرانسان و مفرد است، در جواب از <bdi dir="ltr" class="en-bdi">It's in ...</bdi> استفاده می‌کنیم.</div>
+            <div class="gram-item"><strong>۵. تفاوت تلفظ <bdi dir="ltr" class="en-bdi">-teen</bdi> و <bdi dir="ltr" class="en-bdi">-ty</bdi>:</strong> روی دکمه‌های صوتی زیر بزن و تفاوت تلفظ را مقایسه کن:
+              <div class="teen-row">
+                <button type="button" class="btn btn-sm" data-action="speak" data-text="thirteen, thirty">🔊 13 vs 30</button>
+                <button type="button" class="btn btn-sm" data-action="speak" data-text="fourteen, forty">🔊 14 vs 40</button>
+                <button type="button" class="btn btn-sm" data-action="speak" data-text="fifteen, fifty">🔊 15 vs 50</button>
+                <button type="button" class="btn btn-sm" data-action="speak" data-text="sixteen, sixty">🔊 16 vs 60</button>
+                <button type="button" class="btn btn-sm" data-action="speak" data-text="seventeen, seventy">🔊 17 vs 70</button>
+                <button type="button" class="btn btn-sm" data-action="speak" data-text="eighteen, eighty">🔊 18 vs 80</button>
+                <button type="button" class="btn btn-sm" data-action="speak" data-text="nineteen, ninety">🔊 19 vs 90</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="drill-box">
+          <div class="card-title" style="font-size:15px;">✏️ Interactive Book Drill <span class="badge badge-amber rtl">تمرین تعاملی درس ۳</span></div>
+          <div id="drill-l3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARE & TRAPS -->
+    <div id="gsub-compare" class="sub-panel">
+      <div class="card">
+        <h2 class="card-title">Master Question-Word Table <span class="badge rtl">مقایسه کلمات پرسشی</span></h2>
+        <div class="table-wrap" dir="ltr">
+          <table class="styled-table">
+            <thead><tr><th>Word</th><th>Persian</th><th>Question Example</th><th>Answer Example</th><th>Audio</th></tr></thead>
+            <tbody>
+              <tr><td><strong>What</strong></td><td class="rtl">چه / چیست</td><td>What's your name?</td><td>My name is Ali.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="What's your name? My name is Ali.">🔊</button></td></tr>
+              <tr><td><strong>Who</strong></td><td class="rtl">چه کسی</td><td>Who is that boy?</td><td>He's my classmate, Ali.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="Who is that boy? He's my classmate, Ali.">🔊</button></td></tr>
+              <tr><td><strong>How</strong></td><td class="rtl">چطور</td><td>How are you?</td><td>I'm fine, thank you.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="How are you? I'm fine, thank you.">🔊</button></td></tr>
+              <tr><td><strong>How old</strong></td><td class="rtl">چند ساله</td><td>How old are you?</td><td>I'm twelve years old.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="How old are you? I'm twelve years old.">🔊</button></td></tr>
+              <tr><td><strong>When</strong></td><td class="rtl">چه زمانی / کی</td><td>When is your birthday?</td><td>It's in Mehr.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="When is your birthday? It's in Mehr.">🔊</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="card-title" style="font-size:15px;">Pronouns, Possessives, To Be &amp; Contractions</h3>
+        <div class="table-wrap" dir="ltr">
+          <table class="styled-table">
+            <thead><tr><th>Subject</th><th>Possessive</th><th>To Be</th><th>Contraction</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>I</strong></td><td>my</td><td>am</td><td>I'm</td><td>I'm Ali. My name is Ali.</td></tr>
+              <tr><td><strong>You</strong></td><td>your</td><td>are</td><td>You're</td><td>You're a student. What's your name?</td></tr>
+              <tr><td><strong>He</strong></td><td>his</td><td>is</td><td>He's</td><td>He's Reza. His last name is Moradi.</td></tr>
+              <tr><td><strong>She</strong></td><td>her</td><td>is</td><td>She's</td><td>She's Mina. Her birthday is in Tir.</td></tr>
+              <tr><td><strong>It</strong></td><td>its</td><td>is</td><td>It's</td><td>It's in Mehr.</td></tr>
+              <tr><td><strong>We</strong></td><td>our</td><td>are</td><td>We're</td><td>We're classmates. He's our teacher.</td></tr>
+              <tr><td><strong>They</strong></td><td>their</td><td>are</td><td>They're</td><td>They're twelve years old.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="card-title" style="font-size:15px;">8 Classic Exam Traps <span class="badge badge-rose rtl">۸ تله پرتکرار امتحانی</span></h3>
+        <div class="grid-2" id="traps-grid" style="margin-bottom:16px;"></div>
+
+        <div class="teacher-note" dir="rtl" style="margin-bottom:0;">
+          <div class="teacher-note-title">✍️ چک‌لیست حروف بزرگ و نشانه‌گذاری (Capitalization &amp; Punctuation)</div>
+          <div class="gram-list">
+            <div class="gram-item"><strong>۱. اول هر جمله:</strong> همیشه با حرف بزرگ شروع می‌شود (<bdi dir="ltr" class="en-bdi">My name is Ali.</bdi>).</div>
+            <div class="gram-item"><strong>۲. ضمیر <bdi dir="ltr" class="en-bdi">I</bdi> (من):</strong> در هر جای جمله همیشه بزرگ است (<bdi dir="ltr" class="en-bdi">Hi, I'm Sara.</bdi>).</div>
+            <div class="gram-item"><strong>۳. نام‌ها و القاب:</strong> نام کوچک، نام خانوادگی و القاب (<bdi dir="ltr" class="en-bdi">Mr. Karimi, Mrs. Bahrami</bdi>).</div>
+            <div class="gram-item"><strong>۴. روزهای هفته و ماه‌ها:</strong> همیشه بزرگ نوشته می‌شوند (<bdi dir="ltr" class="en-bdi">on Monday, in Bahman, in October</bdi>).</div>
+            <div class="gram-item"><strong>۵. نشانه‌گذاری پایان جمله:</strong> جمله خبری با نقطه (<bdi dir="ltr" class="en-bdi">.</bdi>)، جمله پرسشی با علامت سوال (<bdi dir="ltr" class="en-bdi">?</bdi>) و قبل از <bdi dir="ltr" class="en-bdi">too</bdi> ویرگول (<bdi dir="ltr" class="en-bdi">,</bdi>).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SENTENCE BUILDER LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">Sentence Builder Lab <span class="badge rtl">آزمایشگاه جمله‌سازی</span></h2>
+      <div class="pill-row" id="lab-pills">
+        <button type="button" class="pill active" data-action="switch-lab" data-lmode="l1">Lesson 1: Greeting &amp; Name</button>
+        <button type="button" class="pill" data-action="switch-lab" data-lmode="l2">Lesson 2: Classmates</button>
+        <button type="button" class="pill" data-action="switch-lab" data-lmode="l3">Lesson 3: Age &amp; Birthday</button>
+      </div>
+      <div id="lab-controls"></div>
+      <div class="lab-stage">
+        <div id="lab-dialogue" class="lab-dialogue" dir="ltr"></div>
+        <div id="lab-fa" class="lab-fa" dir="rtl"></div>
+        <div id="lab-note" class="teacher-note" dir="rtl" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" dir="ltr">
+          <button type="button" class="btn btn-primary btn-sm" data-action="speak-lab">🔊 Listen</button>
+          <button type="button" class="btn btn-sm" data-action="speak-lab-slow">🐢 Slow</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PHOTO DICTIONARY (99 WORDS) -->
+  <section id="tab-dict" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:2px;">Photo Dictionary <span class="badge">99 Words</span></h2>
+          <div class="rtl" style="font-size:12.5px;color:var(--text-muted);">روی هر کارت بزن تا برگردد و معنی فارسی آن را ببینی.</div>
+        </div>
+        <div style="min-width:220px;flex:1;max-width:280px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--emerald-dark);margin-bottom:5px;">
+            <span class="rtl">یاد گرفته‌شده: <strong id="dict-count">0 / 99</strong></span>
+            <button type="button" data-action="reset-dict" style="color:var(--rose);font-size:11px;font-weight:700;">Reset</button>
+          </div>
+          <div class="progress-track" style="margin-bottom:0;"><div id="dict-bar" class="progress-fill" style="width:0%;background:var(--emerald);"></div></div>
+        </div>
+      </div>
+
+      <div class="pill-row" id="dict-pills">
+        <button type="button" class="pill active rtl" data-action="filter-dict" data-dcat="all">همه (99)</button>
+        <button type="button" class="pill rtl" data-action="filter-dict" data-dcat="people">افراد و درس ۱ و ۲ (17)</button>
+        <button type="button" class="pill rtl" data-action="filter-dict" data-dcat="numbers">اعداد ۱ تا ۱۰۰ (28)</button>
+        <button type="button" class="pill rtl" data-action="filter-dict" data-dcat="calendar">روزها و ماه‌ها (34)</button>
+        <button type="button" class="pill rtl" data-action="filter-dict" data-dcat="classroom">اشیای کلاس (20)</button>
+      </div>
+
+      <input id="dict-search" class="input-field" type="text" autocomplete="off" spellcheck="false" placeholder="Search English or Persian... (جستجو)">
+    </div>
+
+    <div id="dict-spell-banner" class="spell-banner">
+      <div style="font-size:13px;font-weight:800;">🔤 Spelling: <span id="dict-spell-word" style="color:var(--accent);"></span></div>
+      <div id="dict-spell-tiles" class="letter-tiles" dir="ltr"></div>
+      <button type="button" class="btn btn-rose btn-sm" data-action="stop-spell">Stop ✕</button>
+    </div>
+
+    <div id="dict-grid" class="dict-grid"></div>
+  </section>
+
+  <!-- TAB 4: 3-LEVEL PRACTICE (45 QUESTIONS) -->
+  <section id="tab-practice" class="tab-panel">
+    <div class="grid-3" style="margin-bottom:14px;">
+      <button type="button" id="lvl-easy" class="lvl-card active-easy" data-action="select-level" data-level="easy">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge badge-emerald">🟢 Easy (+10 ⭐)</span><span id="best-easy" style="font-size:12px;font-weight:700;color:var(--emerald-dark);">Best: 0 / 15</span></div>
+        <div style="font-size:15px;font-weight:800;">Easy <span class="rtl" style="font-size:12.5px;color:var(--text-muted);">(ساده)</span></div>
+      </button>
+      <button type="button" id="lvl-normal" class="lvl-card" data-action="select-level" data-level="normal">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge badge-amber">🟡 Normal (+15 ⭐)</span><span id="best-normal" style="font-size:12px;font-weight:700;color:var(--amber-dark);">Best: 0 / 15</span></div>
+        <div style="font-size:15px;font-weight:800;">Normal <span class="rtl" style="font-size:12.5px;color:var(--text-muted);">(متوسط)</span></div>
+      </button>
+      <button type="button" id="lvl-hard" class="lvl-card" data-action="select-level" data-level="hard">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge badge-rose">🔴 Hard (+20 ⭐)</span><span id="best-hard" style="font-size:12px;font-weight:700;color:var(--rose-dark);">Best: 0 / 15</span></div>
+        <div style="font-size:15px;font-weight:800;">Hard <span class="rtl" style="font-size:12.5px;color:var(--text-muted);">(سخت)</span></div>
+      </button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div class="pill-row" id="prac-filters" style="margin-bottom:0;">
+          <button type="button" class="pill active rtl" data-action="filter-prac" data-pfilter="all">همه</button>
+          <button type="button" class="pill rtl" data-action="filter-prac" data-pfilter="l1">درس ۱</button>
+          <button type="button" class="pill rtl" data-action="filter-prac" data-pfilter="l2">درس ۲</button>
+          <button type="button" class="pill rtl" data-action="filter-prac" data-pfilter="l3">درس ۳</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="prac-streak" class="badge badge-amber">🔥 0</span>
+          <span id="prac-counter" style="font-size:13px;font-weight:800;color:var(--accent);">1 / 15</span>
+        </div>
+      </div>
+      <div class="progress-track"><div id="prac-bar" class="progress-fill" style="width:7%;"></div></div>
+      <div id="prac-body"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: EXAM & GAMES -->
+  <section id="tab-exam" class="tab-panel">
+    <div class="pill-row" id="exam-pills">
+      <button type="button" class="pill active rtl" data-action="switch-esub" data-esub="official">📝 آزمون ۲۰ نمره‌ای</button>
+      <button type="button" class="pill rtl" data-action="switch-esub" data-esub="blitz">⚡ تطبیق سریع (۱۲ دور)</button>
+      <button type="button" class="pill rtl" data-action="switch-esub" data-esub="bee">🎧 شنیداری و املا (۱۲ دور)</button>
+    </div>
+
+    <div id="esub-official" class="sub-panel active card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:0;">آزمون رسمی ۲۰ نمره‌ای (Prospect 1)</h2>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);">۴ بخش × ۵ نمره • همراه با راهنمای فارسی در هر سوال</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <span id="exam-timer" class="badge">⏱ 00:00</span>
+          <span id="exam-ans-chip" class="badge badge-emerald">0 / 20</span>
+        </div>
+      </div>
+      <div id="exam-body"></div>
+    </div>
+
+    <div id="esub-blitz" class="sub-panel card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 class="card-title" style="margin-bottom:0;">⚡ Q&amp;A Match Blitz</h2>
+        <div style="display:flex;gap:6px;">
+          <span id="bl-streak" class="badge badge-amber">🔥 0</span>
+          <span id="bl-counter" class="badge">1 / 12</span>
+        </div>
+      </div>
+      <div id="bl-body"></div>
+    </div>
+
+    <div id="esub-bee" class="sub-panel card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 class="card-title" style="margin-bottom:0;">🎧 Listening &amp; Spelling Bee</h2>
+        <span id="bee-counter" class="badge">1 / 12</span>
+      </div>
+      <div id="bee-body" style="max-width:540px;margin:0 auto;text-align:center;"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-layer" class="confetti-layer"></div>
+<div id="reportModal" class="modal-overlay"><div class="modal-box" id="report-modal-content"></div></div>
+
+<footer class="app-footer">
+  <span class="ltr">Amin Fallah</span> • <span class="rtl">مرور جامع زبان پایه هفتم (Prospect 1 — Lessons 1–3)</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 1. SAFE STORAGE */
+  const mem = {};
+  const Store = {
+    get(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch (e) { return k in mem ? mem[k] : fb; } },
+    set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  /* 2. RESILIENT ENGLISH SpeechManager */
+  window._utterances = [];
+  const SpeechManager = {
+    voice: null, tok: 0, timers: [], btn: null,
+    letters: { A:"ay",B:"bee",C:"see",D:"dee",E:"ee",F:"eff",G:"jee",H:"aitch",I:"eye",J:"jay",K:"kay",L:"ell",M:"em",N:"en",O:"oh",P:"pee",Q:"cue",R:"are",S:"ess",T:"tee",U:"you",V:"vee",W:"double you",X:"ex",Y:"why",Z:"zee" },
+    init() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => {
+          try {
+            const en = (speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!en.length) return;
+            const p = /(Natural|Online|Google US English|Samantha)/i;
+            this.voice = en.find(v => p.test(v.name) && v.lang === 'en-US') || en.find(v => p.test(v.name)) || en.find(v => v.lang === 'en-US') || en[0];
+          } catch (e) {}
+        };
+        load();
+        if (typeof speechSynthesis.onvoiceschanged !== 'undefined') speechSynthesis.onvoiceschanged = load;
+      } catch (e) {}
+    },
+    setBtn(b) { if (this.btn) this.btn.classList.remove('speaking'); this.btn = b || null; if (this.btn) this.btn.classList.add('speaking'); },
+    stop() {
+      this.tok++; this.timers.forEach(t => clearTimeout(t)); this.timers = []; this.setBtn(null);
+      try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+      window._utterances = [];
+    },
+    _u(txt, rate) {
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = this.voice ? this.voice.lang : 'en-US'; u.rate = rate;
+      if (this.voice) u.voice = this.voice;
+      return u;
+    },
+    speak(txt, slow, btn) {
+      try {
+        if (!('speechSynthesis' in window) || !txt) return;
+        this.stop(); const t = this.tok; this.setBtn(btn);
+        this.timers.push(setTimeout(() => {
+          if (t !== this.tok) return;
+          try {
+            if (speechSynthesis.paused) speechSynthesis.resume();
+            const u = this._u(txt, slow ? 0.70 : 0.95);
+            window._utterances.push(u);
+            const done = () => { const i = window._utterances.indexOf(u); if (i > -1) window._utterances.splice(i, 1); if (t === this.tok) this.setBtn(null); };
+            u.onend = done; u.onerror = done; speechSynthesis.speak(u);
+          } catch (e) { this.setBtn(null); }
+        }, 60));
+      } catch (e) {}
+    },
+    spell(word, onStep, onDone, btn) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const arr = String(word).replace(/[^a-zA-Z]/g, '').toUpperCase().split('');
+        if (!arr.length) return;
+        this.stop(); const t = this.tok; this.setBtn(btn);
+        const run = (i) => {
+          if (t !== this.tok) return;
+          if (i >= arr.length) { this.setBtn(null); if (onDone) onDone(); return; }
+          if (onStep) onStep(i);
+          const u = this._u(this.letters[arr[i]] || arr[i], 0.78);
+          window._utterances.push(u);
+          const nx = () => { const k = window._utterances.indexOf(u); if (k > -1) window._utterances.splice(k, 1); if (t === this.tok) this.timers.push(setTimeout(() => run(i + 1), 165)); };
+          u.onend = nx; u.onerror = nx; if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u);
+        };
+        this.timers.push(setTimeout(() => {
+          if (t !== this.tok) return;
+          const intro = this._u(word, 0.90); window._utterances.push(intro);
+          const af = () => { const k = window._utterances.indexOf(intro); if (k > -1) window._utterances.splice(k, 1); if (t === this.tok) this.timers.push(setTimeout(() => run(0), 210)); };
+          intro.onend = af; intro.onerror = af; if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(intro);
+        }, 60));
+      } catch (e) {}
+    }
+  };
+
+  /* 3. GLOBAL STATE & HELPERS */
+  let stars = Store.get('p1mr_stars', 0);
+  let bestPrac = Store.get('p1mr_best_prac', { easy: 0, normal: 0, hard: 0 });
+  let bestExam = Store.get('p1mr_best_exam', 0);
+  let bestGames = Store.get('p1mr_best_games', { blitz: 0, bee: 0 });
+  let learnedSet = new Set(Store.get('p1mr_learned', []));
+  let studentName = Store.get('p1mr_name', '');
+  let studentClass = Store.get('p1mr_class', '');
+  let theme = Store.get('p1mr_theme', 'light');
+  let editingStudent = false, confirmReset = false, confirmExamSubmit = false;
+  let curTab = 'guide', curExamSub = 'official';
+  const EN_WARN = 'لطفاً نام خود را فقط با حروف انگلیسی بنویسید / English letters only';
+
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const toTitle = s => String(s || '').trim().replace(/\s+/g, ' ').split(' ').map(w => w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : '').join(' ');
+  const getFaDate = () => { try { return new Intl.DateTimeFormat('fa-IR', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }).format(new Date()); } catch (e) { return new Date().toLocaleString(); } };
+  const getPerfBadge = p => p >= 90 ? 'عالی! 🌟' : p >= 75 ? 'خیلی خوب 🏆' : p >= 55 ? 'خوب 👍' : 'نیاز به تمرین 💪';
+  const addStars = n => { stars += n; Store.set('p1mr_stars', stars); document.getElementById('star-val').textContent = stars; const p = document.getElementById('star-pill'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); };
+  const launchConfetti = () => {
+    const l = document.getElementById('confetti-layer'); l.innerHTML = '';
+    const cols = ['#4F46E5', '#0D9488', '#10B981', '#F59E0B', '#F43F5E'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div'); p.className = 'confetti-piece';
+      p.style.left = (Math.random() * 100) + 'vw'; p.style.background = cols[i % cols.length];
+      p.style.animationDelay = (Math.random() * 0.45) + 's'; l.appendChild(p);
+    }
+    setTimeout(() => { l.innerHTML = ''; }, 2600);
+  };
+
+  /* 4. STUDENT BAR & REPORT CARDS */
+  function wireNameValidator(nInp, cInp, wEl, btn) {
+    nInp.addEventListener('input', () => {
+      if (nInp.value && !/^[A-Za-z\s\-'.]+$/.test(nInp.value)) {
+        nInp.value = nInp.value.replace(/[^A-Za-z\s\-'.]/g, '');
+        nInp.classList.add('invalid'); wEl.textContent = EN_WARN; wEl.classList.add('show');
+      } else { nInp.classList.remove('invalid'); wEl.classList.remove('show'); }
+    });
+    const save = () => {
+      const clean = nInp.value.replace(/[^A-Za-z\s\-'.]/g, '').trim();
+      nInp.value = clean;
+      if ((clean.match(/[A-Za-z]/g) || []).length < 2) { nInp.classList.add('invalid'); wEl.textContent = EN_WARN; wEl.classList.add('show'); return; }
+      studentName = toTitle(clean); studentClass = cInp ? cInp.value.trim() : ''; editingStudent = false;
+      Store.set('p1mr_name', studentName); Store.set('p1mr_class', studentClass);
+      renderStudentBar();
+      if (document.getElementById('reportModal').classList.contains('open')) renderFullReport();
+    };
+    nInp.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+    if (cInp) cInp.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+    btn.addEventListener('click', save);
+  }
+
+  function renderStudentBar() {
+    const box = document.getElementById('student-bar-inner');
+    if (studentName && !editingStudent) {
+      box.innerHTML = `<div class="student-pill-bar"><div class="ltr" style="font-size:13px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><span>👤 <strong style="color:var(--accent);">${esc(studentName)}</strong></span>${studentClass ? `<span style="color:var(--text-muted);">| ${esc(studentClass)}</span>` : ''}</div><button type="button" class="btn btn-sm ltr" id="btn-edit-stu" style="min-height:36px;padding:4px 10px;">✏️ Edit</button></div>`;
+      document.getElementById('btn-edit-stu').addEventListener('click', () => { editingStudent = true; renderStudentBar(); });
+    } else {
+      box.innerHTML = `<div class="student-form rtl"><input id="stu-name" class="student-input ltr" type="text" autocomplete="off" spellcheck="false" value="${esc(studentName)}" placeholder="e.g., Ali Rezaei"><input id="stu-class" class="student-input ltr" style="max-width:130px;" type="text" autocomplete="off" spellcheck="false" value="${esc(studentClass)}" placeholder="e.g., 701"><button type="button" class="btn btn-primary btn-sm rtl" id="btn-save-stu">ثبت نام انگلیسی</button><div id="stu-warn" class="name-warn rtl"></div></div>`;
+      wireNameValidator(document.getElementById('stu-name'), document.getElementById('stu-class'), document.getElementById('stu-warn'), document.getElementById('btn-save-stu'));
+    }
+    syncReportBanners();
+  }
+
+  function syncReportBanners() {
+    document.querySelectorAll('.live-rep-stu').forEach(el => {
+      const uid = el.getAttribute('data-uid') || 'r';
+      if (studentName) {
+        el.innerHTML = `<span class="ltr">👤 <strong style="color:var(--accent);">${esc(studentName)}</strong></span><span class="ltr" style="color:var(--text-muted);">Class: <strong>${studentClass ? esc(studentClass) : '—'}</strong></span>`;
+      } else {
+        el.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;width:100%;align-items:center;"><input id="rn-${uid}" class="student-input ltr" autocomplete="off" spellcheck="false" style="min-width:145px;" placeholder="e.g., Ali Rezaei"><input id="rc-${uid}" class="student-input ltr" autocomplete="off" spellcheck="false" style="max-width:95px;" placeholder="701"><button type="button" class="btn btn-primary btn-sm rtl" id="rs-${uid}">ثبت نام</button><div id="rw-${uid}" class="name-warn rtl"></div></div>`;
+        wireNameValidator(document.getElementById(`rn-${uid}`), document.getElementById(`rc-${uid}`), document.getElementById(`rw-${uid}`), document.getElementById(`rs-${uid}`));
+      }
+    });
+  }
+
+  function buildReportCard({ uid, title, badge, scoreText, pct, starsGain, extra }) {
+    const circ = 2 * Math.PI * 40, off = circ - (circ * pct) / 100;
+    const col = pct >= 75 ? 'var(--emerald)' : pct >= 50 ? 'var(--amber)' : 'var(--rose)';
+    return `<div class="report-card"><div class="report-top"><div><div style="font-size:11px;opacity:0.9;">کارنامه آزمون — آماده اسکرین‌شات 📸</div><div style="font-size:14px;font-weight:800;">${title}</div></div><span class="ltr" style="font-size:11px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;">Amin Fallah</span></div><div class="report-body"><div class="report-stu live-rep-stu" data-uid="${uid}"></div><div class="report-hero"><div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 96 96"><circle class="ring-bg" cx="48" cy="48" r="40"></circle><circle class="ring-fg" data-ring-target="${off}" cx="48" cy="48" r="40" style="stroke:${col};stroke-dasharray:${circ};stroke-dashoffset:${circ};"></circle></svg><div class="ring-pct">${pct}%</div></div><div class="report-stats"><div class="r-stat"><div class="r-stat-lbl">نمره</div><div class="r-stat-val" style="color:var(--accent);">${scoreText}</div></div><div class="r-stat"><div class="r-stat-lbl">ارزیابی</div><div class="r-stat-val">${getPerfBadge(pct)}</div></div><div class="r-stat"><div class="r-stat-lbl">بخش</div><div class="r-stat-val" style="font-size:12.5px;">${badge}</div></div><div class="r-stat"><div class="r-stat-lbl">ستاره</div><div class="r-stat-val" style="color:var(--amber-dark);">+${starsGain} ⭐</div></div></div></div>${extra || ''}<div class="report-foot"><span>🗓️ ${getFaDate()}</span><span>⭐ مجموع ستاره‌ها: ${stars}</span></div></div></div>`;
+  }
+  const animateRings = c => requestAnimationFrame(() => c.querySelectorAll('.ring-fg[data-ring-target]').forEach(el => { el.style.strokeDashoffset = el.getAttribute('data-ring-target'); }));
+  function openFullReport() { confirmReset = false; renderFullReport(); document.getElementById('reportModal').classList.add('open'); }
+  function closeFullReport() { document.getElementById('reportModal').classList.remove('open'); }
+
+  function renderFullReport() {
+    const row = (lbl, v, max, col) => {
+      const pct = Math.round((v / max) * 100);
+      return `<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;"><span>${lbl}</span><span style="color:${v>0?col:'var(--text-muted)'};">${v>0?`${v} / ${max} (${pct}%)`:'انجام نشده'}</span></div><div class="progress-track" style="height:6px;margin-bottom:0;"><div class="progress-fill" style="width:${pct}%;background:${col};"></div></div></div>`;
+    };
+    document.getElementById('report-modal-content').innerHTML = `<div class="report-card" style="margin-bottom:12px;"><div class="report-top"><div><div style="font-size:11px;opacity:0.9;">کارنامه کلی — آماده اسکرین‌شات 📸</div><div style="font-size:14px;font-weight:800;">Prospect 1 • Review (Lessons 1–3)</div></div><span class="ltr" style="font-size:11px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;">Amin Fallah</span></div><div class="report-body"><div class="report-stu live-rep-stu" data-uid="full"></div><div style="display:flex;justify-content:space-between;background:var(--accent-soft);padding:8px 12px;border-radius:10px;margin-bottom:12px;font-size:12.5px;font-weight:800;"><span>⭐ مجموع ستاره‌ها: ${stars}</span><span>🖼️ واژگان: ${learnedSet.size} / 99</span></div>${row('📝 آزمون ۲۰ نمره‌ای', bestExam, 20, 'var(--accent)')}${row('🟢 تمرین ساده (Easy)', bestPrac.easy, 15, 'var(--emerald)')}${row('🟡 تمرین متوسط (Normal)', bestPrac.normal, 15, 'var(--amber)')}${row('🔴 تمرین سخت (Hard)', bestPrac.hard, 15, 'var(--rose)')}<div class="report-stats" style="margin-top:10px;"><div class="r-stat"><div class="r-stat-lbl">⚡ تطبیق سریع</div><div class="r-stat-val">${bestGames.blitz>0?`${bestGames.blitz} / 12`:'—'}</div></div><div class="r-stat"><div class="r-stat-lbl">🎧 شنیداری و املا</div><div class="r-stat-val">${bestGames.bee>0?`${bestGames.bee} / 12`:'—'}</div></div></div><div class="report-foot"><span>🗓️ ${getFaDate()}</span><span class="ltr">Amin Fallah</span></div></div></div><div class="rtl" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" id="btn-close-rep">بستن</button>${confirmReset?`<button type="button" class="btn btn-rose btn-sm" id="btn-do-reset">تأیید پاک کردن</button><button type="button" class="btn btn-sm" id="btn-no-reset">انصراف</button>`:`<button type="button" class="btn btn-sm" id="btn-ask-reset">🗑️ پاک کردن نتایج</button>`}</div>`;
+    syncReportBanners();
+    document.getElementById('btn-close-rep').addEventListener('click', closeFullReport);
+    const ask = document.getElementById('btn-ask-reset'); if (ask) ask.addEventListener('click', () => { confirmReset = true; renderFullReport(); });
+    const noR = document.getElementById('btn-no-reset'); if (noR) noR.addEventListener('click', () => { confirmReset = false; renderFullReport(); });
+    const doR = document.getElementById('btn-do-reset');
+    if (doR) doR.addEventListener('click', () => {
+      stars = 0; bestPrac = { easy:0, normal:0, hard:0 }; bestExam = 0; bestGames = { blitz:0, bee:0 }; learnedSet.clear();
+      Store.set('p1mr_stars', 0); Store.set('p1mr_best_prac', bestPrac); Store.set('p1mr_best_exam', 0); Store.set('p1mr_best_games', bestGames); Store.set('p1mr_learned', []);
+      document.getElementById('star-val').textContent = '0'; updateBestPrac(); updateDictUI(); renderDict(); confirmReset = false; renderFullReport();
+    });
+  }
+
+  /* 5. TAB 1: 100% COMPLETE PRACTICES DATA (LESSONS 1, 2, 3) */
+  const LESSON_BOXES = {
+    l1: [
+      {
+        title: 'Practice 1: Greeting (صفحه ۷ — سلام و احوال‌پرسی)',
+        sub: 'Listen to the examples. Ask and answer with a classmate.',
+        cols: ['Prompt', 'Response'],
+        rows: [
+          ['Good morning.', 'صبح بخیر.', 'Good morning.', 'صبح بخیر.'],
+          ['Good afternoon.', 'بعدازظهر بخیر.', 'Good afternoon.', 'بعدازظهر بخیر.'],
+          ['Hi.', 'سلام.', 'Hello.', 'سلام.'],
+          ['How are you?', 'حالت چطور است؟', 'Fine, thank you.', 'خوبم، متشکرم.'],
+          ['How are you?', 'حالت چطور است؟', 'Great, thanks.', 'عالی، ممنون.'],
+          ['How are you?', 'حالت چطور است؟', "I'm fine, thank you.", 'من خوبم، متشکرم.'],
+          ['Good bye. / Bye.', 'خداحافظ.', 'Bye. / See you tomorrow.', 'خداحافظ. / فردا می‌بینمت.']
+        ]
+      },
+      {
+        title: 'Practice 2: Introducing Yourself (صفحه ۷ — معرفی خود)',
+        sub: 'Ask and answer about your first name and last name.',
+        cols: ['Question / Prompt', 'Answer / Response'],
+        rows: [
+          ["What's your name?", 'اسمت چیست؟', "I'm Ali.", 'من علی هستم.'],
+          ["What's your name?", 'اسمت چیست؟', 'My name is Sara.', 'اسم من سارا است.'],
+          ["What's your first name?", 'نام کوچک تو چیست؟', 'My first name is Mina.', 'نام کوچک من مینا است.'],
+          ["What's your last name?", 'نام خانوادگی تو چیست؟', 'My last name is Karimi.', 'نام خانوادگی من کریمی است.'],
+          ['Nice to meet you.', 'از آشنایی با شما خوشبختم.', 'Nice to meet you, too.', 'من هم از آشنایی با شما خوشبختم.']
+        ]
+      },
+      {
+        title: '🗣️ Talk to Your Teacher (صفحه ۸ — گفتگو با معلم)',
+        sub: 'Useful classroom expressions.',
+        cols: ['Student', 'Teacher / Response'],
+        rows: [
+          ['Excuse me, sir. How do you say "سلام" in English?', 'ببخشید آقا، «سلام» به انگلیسی چه می‌شود؟', 'Hello / Hi.', 'سلام.'],
+          ['Excuse me, miss. Can you repeat that, please?', 'ببخشید خانم، ممکن است لطفاً تکرار کنید؟', 'Sure. Listen carefully.', 'حتماً. با دقت گوش کن.'],
+          ['How do you spell your last name?', 'نام خانوادگی‌ات را چطور هجی می‌کنی؟', 'K-A-R-I-M-I.', 'کی - اِی - آر - آی - اِم - آی.']
+        ]
+      }
+    ],
+    l2: [
+      {
+        title: 'Practice 1: Introducing Others (صفحه ۱۱ — معرفی دیگران)',
+        sub: 'Introduce your friend, classmate, or teacher.',
+        cols: ['Introduction', 'Response'],
+        rows: [
+          ['This is my friend, Parham.', 'این دوست من، پرهام است.', 'Nice to meet you, Parham.', 'از آشنایی با تو خوشبختم، پرهام.'],
+          ['This is my classmate, Sara.', 'این هم‌کلاسی من، سارا است.', 'Nice to meet you, Sara.', 'از آشنایی با تو خوشبختم، سارا.'],
+          ['This is my teacher, Mr. Karimi.', 'این معلم من، آقای کریمی است.', 'Nice to meet you, Mr. Karimi.', 'از آشنایی با شما خوشبختم، آقای کریمی.'],
+          ['Nice to meet you.', 'از آشنایی با شما خوشبختم.', 'Nice to meet you, too.', 'من هم همین‌طور.']
+        ]
+      },
+      {
+        title: "Practice 2: Asking Someone's Name (صفحه ۱۱ — پرسیدن نام دیگران)",
+        sub: 'Ask and answer about boys, girls, men, and women.',
+        cols: ['Question', 'Answer'],
+        rows: [
+          ['Who is that boy?', 'آن پسر کیست؟', "He's my classmate, Ali.", 'او هم‌کلاسی من، علی است.'],
+          ['Who is that girl?', 'آن دختر کیست؟', "She's my friend, Mina.", 'او دوست من، مینا است.'],
+          ['Who is that man?', 'آن مرد کیست؟', "He's Mr. Ahmadi. He's our English teacher.", 'آن مرد آقای احمدی است. او معلم انگلیسی ماست.'],
+          ['Who is that woman?', 'آن زن کیست؟', "She's Mrs. Bahrami. She's our teacher.", 'آن زن خانم بهرامی است. او معلم ماست.'],
+          ["What's his name?", 'اسم او (پسر) چیست؟', "His name is Reza. / He's Reza.", 'اسم او رضا است. / او رضا است.'],
+          ["What's her name?", 'اسم او (دختر) چیست؟', "Her name is Zahra. / She's Zahra.", 'اسم او زهرا است. / او زهرا است.'],
+          ["What's his last name?", 'نام خانوادگی او چیست؟', 'His last name is Moradi.', 'نام خانوادگی او مرادی است.'],
+          ["What's her last name?", 'نام خانوادگی او چیست؟', 'Her last name is Hosseini.', 'نام خانوادگی او حسینی است.']
+        ]
+      },
+      {
+        title: '🗣️ Talk to Your Teacher (صفحه ۱۲ — گفتگو با معلم)',
+        sub: 'Asking for spelling and repetition in class.',
+        cols: ['Student', 'Teacher / Response'],
+        rows: [
+          ['Excuse me, sir. How do you spell "Karimi"?', 'ببخشید آقا، «کریمی» چطور هجی می‌شود؟', 'K-A-R-I-M-I.', 'کی - اِی - آر - آی - اِم - آی.'],
+          ['Can you write it on the board, please?', 'ممکن است لطفاً آن را روی تخته بنویسید؟', 'Yes, of course.', 'بله، حتماً.'],
+          ["Sorry, I didn't hear you. Could you say that again?", 'ببخشید، نشنیدم. ممکن است دوباره بگویید؟', 'Sure!', 'حتماً!']
+        ]
+      }
+    ],
+    l3: [
+      {
+        title: 'Practice 1: Talking about Your Age (صفحه ۱۷ — پرسیدن و گفتن سن)',
+        sub: 'Use am / is / are for age (never have).',
+        cols: ['Question', 'Answer'],
+        rows: [
+          ['How old are you?', 'چند سالت است؟', "I'm twelve.", 'من ۱۲ ساله هستم.'],
+          ['How old are you?', 'چند سالت است؟', "I'm thirteen years old.", 'من ۱۳ سال دارم.'],
+          ['How old is Ali?', 'علی چند سال دارد؟', "He's eleven.", 'او ۱۱ ساله است.'],
+          ['How old is your sister?', 'خواهرت چند سال دارد؟', "She's fourteen years old.", 'او ۱۴ سال دارد.'],
+          ['How old is your brother?', 'برادرت چند سال دارد؟', "He's twenty.", 'او ۲۰ ساله است.'],
+          ['How old are they?', 'آن‌ها چند سال دارند؟', "They're twelve.", 'آن‌ها ۱۲ ساله هستند.']
+        ]
+      },
+      {
+        title: 'Practice 2: Talking about Your Birthday (صفحه ۱۷ — پرسیدن و گفتن ماه تولد)',
+        sub: 'Always use "in" before every month.',
+        cols: ['Question / Wish', 'Answer'],
+        rows: [
+          ['When is your birthday?', 'تولدت کی است؟', "It's in Mehr.", 'در ماه مهر است.'],
+          ['When is your birthday?', 'تولدت کی است؟', 'My birthday is in Bahman.', 'تولد من در بهمن است.'],
+          ["When is Ali's birthday?", 'تولد علی کی است؟', "It's in Farvardin.", 'در فروردین است.'],
+          ['When is her birthday?', 'تولد او (دختر) کی است؟', 'Her birthday is in Tir.', 'تولد او در تیر است.'],
+          ['When is his birthday?', 'تولد او (پسر) کی است؟', "It's in October.", 'در ماه اکتبر است.'],
+          ['Happy birthday!', 'تولدت مبارک!', 'Thank you!', 'متشکرم!']
+        ]
+      },
+      {
+        title: '🗣️ Talk to Your Teacher (صفحه ۱۸ — گفتگو با معلم)',
+        sub: 'Asking for help, meaning, and pronunciation.',
+        cols: ['Student', 'Teacher / Response'],
+        rows: [
+          ['Excuse me, miss. Can you help me, please?', 'ببخشید خانم، ممکن است لطفاً به من کمک کنید؟', "Yes, sure. What's the problem?", 'بله، حتماً. مشکل چیست؟'],
+          ['What does "birthday" mean in Persian?', '«birthday» به فارسی چه معنایی دارد؟', 'It means "تولد".', 'معنی آن «تولد» است.'],
+          ['How do you pronounce this word?', 'این کلمه چطور تلفظ می‌شود؟', 'Listen and repeat after me.', 'گوش کن و بعد از من تکرار کن.']
+        ]
+      }
+    ]
+  };
+
+  const DRILLS = {
+    l1: [
+      ['Good morning,', '.', ['Mr. Karimi','Mr. Ali'], 'Mr. Karimi', 'Good morning, Mr. Karimi.', 'لقب Mr. همیشه قبل از نام خانوادگی می‌آید.'],
+      ['', 'your last name? — Karimi.', ["What's","Who's"], "What's", "What's your last name? Karimi.", 'برای پرسیدن اسم و فامیل از What\'s استفاده می‌کنیم.'],
+      ['My', 'name is Mina.', ['first','last'], 'first', 'My first name is Mina.', 'مینا نام کوچک (first name) است.'],
+      ['Nice to meet you,', '.', ['too','to'], 'too', 'Nice to meet you, too.', 'کلمه too با دو o به معنی «هم» است.']
+    ],
+    l2: [
+      ['Who is that girl?', 'my friend, Mina.', ["She's","He's"], "She's", "Who is that girl? She's my friend, Mina.", 'برای دختر (girl) از She\'s استفاده می‌کنیم.'],
+      ['', 'name is Reza.', ['His',"He's"], 'His', 'His name is Reza.', 'قبل از اسم (name) باید صفت ملکی His بیاید نه He\'s!'],
+      ['', 'is my classmate, Sara.', ['This','It'], 'This', 'This is my classmate, Sara.', 'برای معرفی افراد کنار خودمان از This is استفاده می‌کنیم.'],
+      ['Who is that man?', 'Mr. Ahmadi.', ["He's","She's"], "He's", "Who is that man? He's Mr. Ahmadi.", 'برای مرد (man) از He\'s استفاده می‌کنیم.']
+    ],
+    l3: [
+      ['How old are you? — I', 'thirteen years old.', ['am','have'], 'am', 'I am thirteen years old.', 'برای بیان سن از فعل بودن (am) استفاده می‌کنیم، نه have!'],
+      ['My birthday is', 'Bahman.', ['in','on'], 'in', 'My birthday is in Bahman.', 'قبل از نام ماه‌ها همیشه حرف اضافه in می‌آید.'],
+      ['English class is', 'Monday.', ['on','in'], 'on', 'English class is on Monday.', 'قبل از روزهای هفته همیشه حرف اضافه on می‌آید.'],
+      ['', "is Ali's birthday? — It's in Farvardin.", ['When','How old'], 'When', "When is Ali's birthday?", 'برای پرسیدن زمان تولد از When استفاده می‌کنیم.']
+    ]
+  };
+
+  const TRAPS_8 = [
+    ['Mr. Ali / Mrs. Mina', 'Mr. Karimi / Mrs. Bahrami', 'القاب رسمی فقط با نام خانوادگی می‌آیند.', 'Good morning, Mr. Karimi.'],
+    ['Nice to meet you, to.', 'Nice to meet you, too.', 'کلمه too به معنی «هم» دو حرف o دارد و قبلش ویرگول می‌آید.', 'Nice to meet you, too.'],
+    ["He's name is Reza.", 'His name is Reza.', "He's یعنی «او هست» اما His صفت ملکی قبل از اسم است.", 'His name is Reza.'],
+    ["That girl? He's Mina.", "That girl? She's Mina.", "برای دختر و زن از She's استفاده می‌کنیم.", "She's Mina."],
+    ['I have 12 years old.', "I'm 12 years old.", 'برای سن هرگز از have استفاده نمی‌کنیم.', "I'm twelve years old."],
+    ["It's on Mehr.", "It's in Mehr.", 'قبل از تمام ماه‌ها فقط حرف اضافه in می‌آید.', "It's in Mehr."],
+    ['in Monday / in Friday', 'on Monday / on Friday', 'قبل از روزهای هفته حرف اضافه on می‌آید.', 'on Monday, on Friday.'],
+    ['fourty / eightteen', 'forty / eighteen', 'forty بدون u و eighteen فقط یک t دارد.', 'forty, eighteen.']
+  ];
+
+  function renderGuide() {
+    ['l1','l2','l3'].forEach(les => {
+      document.getElementById(`${les}-boxes`).innerHTML = LESSON_BOXES[les].map(b => {
+        const allText = b.rows.map(r => `${r[0]} ${r[2]}`).join(' ');
+        return `<div class="tb-box" dir="ltr"><div class="tb-head"><div><div class="tb-title">${esc(b.title)}</div><div class="tb-sub">${esc(b.sub)}</div></div><div class="tb-head-actions"><button type="button" class="btn btn-sm rtl" data-action="toggle-box-fa">👁️ مخفی کردن ترجمه</button><button type="button" class="btn btn-primary btn-sm" data-action="speak" data-text="${esc(allText)}">🔊 Play All</button></div></div><div class="tb-cols"><span>${esc(b.cols[0])}</span><span>${esc(b.cols[1])}</span><span>Audio</span></div><div>${b.rows.map(([qE,qF,aE,aF]) => {
+          const pair = `${qE} ${aE}`;
+          return `<div class="tb-row" dir="ltr"><div><div>${esc(qE)}</div><div class="tb-fa" dir="rtl">${esc(qF)}</div></div><div class="tb-ans"><div>${esc(aE)}</div><div class="tb-fa" dir="rtl">${esc(aF)}</div></div><div class="tb-btns"><button type="button" class="btn btn-sm" data-action="speak" data-text="${esc(pair)}">🔊</button><button type="button" class="btn btn-sm" data-action="speak-slow" data-text="${esc(pair)}">🐢</button></div></div>`;
+        }).join('')}</div></div>`;
+      }).join('');
+
+      document.getElementById(`drill-${les}`).innerHTML = DRILLS[les].map(([pre,post,opts,ans,full,fa], idx) => `
+        <div class="drill-item"><div class="drill-sent">${esc(pre)} <span class="drill-blank" id="db-${les}-${idx}">___</span> ${esc(post)}</div><div class="drill-opts">${opts.map(o => `<button type="button" class="btn btn-sm" data-action="drill-opt" data-les="${les}" data-idx="${idx}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}<button type="button" class="btn btn-sm" data-action="speak" data-text="${esc(full)}">🔊</button></div><div class="drill-fb rtl" id="df-${les}-${idx}"></div></div>
+      `).join('');
+    });
+
+    document.getElementById('traps-grid').innerHTML = TRAPS_8.map(([w,r,fa,au]) => `
+      <div class="trap-card ltr"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><div>❌ <s style="color:var(--rose);">${esc(w)}</s><br>✅ <strong style="color:var(--emerald-dark);">${esc(r)}</strong></div><button type="button" class="btn btn-sm" data-action="speak" data-text="${esc(au)}">🔊</button></div><div class="rtl" style="font-size:12px;color:var(--text-muted);">${esc(fa)}</div></div>
+    `).join('');
+  }
+
+  /* 6. TAB 2: SENTENCE BUILDER LAB */
+  let labMode = 'l1', labPlain = '';
+  const labSt = { l1: { gr:'Good morning', tc:'Mr. Karimi', fn:'Mina', ln:'Karimi' }, l2: { per:'boy', rel:'classmate', nm:'Ali' }, l3: { sub:'I', age:'12', mon:'Mehr' } };
+  const IRAN_MONTHS = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Day','Bahman','Esfand'];
+
+  function renderLabControls() {
+    const box = document.getElementById('lab-controls');
+    const row = (lbl, key, arr, cur) => `<div class="chip-group"><div class="chip-lbl rtl">${lbl}</div><div class="chips-wrap">${arr.map(v => `<button type="button" class="chip ${v===cur?'selected':''}" data-action="lab-pick" data-lk="${key}" data-lv="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`;
+    if (labMode === 'l1') {
+      const s = labSt.l1;
+      box.innerHTML = row('سلام (Greeting)', 'gr', ['Hi','Hello','Good morning','Good afternoon'], s.gr) + row('معلم (Teacher)', 'tc', ['Mr. Karimi','Mrs. Bahrami','Miss Moniri'], s.tc) + row('نام کوچک (First Name)', 'fn', ['Ali','Mina','Sara','Reza'], s.fn) + row('نام خانوادگی (Last Name)', 'ln', ['Karimi','Moradi','Hosseini'], s.ln);
+    } else if (labMode === 'l2') {
+      const s = labSt.l2;
+      const nms = s.per==='boy'?['Ali','Parham','Reza']:s.per==='girl'?['Mina','Sara','Zahra']:s.per==='man'?['Mr. Ahmadi','Mr. Karimi']:['Mrs. Bahrami','Miss Moniri'];
+      if (!nms.includes(s.nm)) s.nm = nms[0];
+      box.innerHTML = row('شخص (Person)', 'per', ['boy','girl','man','woman'], s.per) + row('نسبت (Relation)', 'rel', ['friend','classmate','English teacher'], s.rel) + row('نام (Name)', 'nm', nms, s.nm);
+    } else {
+      const s = labSt.l3;
+      box.innerHTML = row('شخص (Subject)', 'sub', ['I','My brother','My sister'], s.sub) + row('سن (Age)', 'age', ['11','12','13','14','15','20'], s.age) + row('ماه تولد (Month)', 'mon', IRAN_MONTHS, s.mon);
+    }
+    updateLab();
+  }
+
+  function updateLab() {
+    let dlg = '', fa = '', note = '', plain = '';
+    if (labMode === 'l1') {
+      const s = labSt.l1;
+      dlg = `<div>A: ${s.gr}, ${s.tc}! How are you?</div><div>B: Fine, thank you. What's your name?</div><div>A: My first name is ${s.fn}. My last name is ${s.ln}.</div>`;
+      plain = `${s.gr}, ${s.tc}! How are you? Fine, thank you. What's your name? My first name is ${s.fn}. My last name is ${s.ln}.`;
+      fa = `${s.gr==='Good morning'?'صبح بخیر':s.gr==='Good afternoon'?'بعدازظهر بخیر':'سلام'} <bdi dir="ltr" class="en-bdi">${s.tc}</bdi>! نام کوچک من <bdi dir="ltr" class="en-bdi">${s.fn}</bdi> و نام خانوادگی من <bdi dir="ltr" class="en-bdi">${s.ln}</bdi> است.`;
+      note = `💡 لقب <bdi dir="ltr" class="en-bdi">${s.tc.split(' ')[0]}</bdi> همیشه قبل از نام خانوادگی می‌آید و <bdi dir="ltr" class="en-bdi">first name</bdi> نام کوچک است.`;
+    } else if (labMode === 'l2') {
+      const s = labSt.l2, p = (s.per==='boy'||s.per==='man') ? "He's" : "She's", poss = (s.per==='boy'||s.per==='man') ? 'His' : 'Her';
+      dlg = `<div>A: Who is that ${s.per}?</div><div>B: ${p} my ${s.rel}. ${poss} name is ${s.nm}.</div><div>B: This is my ${s.rel}, ${s.nm}. — A: Nice to meet you, too.</div>`;
+      plain = `Who is that ${s.per}? ${p} my ${s.rel}. ${poss} name is ${s.nm}. This is my ${s.rel}, ${s.nm}. Nice to meet you, too.`;
+      fa = `آن ${s.per==='boy'?'پسر':s.per==='girl'?'دختر':s.per==='man'?'مرد':'زن'} کیست؟ او <bdi dir="ltr" class="en-bdi">${s.nm}</bdi> است. من هم از آشنایی با شما خوشبختم.`;
+      note = `💡 چون شخص <bdi dir="ltr" class="en-bdi">${s.per}</bdi> است، ضمیر <bdi dir="ltr" class="en-bdi">${p}</bdi> و صفت ملکی <bdi dir="ltr" class="en-bdi">${poss}</bdi> به کار رفت.`;
+    } else {
+      const s = labSt.l3;
+      const qA = s.sub==='I' ? 'How old are you?' : `How old is ${s.sub.toLowerCase()}?`;
+      const aA = s.sub==='I' ? `I'm ${s.age} years old.` : `${s.sub==='My brother'?"He's":"She's"} ${s.age} years old.`;
+      const qB = s.sub==='I' ? 'When is your birthday?' : `When is ${s.sub==='My brother'?'his':'her'} birthday?`;
+      dlg = `<div>A: ${qA} — B: ${aA}</div><div>A: ${qB} — B: It's in ${s.mon}.</div>`;
+      plain = `${qA} ${aA} ${qB} It's in ${s.mon}.`;
+      fa = `${s.sub==='I'?'من':s.sub==='My brother'?'برادرم':'خواهرم'} ${s.age} ساله است و تولد در ماه <bdi dir="ltr" class="en-bdi">${s.mon}</bdi> است.`;
+      note = `💡 برای سن از فعل بودن (<bdi dir="ltr" class="en-bdi">I'm / He's / She's</bdi>) استفاده کردیم و قبل از ماه <bdi dir="ltr" class="en-bdi">${s.mon}</bdi> حرف اضافه <bdi dir="ltr" class="en-bdi">in</bdi> آوردیم.`;
+    }
+    labPlain = plain;
+    document.getElementById('lab-dialogue').innerHTML = dlg;
+    document.getElementById('lab-fa').innerHTML = fa;
+    document.getElementById('lab-note').innerHTML = note;
+  }
+
+  /* 7. TAB 3: PHOTO DICTIONARY (ALL 99 WORDS IN COMPACT TUPLES [en, fa, cat, emoji]) */
+  const DICT_RAW = [
+    // L1-2 People & Core (17)
+    ['boy','پسر','people','👦🏻'],['girl','دختر','people','👧🏻'],['man','مرد','people','👨🏻'],['woman','زن','people','👩🏻'],
+    ['student','دانش‌آموز','people','🧑🏻‍🎓'],['teacher','معلم','people','👨🏻‍🏫'],['classmate','هم‌کلاسی','people','🧑‍🤝‍🧑'],['friend','دوست','people','🤝'],
+    ['first name','نام کوچک','people','🏷️'],['last name','نام خانوادگی','people','📝'],['English','انگلیسی','people','🔤'],['school','مدرسه','people','🏫'],
+    ['library','کتابخانه','people','📚'],['librarian','کتابدار','people','👩🏻‍💼'],['card','کارت','people','🪪'],['name','نام / اسم','people','🪪'],['hello','سلام','people','👋'],
+    // Numbers (28)
+    ['one','۱ (یک)','numbers','1'],['two','۲ (دو)','numbers','2'],['three','۳ (سه)','numbers','3'],['four','۴ (چهار)','numbers','4'],
+    ['five','۵ (پنج)','numbers','5'],['six','۶ (شش)','numbers','6'],['seven','۷ (هفت)','numbers','7'],['eight','۸ (هشت)','numbers','8'],
+    ['nine','۹ (نه)','numbers','9'],['ten','۱۰ (ده)','numbers','10'],['eleven','۱۱ (یازده)','numbers','11'],['twelve','۱۲ (دوازده)','numbers','12'],
+    ['thirteen','۱۳ (سیزده)','numbers','13'],['fourteen','۱۴ (چهارده)','numbers','14'],['fifteen','۱۵ (پانزده)','numbers','15'],['sixteen','۱۶ (شانزده)','numbers','16'],
+    ['seventeen','۱۷ (هفده)','numbers','17'],['eighteen','۱۸ (هجده)','numbers','18'],['nineteen','۱۹ (نوزده)','numbers','19'],['twenty','۲۰ (بیست)','numbers','20'],
+    ['thirty','۳۰ (سی)','numbers','30'],['forty','۴۰ (چهل)','numbers','40'],['fifty','۵۰ (پنجاه)','numbers','50'],['sixty','۶۰ (شصت)','numbers','60'],
+    ['seventy','۷۰ (هفتاد)','numbers','70'],['eighty','۸۰ (هشتاد)','numbers','80'],['ninety','۹۰ (نود)','numbers','90'],['one hundred','۱۰۰ (صد)','numbers','100'],
+    // Days & Months (34)
+    ['Saturday','شنبه','calendar','📅'],['Sunday','یکشنبه','calendar','📅'],['Monday','دوشنبه','calendar','📅'],['Tuesday','سه‌شنبه','calendar','📅'],
+    ['Wednesday','چهارشنبه','calendar','📅'],['Thursday','پنجشنبه','calendar','📅'],['Friday','جمعه','calendar','🕌'],
+    ['Farvardin','فروردین','calendar','🌱'],['Ordibehesht','اردیبهشت','calendar','🌸'],['Khordad','خرداد','calendar','🌷'],['Tir','تیر','calendar','☀️'],
+    ['Mordad','مرداد','calendar','☀️'],['Shahrivar','شهریور','calendar','🌻'],['Mehr','مهر','calendar','🍂'],['Aban','آبان','calendar','🍁'],
+    ['Azar','آذر','calendar','🍁'],['Day','دی','calendar','❄️'],['Bahman','بهمن','calendar','❄️'],['Esfand','اسفند','calendar','⛄'],
+    ['January','ژانویه','calendar','❄️'],['February','فوریه','calendar','❄️'],['March','مارس','calendar','🌱'],['April','آوریل','calendar','🌸'],
+    ['May','مه','calendar','🌷'],['June','ژوئن','calendar','☀️'],['July','ژوئیه','calendar','☀️'],['August','اوت','calendar','🌻'],
+    ['September','سپتامبر','calendar','🍂'],['October','اکتبر','calendar','🍁'],['November','نوامبر','calendar','🍁'],['December','دسامبر','calendar','⛄'],
+    ['birthday','تولد','calendar','🎂'],['today','امروز','calendar','📆'],['tomorrow','فردا','calendar','🗓️'],
+    // Classroom Objects (20)
+    ['book','کتاب','classroom','📕'],['notebook','دفتر مشق','classroom','📓'],['pen','خودکار','classroom','🖊️'],['pencil','مداد','classroom','✏️'],
+    ['eraser','پاک‌کن','classroom','🧼'],['ruler','خط‌کش','classroom','📏'],['bag','کیف','classroom','💼'],['desk','میز تحریر','classroom','🪵'],
+    ['chair','صندلی','classroom','🪑'],['board','تخته','classroom','🟩'],['marker','ماژیک','classroom','🖍️'],['clock','ساعت دیواری','classroom','🕒'],
+    ['door','دَر','classroom','🚪'],['window','پنجره','classroom','🪟'],['map','نقشه','classroom','🗺️'],['computer','کامپیوتر','classroom','💻'],
+    ['picture','تصویر / عکس','classroom','🖼️'],['table','میز','classroom','🪑'],['pencil sharpener','مدادتراش','classroom','⚙️'],['crayon','مدادشمعی','classroom','🖍️']
+  ];
+  const DICT = DICT_RAW.map(([en, fa, cat, vis], i) => ({ id: i + 1, en, fa, cat, vis }));
+  let dictCat = 'all';
+
+  function updateDictUI() {
+    document.getElementById('dict-count').textContent = `${learnedSet.size} / ${DICT.length}`;
+    document.getElementById('dict-bar').style.width = `${(learnedSet.size / DICT.length) * 100}%`;
+  }
+
+  function renderDict() {
+    const q = document.getElementById('dict-search').value.trim().toLowerCase();
+    const list = DICT.filter(w => (dictCat === 'all' || w.cat === dictCat) && (w.en.toLowerCase().includes(q) || w.fa.includes(q) || w.vis.includes(q)));
+    const grid = document.getElementById('dict-grid');
+    if (!list.length) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--text-muted);font-weight:700;">کلمه‌ای یافت نشد.</div>`; return; }
+    grid.innerHTML = list.map(w => {
+      const isL = learnedSet.has(w.id);
+      return `<div class="flip-card ${isL?'learned':''}"><div class="flip-inner"><div class="flip-front"><div class="vc-top"><span class="badge">${w.cat}</span><button type="button" class="btn btn-sm rtl" data-action="dict-learn" data-id="${w.id}" style="min-height:34px;padding:3px 10px;border-radius:999px;font-size:11.5px;${isL?'background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald-dark);':''}">${isL?'✓ Learned':'✓ Learn'}</button></div><div class="vc-center"><div class="vc-vis">${w.vis}</div><div class="vc-word" dir="ltr">${esc(w.en)}</div></div><div class="vc-btns"><button type="button" class="btn btn-sm" data-action="dict-spk" data-id="${w.id}">🔊</button><button type="button" class="btn btn-sm" data-action="dict-slw" data-id="${w.id}">🐢</button><button type="button" class="btn btn-sm" data-action="dict-spl" data-id="${w.id}">🔤</button></div></div><div class="flip-back"><div class="vc-top" dir="ltr"><strong style="font-size:12px;opacity:0.9;">${esc(w.en)}</strong><button type="button" class="btn btn-sm" data-action="dict-spk" data-id="${w.id}" style="min-height:36px;background:rgba(255,255,255,0.18);border-color:transparent;color:#fff;">🔊</button></div><div class="vc-center"><div class="vc-fa rtl">${esc(w.fa)}</div></div><div class="rtl" style="text-align:center;font-size:11px;opacity:0.85;">برای بازگشت کلیک کنید</div></div></div></div>`;
+    }).join('');
+  }
+
+  /* 8. TAB 4: 3-LEVEL PRACTICE (45 QUESTIONS) */
+  const PRAC_Q = {
+    easy: [
+      ['l1','mcq',"A: Good morning.  B: _____.",["Fine, thanks.","Good morning.","I'm 12.","In Mehr."],1,"Good morning. Good morning.","در جواب Good morning می‌گوییم Good morning."],
+      ['l1','mcq',"A: How are you?  B: _____.",["I'm 12.","My name is Ali.","Fine, thank you.","In Bahman."],2,"How are you? Fine, thank you.","پاسخ احوال‌پرسی Fine, thank you است."],
+      ['l1','mcq',"A: What's your name?  B: _____ Ali.",["I'm","He's","She's","It's"],0,"What's your name? I'm Ali.","برای معرفی خود از I'm استفاده می‌کنیم."],
+      ['l1','mcq',"A: Good bye.  B: _____.",["Hello.","See you tomorrow.","I'm fine.","My name is Sara."],1,"Good bye. See you tomorrow.","در پاسخ خداحافظی می‌گوییم See you tomorrow."],
+      ['l1','mcq',"Which word means «پاک‌کن»?",["ruler","eraser","marker","clock"],1,"eraser","پاک‌کن برابر با eraser است."],
+      ['l2','mcq',"A: Who is that boy?  B: _____ my classmate, Ali.",["She's","He's","I'm","It's"],1,"Who is that boy? He's my classmate, Ali.","برای پسر از He's استفاده می‌کنیم."],
+      ['l2','mcq',"A: Who is that woman?  B: _____ Mrs. Bahrami.",["He's","She's","Who's","You're"],1,"Who is that woman? She's Mrs. Bahrami.","برای زن از She's استفاده می‌کنیم."],
+      ['l2','mcq',"_____ is my friend, Parham.",["Who","What","This","How"],2,"This is my friend, Parham.","برای معرفی دوستان از This is استفاده می‌کنیم."],
+      ['l2','mcq',"A: Nice to meet you.  B: Nice to meet you, _____.",["to","two","too","the"],2,"Nice to meet you, too.","کلمه too با دو o به معنی «هم» است."],
+      ['l2','mcq',"Which word means «کتابخانه»?",["classroom","library","school","door"],1,"library","کتابخانه برابر با library است."],
+      ['l3','mcq',"A: How old are you?  B: _____ twelve.",["He's","I'm","It's","She's"],1,"How old are you? I'm twelve.","برای گفتن سن خود می‌گوییم I'm twelve."],
+      ['l3','mcq',"A: _____ is your birthday?  B: It's in Mehr.",["Who","How","When","What"],2,"When is your birthday? It's in Mehr.","برای پرسیدن زمان تولد از When استفاده می‌کنیم."],
+      ['l3','mcq',"Which number is 'twelve'?",["2","11","12","20"],2,"twelve","عدد ۱۲ برابر با twelve است."],
+      ['l3','mcq',"A: Happy birthday!  B: _____!",["Thank you","Good morning","Bye","In Tir"],0,"Happy birthday! Thank you!","در پاسخ تبریک تولد می‌گوییم Thank you!"],
+      ['l3','mcq',"Which day is «جمعه»?",["Thursday","Saturday","Friday","Sunday"],2,"Friday","جمعه برابر با Friday است."]
+    ],
+    normal: [
+      ['l1','mcq',"My name is Mina Karimi. 'Karimi' is my _____ name.",["first","last","new","old"],1,"Karimi is my last name.","نام خانوادگی در انگلیسی last name است."],
+      ['l1','mcq',"Which greeting to a male teacher is CORRECT?",["Good morning, Mr. Ali.","Good morning, Mr. Karimi.","Good morning, Mrs. Karimi.","Good morning, Miss Karimi."],1,"Good morning, Mr. Karimi.","لقب Mr. فقط همراه نام خانوادگی (Karimi) می‌آید."],
+      ['l1','fill',"Type the missing word: _____ do you spell your last name?",["how"],"How do you spell your last name?","برای پرسیدن املای اسم از How استفاده می‌کنیم."],
+      ['l1','fill',"Type the missing word: My name _____ Sara.",["is"],"My name is Sara.","بعد از My name فعل مفرد is می‌آید."],
+      ['l1','fill',"Type the missing word: I _____ fine, thank you.",["am"],"I am fine, thank you.","برای فاعل I از فعل am استفاده می‌کنیم."],
+      ['l2','fill',"Type the missing word: Nice to meet you, _____.",["too"],"Nice to meet you, too.","کلمه too (با دو o) به معنی «هم» است."],
+      ['l2','mcq',"What's _____ name? — His name is Reza.",["her","his","my","your"],1,"What's his name? His name is Reza.","برای پسر از صفت ملکی his استفاده می‌کنیم."],
+      ['l2','fill',"Type the question word: _____ is that girl? — She's Mina.",["who"],"Who is that girl? She's Mina.","برای پرسیدن «آن دختر کیست؟» از Who استفاده می‌کنیم."],
+      ['l2','mcq',"What's _____ last name? — Her last name is Hosseini.",["his","her","he's","she's"],1,"What's her last name? Her last name is Hosseini.","برای دختر از صفت ملکی her استفاده می‌کنیم."],
+      ['l2','fill',"Type the missing word: _____ is my classmate, Sara.",["this"],"This is my classmate, Sara.","برای معرفی دیگران می‌گوییم This is my..."],
+      ['l3','fill',"Type the preposition: My birthday is _____ Bahman.",["in"],"My birthday is in Bahman.","قبل از تمام ماه‌ها فقط حرف اضافه in می‌آید."],
+      ['l3','fill',"Type 13 in English letters: _____",["thirteen"],"thirteen","املای صحیح عدد ۱۳: thirteen."],
+      ['l3','fill',"Type 40 in English letters: _____",["forty"],"forty","عدد ۴۰ (forty) حرف u ندارد!"],
+      ['l3','fill',"Type the question word: _____ is Ali's birthday? — It's in Farvardin.",["when"],"When is Ali's birthday?","برای پرسیدن تاریخ تولد از When استفاده می‌کنیم."],
+      ['l3','mcq',"Which English month is «فوریه»?",["January","February","March","April"],1,"February","فوریه برابر با February است."]
+    ],
+    hard: [
+      ['l1','mcq',"Which sentence is 100% CORRECT?",["Good morning, Mr. Ali.","Good morning, Mrs. Mina.","Good morning, Mr. Karimi.","Good morning, Miss Reza."],2,"Good morning, Mr. Karimi.","القاب فقط قبل از نام خانوادگی می‌آیند!"],
+      ['l1','scr',"Build the correct question:",["How","do","you","spell","your","last","name?"],"How do you spell your last name?","ترتیب صحیح: How do you spell your last name?"],
+      ['l1','scr',"Build the correct sentence:",["My","first","name","is","Mina."],"My first name is Mina.","ترتیب صحیح: My first name is Mina."],
+      ['l1','mcq',"Spot the WRONG sentence:",["I'm Ali.","My name is Sara.","What's your first name? Karimi.","Nice to meet you, too."],2,"What's your first name? Mina.","Karimi نام خانوادگی (last name) است نه نام کوچک!"],
+      ['l1','mcq',"Which item is a Classroom Object?",["classmate","pencil sharpener","librarian","birthday"],1,"pencil sharpener","مدادتراش (pencil sharpener) از اشیای کلاس درس است."],
+      ['l2','mcq',"Which sentence is 100% CORRECT?",["He's name is Reza.","His name is Reza.","She's name is Zahra.","Her is Mina."],1,"His name is Reza.","قبل از اسم (name) باید صفت ملکی His بیاید نه He's."],
+      ['l2','scr',"Build the introduction:",["This","is","my","teacher,","Mr.","Karimi."],"This is my teacher, Mr. Karimi.","معرفی معلم: This is my teacher, Mr. Karimi."],
+      ['l2','scr',"Build the greeting reply:",["Nice","to","meet","you,","too."],"Nice to meet you, too.","پاسخ صحیح با too در انتها."],
+      ['l2','mcq',"Which sentence is 100% CORRECT?",["Who is that girl? He's Mina.","Who is that man? She's Mr. Ahmadi.","Who is that woman? She's Mrs. Bahrami.","Who is that boy? Her name is Ali."],2,"Who is that woman? She's Mrs. Bahrami.","تطابق صحیح جنسیت و ضمیر: woman → She's Mrs. Bahrami."],
+      ['l2','scr',"Build the classroom request:",["Can","you","write","it","on","the","board?"],"Can you write it on the board?","جمله گفتگو با معلم صفحه ۱۲."],
+      ['l3','mcq',"Which sentence about age is 100% CORRECT?",["I have 13 years old.","I'm thirteen years old.","He have 20.","She is 14 year old."],1,"I'm thirteen years old.","برای بیان سن از افعال بودن (I'm) استفاده می‌کنیم، نه have!"],
+      ['l3','mcq',"Which sentence about birthdays is 100% CORRECT?",["It's on Mehr.","My birthday is in Bahman.","Ali birthday is in Tir.","Her birthday are in October."],1,"My birthday is in Bahman.","قبل از نام ماه‌ها همیشه حرف اضافه in می‌آید."],
+      ['l3','scr',"Build the age question:",["How","old","is","your","sister?"],"How old is your sister?","سوال سن خواهر: How old is your sister?"],
+      ['l3','scr',"Build the birthday sentence:",["Her","birthday","is","in","Tir."],"Her birthday is in Tir.","قبل از ماه تولد حرف اضافه in می‌آید."],
+      ['l3','mcq',"Which spelling pair is 100% CORRECT?",["fourteen / fourty","eightteen / eighty","fifteen / fifty","twelf / twenty"],2,"fifteen, fifty","فقط جفت fifteen / fifty کاملاً درست است."]
+    ]
+  };
+
+  let pLvl = 'easy', pFilt = 'all', pList = [], pIdx = 0, pRight = 0, pStreak = 0, pMissed = [], scrPicked = [], scrBank = [];
+  const updateBestPrac = () => { ['easy','normal','hard'].forEach(l => { document.getElementById(`best-${l}`).textContent = `Best: ${bestPrac[l]} / 15`; }); };
+  function startPrac(custom) { pList = custom ? custom.slice() : PRAC_Q[pLvl].filter(q => pFilt === 'all' || q[0] === pFilt); pIdx = 0; pRight = 0; pStreak = 0; pMissed = []; renderPracQ(); }
+
+  function renderPracQ() {
+    document.getElementById('prac-streak').textContent = `🔥 ${pStreak}`;
+    if (pIdx >= pList.length) { renderPracDone(); return; }
+    const [les, type, qTxt, data, ansOrAu, auOrFa, faMaybe] = pList[pIdx];
+    const tot = pList.length;
+    document.getElementById('prac-counter').textContent = `${pIdx + 1} / ${tot}`;
+    document.getElementById('prac-bar').style.width = `${((pIdx + 1) / tot) * 100}%`;
+    const audio = type === 'mcq' ? auOrFa : ansOrAu;
+    const fa = type === 'mcq' ? faMaybe : auOrFa;
+
+    let body = '';
+    if (type === 'mcq') body = `<div class="grid-2" style="margin-bottom:12px;">${data.map((o, i) => `<button type="button" class="opt-btn pq-o" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+    else if (type === 'fill') body = `<div style="display:flex;gap:8px;max-width:440px;margin-bottom:12px;"><input id="pq-in" class="input-field ltr" type="text" autocomplete="off" spellcheck="false" placeholder="Type answer..."><button type="button" id="pq-chk" class="btn btn-primary">Check ✓</button></div>`;
+    else { scrPicked = []; scrBank = shuffle(data.map((w, i) => ({ id: i, text: w }))); body = `<div id="pq-sa" class="scramble-zone"></div><div id="pq-sb" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" dir="ltr"></div><div style="display:flex;gap:8px;margin-bottom:12px;"><button type="button" id="pq-sr" class="btn btn-sm">Reset</button><button type="button" id="pq-sc" class="btn btn-emerald btn-sm">Check ✓</button></div>`; }
+
+    document.getElementById('prac-body').innerHTML = `<div class="q-box" dir="ltr">${pIdx + 1}. ${esc(qTxt)}</div>${body}<div id="pq-fb" style="display:none;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:700;margin-bottom:12px;"></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;"><button type="button" id="pq-hear" class="btn btn-sm" style="display:none;">🔊 Hear Correct Sentence</button><button type="button" id="pq-next" class="btn btn-primary" style="display:none;">${pIdx < tot - 1 ? 'Next →' : 'مشاهده کارنامه'}</button></div>`;
+    document.getElementById('pq-hear').addEventListener('click', function () { SpeechManager.speak(audio, false, this); });
+    document.getElementById('pq-next').addEventListener('click', () => { pIdx++; renderPracQ(); });
+
+    const finish = (ok, rightTxt) => {
+      const pts = pLvl === 'easy' ? 10 : pLvl === 'normal' ? 15 : 20;
+      const fb = document.getElementById('pq-fb'); fb.style.display = 'block';
+      if (ok) { pRight++; pStreak++; addStars(pts); fb.style.background = 'var(--emerald-soft)'; fb.style.color = 'var(--emerald-dark)'; fb.innerHTML = `<div class="ltr">✅ Correct! (+${pts} ⭐)</div><div class="rtl" style="margin-top:4px;color:var(--text);">💡 توضیح: ${esc(fa)}</div>`; }
+      else { pStreak = 0; pMissed.push(pList[pIdx]); fb.style.background = 'var(--rose-soft)'; fb.style.color = 'var(--rose-dark)'; fb.innerHTML = `<div class="ltr">❌ Correct: <strong>${esc(rightTxt)}</strong></div><div class="rtl" style="margin-top:4px;color:var(--text);">💡 توضیح: ${esc(fa)}</div>`; }
+      document.getElementById('prac-streak').textContent = `🔥 ${pStreak}`;
+      document.getElementById('pq-hear').style.display = 'inline-flex';
+      document.getElementById('pq-next').style.display = 'inline-flex';
+    };
+
+    if (type === 'mcq') {
+      document.querySelectorAll('#prac-body .pq-o').forEach(b => b.addEventListener('click', () => {
+        const i = parseInt(b.getAttribute('data-i'), 10), all = document.querySelectorAll('#prac-body .pq-o');
+        all.forEach(x => { x.disabled = true; });
+        if (i === ansOrAu) { all[i].classList.add('correct', 'glow-ok'); finish(true, data[ansOrAu]); }
+        else { all[i].classList.add('wrong', 'shake'); all[ansOrAu].classList.add('correct'); finish(false, data[ansOrAu]); }
+      }));
+    } else if (type === 'fill') {
+      const go = () => { const inp = document.getElementById('pq-in'); if (inp.disabled) return; const v = inp.value.trim().toLowerCase(); if (!v) return; inp.disabled = true; document.getElementById('pq-chk').disabled = true; finish(data.includes(v), data[0]); };
+      document.getElementById('pq-chk').addEventListener('click', go);
+      document.getElementById('pq-in').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    } else {
+      renderScr();
+      document.getElementById('pq-sr').addEventListener('click', () => { scrPicked = []; scrBank = shuffle(data.map((w, i) => ({ id: i, text: w }))); renderScr(); });
+      document.getElementById('pq-sc').addEventListener('click', () => { document.getElementById('pq-sc').disabled = true; finish(scrPicked.map(x => x.text).join(' ') === data.join(' '), data.join(' ')); });
+    }
+  }
+
+  function renderScr() {
+    const ans = document.getElementById('pq-sa'), bnk = document.getElementById('pq-sb');
+    ans.innerHTML = scrPicked.length ? scrPicked.map((w, i) => `<button type="button" class="w-chip picked" data-u="${i}">${esc(w.text)}</button>`).join('') : `<span style="font-size:12px;color:var(--text-muted);">Tap words below in order...</span>`;
+    bnk.innerHTML = scrBank.map((w, i) => `<button type="button" class="w-chip" data-p="${i}">${esc(w.text)}</button>`).join('');
+    ans.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { scrBank.push(scrPicked.splice(parseInt(b.getAttribute('data-u'), 10), 1)[0]); renderScr(); }));
+    bnk.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { scrPicked.push(scrBank.splice(parseInt(b.getAttribute('data-p'), 10), 1)[0]); renderScr(); }));
+  }
+
+  function renderPracDone() {
+    const tot = pList.length, pct = tot ? Math.round((pRight / tot) * 100) : 0;
+    if (pFilt === 'all' && tot === 15 && pRight > bestPrac[pLvl]) { bestPrac[pLvl] = pRight; Store.set('p1mr_best_prac', bestPrac); updateBestPrac(); }
+    if (pct >= 80) launchConfetti();
+    const pts = pLvl === 'easy' ? 10 : pLvl === 'normal' ? 15 : 20, box = document.getElementById('prac-body');
+    box.innerHTML = `${buildReportCard({ uid:'prac', title:'تمرین ۳ سطحی (Prospect 1)', badge:pLvl.toUpperCase(), scoreText:`${pRight} از ${tot}`, pct, starsGain:pRight * pts })}<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">${pMissed.length ? `<button type="button" class="btn btn-sm rtl" id="btn-p-miss">🔄 مرور اشتباهات (${pMissed.length})</button>` : ''}<button type="button" class="btn btn-sm rtl" id="btn-p-re">تکرار تمرین</button><button type="button" class="btn btn-primary btn-sm rtl" id="btn-p-full">📸 کارنامه کلی</button></div>`;
+    syncReportBanners(); animateRings(box);
+    const m = document.getElementById('btn-p-miss'); if (m) m.addEventListener('click', () => startPrac(pMissed));
+    document.getElementById('btn-p-re').addEventListener('click', () => startPrac());
+    document.getElementById('btn-p-full').addEventListener('click', openFullReport);
+  }
+
+  /* 9. TAB 5: 20-POINT EXAM, BLITZ & SPELLING BEE */
+  const EX_PARTS = { 1:'بخش A (۵ نمره — واژگان): گزینه درست را انتخاب کنید.', 2:'بخش B (۵ نمره — گرامر): با دقت به نکات گرامری پاسخ دهید.', 3:'بخش C (۵ نمره — مکالمه): بهترین پاسخ را برای گفتگو انتخاب کنید.', 4:'بخش D (۵ نمره — شنیداری و املا): به فایل صوتی گوش دهید و پاسخ درست را بزنید.' };
+  const EX_Q = [
+    [1,'mcq',"Which word means «تخته»?","در وسایل کلاس درس، به تخته چه می‌گوییم؟",["board","bag","notebook","window"],"board","تخته = board."],
+    [1,'mcq',"Which word means «خط‌کش»?","کدام کلمه انگلیسی به معنی خط‌کش است؟",["eraser","marker","ruler","clock"],"ruler","خط‌کش = ruler."],
+    [1,'mcq',"Which word means «کتابدار»?","به مسئول کتابخانه مدرسه چه می‌گوییم؟",["library","librarian","teacher","classmate"],"librarian","کتابدار = librarian."],
+    [1,'mcq',"Which number is 'sixteen'?","عدد انگلیسی sixteen برابر کدام عدد است؟",["6","16","60","17"],"16","sixteen = ۱۶."],
+    [1,'mcq',"Which Iranian month comes right after Mehr?","بعد از ماه مهر (Mehr) کدام ماه می‌آید؟",["Tir","Aban","Bahman","Esfand"],"Aban","مهر ← آبان (Aban)."],
+    [2,'mcq',"Who is that girl? — _____ my friend, Mina.","سوال درباره یک دختر (girl) است؛ He's یا She's؟",["He's","She's","I'm","It's"],"She's","برای دختر از She's استفاده می‌کنیم."],
+    [2,'mcq',"A: When is your birthday?  B: It's _____ Bahman.","قبل از نام ماه‌ها همیشه کدام حرف اضافه می‌آید؟",["on","at","in","to"],"in","قبل از ماه‌ها فقط in می‌آید."],
+    [2,'mcq',"A: How old are you?  B: _____ twelve.","برای بیان سن از فعل بودن استفاده می‌کنیم نه have!",["I have","I'm","He's","My name's"],"I'm","برای سن از I'm استفاده می‌کنیم."],
+    [2,'mcq',"Good morning, _____.","لقب Mr. یا Mrs. همیشه قبل از نام خانوادگی می‌آید!",["Mr. Ali","Mrs. Mina","Mr. Karimi","Miss Reza"],"Mr. Karimi","القاب فقط با نام خانوادگی می‌آیند."],
+    [2,'mcq',"_____ is that man? — He's Mr. Ahmadi.","برای پرسیدن «آن مرد کیست؟» چه کلمه‌ای می‌آید؟",["What","When","Who","How"],"Who","برای پرسیدن نام شخص از Who استفاده می‌کنیم."],
+    [3,'mcq',"A: Nice to meet you.  B: _____.", "پاسخ مودبانه به «از آشنایی با شما خوشبختم» چیست؟",["Nice to meet you, too.","I'm 12.","In Mehr.","Good bye."],"Nice to meet you, too.","پاسخ صحیح با too در انتها است."],
+    [3,'mcq',"A: How are you?  B: _____.", "پاسخ مناسب برای احوال‌پرسی کدام است؟",["My name is Mina.","Fine, thank you.","It's in Bahman.","Who is that boy?"],"Fine, thank you.","پاسخ احوال‌پرسی: Fine, thank you."],
+    [3,'mcq',"A: What's your last name?  B: _____.", "سوال درباره نام خانوادگی (last name) است.",["Mina","Karimi","12 years old","Good afternoon"],"Karimi","Karimi نام خانوادگی است."],
+    [3,'mcq',"_____ is my friend, Parham.", "برای معرفی دوست کنار خودمان چه می‌گوییم؟",["Who","What","This","When"],"This","برای معرفی دوست می‌گوییم This is..."],
+    [3,'mcq',"A: Happy birthday!  B: _____!", "در جواب تبریک تولد چه می‌گوییم؟",["Thank you","Good morning","See you tomorrow","Excuse me"],"Thank you","پاسخ تبریک تولد: Thank you!"],
+    [4,'aud',"🎧 Listen! Which number do you hear?","روی 🔊 بزن و به عدد گوش بده (۱۳ یا ۳۰؟).",["3","13","30","31"],"13","در صوت عدد thirteen (۱۳) گفته شد.","I'm thirteen years old."],
+    [4,'aud',"🎧 Listen! Which number do you hear?","روی 🔊 بزن و بین ۱۴ و ۴۰ تشخیص بده!",["4","14","40","44"],"40","در صوت عدد forty (۴۰) گفته شد.","My father is forty."],
+    [4,'aud',"🎧 Listen! Which month do you hear?","به تاریخ تولد گوش بده و ماه درست را انتخاب کن.",["Bahman","Mehr","Esfand","Farvardin"],"Esfand","ماه گفته‌شده Esfand (اسفند) است.","My birthday is in Esfand."],
+    [4,'aud',"🎧 Listen! Which spelling is correct?","به کلمه گوش بده و املای درست آن را پیدا کن.",["twelv","twelve","twelf","twenty"],"twelve","املای صحیح ۱۲: twelve.","twelve"],
+    [4,'aud',"🎧 Listen! Which spelling is correct?","به نام روز هفته گوش بده و املای درست آن را بزن.",["Wensday","Wednsday","Wednesday","Wendsday"],"Wednesday","املای صحیح چهارشنبه: Wednesday.","Wednesday"]
+  ];
+
+  let exItems = [], exAns = {}, exIdx = 0, exDone = false, exSec = 0, exTimer = null;
+  function startExam() {
+    exItems = EX_Q.map((r, i) => ({ p:r[0], t:r[1], q:r[2], h:r[3], so:shuffle(r[4]), a:r[5], fa:r[6], au:r[7]||'', n:i+1 }));
+    exAns = {}; exIdx = 0; exDone = false; confirmExamSubmit = false; exSec = 0;
+    if (exTimer) clearInterval(exTimer);
+    exTimer = setInterval(() => { if (!exDone && curTab === 'exam' && curExamSub === 'official') { exSec++; document.getElementById('exam-timer').textContent = `⏱ ${String(Math.floor(exSec/60)).padStart(2,'0')}:${String(exSec%60).padStart(2,'0')}`; } }, 1000);
+    document.getElementById('exam-timer').textContent = '⏱ 00:00';
+    renderExam();
+  }
+
+  function renderExam() {
+    document.getElementById('exam-ans-chip').textContent = `${Object.keys(exAns).length} / 20`;
+    if (exDone) { renderExamDone(); return; }
+    const q = exItems[exIdx], saved = exAns[exIdx] || '';
+    const nav = `<div class="exam-pills">${exItems.map((_, i) => `<button type="button" class="epill ${i===exIdx?'current':''} ${exAns[i]?'answered':''}" data-ep="${i}">${i+1}</button>`).join('')}</div>`;
+    const aud = q.t === 'aud' ? `<div style="display:flex;gap:8px;margin-bottom:12px;" dir="ltr"><button type="button" class="btn btn-primary btn-sm" id="ex-p">🔊 Listen</button><button type="button" class="btn btn-sm" id="ex-ps">🐢 Slow</button></div>` : '';
+    document.getElementById('exam-body').innerHTML = `${nav}<div class="teacher-note" style="margin-bottom:10px;padding:9px 13px;" dir="rtl">${EX_PARTS[q.p]}</div><div class="q-box" dir="ltr">${q.n}. ${esc(q.q)}</div><div class="q-helper" dir="rtl">💡 راهنما: ${esc(q.h)}</div>${aud}<div class="grid-2" style="margin-bottom:14px;" dir="ltr">${q.so.map((o, i) => `<button type="button" class="opt-btn ex-o ${saved===o?'selected':''}" data-eo="${i}">${esc(o)}</button>`).join('')}</div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);padding-top:12px;"><div style="display:flex;gap:6px;" dir="ltr"><button type="button" class="btn btn-sm" id="ex-pr" ${exIdx===0?'disabled':''}>← Prev</button><button type="button" class="btn btn-primary btn-sm" id="ex-nx" ${exIdx===19?'disabled':''}>Next →</button></div><div class="rtl" style="display:flex;gap:6px;">${confirmExamSubmit?`<button type="button" class="btn btn-emerald btn-sm" id="ex-sub-ok">✅ تأیید ثبت نهایی</button><button type="button" class="btn btn-sm" id="ex-sub-no">انصراف</button>`:`<button type="button" class="btn btn-emerald btn-sm" id="ex-sub-ask">پایان و تصحیح آزمون</button>`}</div></div>`;
+    document.querySelectorAll('#exam-body [data-ep]').forEach(b => b.addEventListener('click', () => { confirmExamSubmit = false; exIdx = parseInt(b.getAttribute('data-ep'), 10); renderExam(); }));
+    const pb = document.getElementById('ex-p'); if (pb) pb.addEventListener('click', function () { SpeechManager.speak(q.au, false, this); });
+    const ps = document.getElementById('ex-ps'); if (ps) ps.addEventListener('click', function () { SpeechManager.speak(q.au, true, this); });
+    document.querySelectorAll('#exam-body .ex-o').forEach(b => b.addEventListener('click', () => { exAns[exIdx] = q.so[parseInt(b.getAttribute('data-eo'), 10)]; renderExam(); }));
+    document.getElementById('ex-pr').addEventListener('click', () => { if (exIdx > 0) { confirmExamSubmit = false; exIdx--; renderExam(); } });
+    document.getElementById('ex-nx').addEventListener('click', () => { if (exIdx < 19) { confirmExamSubmit = false; exIdx++; renderExam(); } });
+    const ask = document.getElementById('ex-sub-ask'); if (ask) ask.addEventListener('click', () => { confirmExamSubmit = true; renderExam(); });
+    const no = document.getElementById('ex-sub-no'); if (no) no.addEventListener('click', () => { confirmExamSubmit = false; renderExam(); });
+    const ok = document.getElementById('ex-sub-ok'); if (ok) ok.addEventListener('click', () => { exDone = true; if (exTimer) clearInterval(exTimer); renderExam(); });
+  }
+
+  function renderExamDone() {
+    const ps = { 1:0, 2:0, 3:0, 4:0 }; let right = 0;
+    const keyHtml = exItems.map((q, i) => {
+      const ua = exAns[i] || '', ok = ua === q.a;
+      if (ok) { right++; ps[q.p]++; }
+      return `<div style="padding:10px 12px;border-radius:12px;border:1px solid ${ok?'var(--emerald)':'var(--rose)'};background:${ok?'var(--emerald-soft)':'var(--rose-soft)'};margin-bottom:8px;"><div class="ltr" style="font-size:13px;font-weight:700;">${q.n}. ${esc(q.q)}</div><div class="ltr" style="font-size:12px;margin-top:3px;">Your answer: <b>${ua?esc(ua):'(Blank)'}</b> ${ok?'✅':`❌ → Correct: <b>${esc(q.a)}</b>`}</div><div class="rtl" style="font-size:12px;margin-top:4px;">💡 ${esc(q.fa)}</div></div>`;
+    }).join('');
+    const pct = Math.round((right / 20) * 100);
+    if (right > bestExam) { bestExam = right; Store.set('p1mr_best_exam', bestExam); }
+    addStars(right * 5); if (pct >= 80) launchConfetti();
+    const extra = `<div class="report-stats" style="margin-bottom:10px;"><div class="r-stat">🖼️ واژگان: ${ps[1]}/5</div><div class="r-stat">📘 گرامر: ${ps[2]}/5</div><div class="r-stat">💬 مکالمه: ${ps[3]}/5</div><div class="r-stat">🎧 شنیداری: ${ps[4]}/5</div></div>`;
+    const box = document.getElementById('exam-body');
+    box.innerHTML = `${buildReportCard({ uid:'exam20', title:'آزمون جامع ۲۰ نمره‌ای (Prospect 1)', badge:`نمره: ${right} از ۲۰`, scoreText:`${right} / 20`, pct, starsGain:right * 5, extra })}<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;"><button type="button" class="btn btn-primary btn-sm rtl" id="btn-ex-re">🔄 آزمون مجدد</button><button type="button" class="btn btn-sm rtl" id="btn-ex-key">📋 کلید و پاسخنامه تشریحی</button><button type="button" class="btn btn-emerald btn-sm rtl" id="btn-ex-full">📸 کارنامه کلی</button></div><div id="ex-key-box" style="display:none;">${keyHtml}</div>`;
+    syncReportBanners(); animateRings(box);
+    document.getElementById('btn-ex-re').addEventListener('click', startExam);
+    document.getElementById('btn-ex-full').addEventListener('click', openFullReport);
+    document.getElementById('btn-ex-key').addEventListener('click', () => { const k = document.getElementById('ex-key-box'); k.style.display = k.style.display === 'none' ? 'block' : 'none'; });
+  }
+
+  /* Blitz (12 rounds) */
+  const BLITZ_Q = [
+    ["Good morning.",["Good morning.","I'm 12.","In Bahman."],0,"پاسخ Good morning برابر با Good morning است."],
+    ["How are you?",["My name is Mina.","Fine, thank you.","She's Sara."],1,"پاسخ احوال‌پرسی Fine, thank you است."],
+    ["What's your first name?",["Karimi.","Mina.","In Mehr."],1,"first name یعنی نام کوچک."],
+    ["What's your last name?",["Karimi.","Ali.","Twelve."],0,"last name یعنی نام خانوادگی."],
+    ["Nice to meet you.",["Nice to meet you, too.","Thank you.","Good bye."],0,"در پاسخ به Nice to meet you کلمه too اضافه می‌شود."],
+    ["Who is that boy?",["She's Mina.","He's my classmate, Ali.","It's in Bahman."],1,"برای boy از He's استفاده می‌کنیم."],
+    ["Who is that woman?",["He's Mr. Ahmadi.","She's Mrs. Bahrami.","I'm 12."],1,"برای woman از She's استفاده می‌کنیم."],
+    ["What's his name?",["His name is Reza.","Her name is Zahra.","In Tir."],0,"برای پسر از His name is استفاده می‌کنیم."],
+    ["How old are you?",["I'm twelve.","It's in Mehr.","Great, thanks."],0,"پاسخ سن با I'm ... داده می‌شود."],
+    ["When is your birthday?",["I'm 13.","It's in Mehr.","He's Ali."],1,"پاسخ تاریخ تولد با in + ماه است."],
+    ["Happy birthday!",["Thank you!","Good afternoon.","What's your name?"],0,"پاسخ تبریک تولد: Thank you!"],
+    ["How old is your sister?",["She's fourteen years old.","He's twenty.","In October."],0,"برای sister از She's استفاده می‌کنیم."]
+  ];
+  let blList = [], blIdx = 0, blRight = 0, blStreak = 0;
+  function startBlitz() { blList = shuffle(BLITZ_Q); blIdx = 0; blRight = 0; blStreak = 0; renderBlitz(); }
+  function renderBlitz() {
+    document.getElementById('bl-streak').textContent = `🔥 ${blStreak}`;
+    if (blIdx >= blList.length) {
+      document.getElementById('bl-counter').textContent = 'Done!';
+      if (blRight > bestGames.blitz) { bestGames.blitz = blRight; Store.set('p1mr_best_games', bestGames); }
+      const pct = Math.round((blRight / 12) * 100); if (pct >= 80) launchConfetti();
+      const box = document.getElementById('bl-body');
+      box.innerHTML = `${buildReportCard({ uid:'blitz', title:'⚡ تطبیق سریع سوال و جواب', badge:`${blRight} از 12`, scoreText:`${blRight} / 12`, pct, starsGain:blRight * 10 })}<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm rtl" id="btn-bl-re">🔁 بازی مجدد</button><button type="button" class="btn btn-emerald btn-sm rtl" id="btn-bl-full">📸 کارنامه کلی</button></div>`;
+      syncReportBanners(); animateRings(box);
+      document.getElementById('btn-bl-re').addEventListener('click', startBlitz);
+      document.getElementById('btn-bl-full').addEventListener('click', openFullReport);
+      return;
+    }
+    const [q, opts, a, fa] = blList[blIdx];
+    document.getElementById('bl-counter').textContent = `${blIdx + 1} / 12`;
+    document.getElementById('bl-body').innerHTML = `<div class="q-box" dir="ltr" style="text-align:center;font-size:17.5px;">"${esc(q)}"</div><div class="grid-3" style="margin-bottom:12px;" dir="ltr">${opts.map((o, i) => `<button type="button" class="opt-btn blo" data-bi="${i}" style="text-align:center;">${esc(o)}</button>`).join('')}</div><div id="bl-fb" class="rtl" style="text-align:center;font-size:13.5px;font-weight:700;min-height:24px;margin-bottom:10px;"></div><div style="text-align:center;"><button type="button" id="bl-nx" class="btn btn-primary btn-sm" style="display:none;">${blIdx < 11 ? 'Next →' : 'مشاهده کارنامه'}</button></div>`;
+    document.querySelectorAll('#bl-body .blo').forEach(b => b.addEventListener('click', () => {
+      const i = parseInt(b.getAttribute('data-bi'), 10), all = document.querySelectorAll('#bl-body .blo');
+      all.forEach(x => { x.disabled = true; });
+      const fb = document.getElementById('bl-fb');
+      if (i === a) { blRight++; blStreak++; all[i].classList.add('correct', 'glow-ok'); addStars(10); fb.style.color = 'var(--emerald-dark)'; fb.textContent = `✅ عالی! (+10 ⭐) ${fa}`; }
+      else { blStreak = 0; all[i].classList.add('wrong', 'shake'); all[a].classList.add('correct'); fb.style.color = 'var(--rose-dark)'; fb.textContent = `❌ پاسخ درست: ${opts[a]} — ${fa}`; }
+      document.getElementById('bl-streak').textContent = `🔥 ${blStreak}`;
+      SpeechManager.speak(`${q} ${opts[a]}`, false, null);
+      document.getElementById('bl-nx').style.display = 'inline-flex';
+    }));
+    document.getElementById('bl-nx').addEventListener('click', () => { blIdx++; renderBlitz(); });
+  }
+
+  /* Spelling Bee (12 rounds) */
+  const BEE_Q = [['twelve','۱۲ (دوازده)'],['thirteen','۱۳ (سیزده)'],['thirty','۳۰ (سی)'],['forty','۴۰ (چهل)'],['fifteen','۱۵ (پانزده)'],['eighteen','۱۸ (هجده)'],['library','کتابخانه'],['classmate','هم‌کلاسی'],['teacher','معلم'],['Tuesday','سه‌شنبه'],['Wednesday','چهارشنبه'],['eraser','پاک‌کن'],['notebook','دفتر مشق'],['birthday','تولد'],['computer','کامپیوتر']];
+  let beeList = [], beeIdx = 0, beeRight = 0, beeTiles = [], beeIn = [], beeDone = false;
+  function startBee() { beeList = shuffle(BEE_Q).slice(0, 12); beeIdx = 0; beeRight = 0; loadBee(); }
+  function loadBee() {
+    if (beeIdx >= beeList.length) {
+      document.getElementById('bee-counter').textContent = 'Done!';
+      if (beeRight > bestGames.bee) { bestGames.bee = beeRight; Store.set('p1mr_best_games', bestGames); }
+      const pct = Math.round((beeRight / 12) * 100); if (pct >= 80) launchConfetti();
+      const box = document.getElementById('bee-body');
+      box.innerHTML = `${buildReportCard({ uid:'bee', title:'🎧 چالش شنیداری و املا', badge:`${beeRight} از 12`, scoreText:`${beeRight} / 12`, pct, starsGain:beeRight * 15 })}<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm rtl" id="btn-bee-re">🔁 بازی مجدد</button><button type="button" class="btn btn-emerald btn-sm rtl" id="btn-bee-full">📸 کارنامه کلی</button></div>`;
+      syncReportBanners(); animateRings(box);
+      document.getElementById('btn-bee-re').addEventListener('click', startBee);
+      document.getElementById('btn-bee-full').addEventListener('click', openFullReport);
+      return;
+    }
+    beeDone = false; beeTiles = shuffle(beeList[beeIdx][0].toLowerCase().split('').map((ch, i) => ({ id: i, ch, used: false }))); beeIn = [];
+    document.getElementById('bee-counter').textContent = `${beeIdx + 1} / 12`;
+    renderBee();
+  }
+  function renderBee() {
+    const [w, fa] = beeList[beeIdx], tgt = w.toLowerCase();
+    const slots = tgt.split('').map((_, i) => `<div class="bee-slot ${beeIn[i]?'filled':''} ${beeDone?'correct':''}">${beeIn[i]?beeIn[i].ch:''}</div>`).join('');
+    document.getElementById('bee-body').innerHTML = `<div class="rtl" style="font-size:15.5px;font-weight:800;color:var(--accent);margin-bottom:10px;text-align:center;">معنی: ${esc(fa)}</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;" dir="ltr"><button type="button" class="btn btn-primary btn-sm" id="b-spk">🔊 Listen</button><button type="button" class="btn btn-sm" id="b-slw">🐢 Slow</button><button type="button" class="btn btn-sm" id="b-hnt" ${beeDone?'disabled':''}>💡 Hint</button></div><div class="bee-slots">${slots}</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:12px;" dir="ltr">${beeTiles.map((t, i) => `<button type="button" class="btn btn-sm bt" style="min-width:44px;font-size:17px;" data-ti="${i}" ${t.used||beeDone?'disabled':''}>${t.ch}</button>`).join('')}</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;" dir="ltr"><button type="button" class="btn btn-sm" id="b-und" ${beeDone?'disabled':''}>⌫ Undo</button><button type="button" class="btn btn-sm" id="b-clr" ${beeDone?'disabled':''}>Reset</button><button type="button" class="btn btn-emerald btn-sm" id="b-nx" style="display:${beeDone?'inline-flex':'none'};">${beeIdx<11?'Next →':'مشاهده کارنامه'}</button></div><div id="bee-fb" class="rtl" style="font-size:13.5px;font-weight:700;min-height:22px;text-align:center;"></div>`;
+    document.getElementById('b-spk').addEventListener('click', function () { SpeechManager.speak(w, false, this); });
+    document.getElementById('b-slw').addEventListener('click', function () { SpeechManager.speak(w, true, this); });
+    document.getElementById('b-hnt').addEventListener('click', beeHint);
+    document.getElementById('b-und').addEventListener('click', beeUndo);
+    document.getElementById('b-clr').addEventListener('click', () => { beeIn.forEach(x => { x.used = false; }); beeIn = []; renderBee(); });
+    document.getElementById('b-nx').addEventListener('click', () => { beeIdx++; loadBee(); });
+    document.querySelectorAll('#bee-body .bt').forEach(b => b.addEventListener('click', () => pickBee(parseInt(b.getAttribute('data-ti'), 10))));
+  }
+  function pickBee(i) {
+    if (beeDone) return;
+    const t = beeTiles[i]; if (!t || t.used) return;
+    t.used = true; beeIn.push(t);
+    const tgt = beeList[beeIdx][0].toLowerCase(), att = beeIn.map(x => x.ch).join('');
+    if (att.length === tgt.length) {
+      if (att === tgt) { beeDone = true; beeRight++; addStars(15); renderBee(); const fb = document.getElementById('bee-fb'); fb.style.color = 'var(--emerald-dark)'; fb.textContent = `✅ عالی! ${beeList[beeIdx][0]} (+15 ⭐)`; SpeechManager.speak(beeList[beeIdx][0], false, null); }
+      else { renderBee(); const fb = document.getElementById('bee-fb'); fb.style.color = 'var(--rose-dark)'; fb.textContent = '❌ املا هنوز درست نیست! دوباره تلاش کن.'; }
+    } else renderBee();
+  }
+  const beeUndo = () => { if (!beeDone && beeIn.length) { beeIn.pop().used = false; renderBee(); } };
+  const beeHint = () => { if (beeDone) return; const tgt = beeList[beeIdx][0].toLowerCase(); let k = 0; while (k < beeIn.length && beeIn[k].ch === tgt[k]) k++; while (beeIn.length > k) beeIn.pop().used = false; const idx = beeTiles.findIndex(t => !t.used && t.ch === tgt[beeIn.length]); if (idx > -1) pickBee(idx); };
+
+  /* 10. GLOBAL EVENT DELEGATION & INIT */
+  function wireDelegation() {
+    document.body.addEventListener('click', e => {
+      const el = e.target.closest('[data-action]');
+      if (el) {
+        const a = el.getAttribute('data-action');
+        if (a === 'open-report') return openFullReport();
+        if (a === 'toggle-theme') { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); Store.set('p1mr_theme', n); document.getElementById('theme-btn').textContent = n === 'dark' ? '☀️' : '🌙'; return; }
+        if (a === 'switch-tab') { SpeechManager.stop(); curTab = el.getAttribute('data-tab'); document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active')); document.getElementById(`tab-${curTab}`).classList.add('active'); document.querySelectorAll('[data-action="switch-tab"]').forEach(x => x.classList.remove('active')); el.classList.add('active'); try { scrollTo({ top:0, behavior:'smooth' }); } catch (err) { scrollTo(0,0); } return; }
+        if (a === 'switch-gsub') { const id = el.getAttribute('data-gsub'); document.querySelectorAll('#tab-guide .sub-panel').forEach(p => p.classList.remove('active')); document.getElementById(`gsub-${id}`).classList.add('active'); document.querySelectorAll('#guide-pills .pill').forEach(x => x.classList.remove('active')); el.classList.add('active'); return; }
+        if (a === 'speak') return SpeechManager.speak(el.getAttribute('data-text'), false, el);
+        if (a === 'speak-slow') return SpeechManager.speak(el.getAttribute('data-text'), true, el);
+        if (a === 'toggle-box-fa') { const b = el.closest('.tb-box'); if (b) { const h = b.classList.toggle('hide-fa'); el.textContent = h ? '👁️ نمایش ترجمه' : '👁️ مخفی کردن ترجمه'; } return; }
+        if (a === 'drill-opt') {
+          const les = el.getAttribute('data-les'), idx = parseInt(el.getAttribute('data-idx'), 10), val = el.getAttribute('data-val'), item = DRILLS[les][idx];
+          const blank = document.getElementById(`db-${les}-${idx}`), fb = document.getElementById(`df-${les}-${idx}`);
+          if (val === item[3]) { blank.textContent = val; blank.classList.add('ok'); fb.style.color = 'var(--emerald-dark)'; fb.textContent = `✅ آفرین! (+5 ⭐) ${item[5]}`; fb.classList.add('show'); if (!el.dataset.done) { el.dataset.done = '1'; addStars(5); } SpeechManager.speak(item[4], false, el); }
+          else { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 380); fb.style.color = 'var(--rose-dark)'; fb.textContent = `❌ دوباره تلاش کن! ${item[5]}`; fb.classList.add('show'); }
+          return;
+        }
+        if (a === 'switch-lab') { labMode = el.getAttribute('data-lmode'); document.querySelectorAll('#lab-pills .pill').forEach(x => x.classList.remove('active')); el.classList.add('active'); renderLabControls(); return; }
+        if (a === 'lab-pick') { labSt[labMode][el.getAttribute('data-lk')] = el.getAttribute('data-lv'); renderLabControls(); return; }
+        if (a === 'speak-lab' || a === 'speak-lab-slow') return SpeechManager.speak(labPlain, a === 'speak-lab-slow', el);
+        if (a === 'filter-dict') { dictCat = el.getAttribute('data-dcat'); document.querySelectorAll('#dict-pills .pill').forEach(x => x.classList.remove('active')); el.classList.add('active'); renderDict(); return; }
+        if (a === 'reset-dict') { learnedSet.clear(); Store.set('p1mr_learned', []); updateDictUI(); renderDict(); return; }
+        if (a === 'stop-spell') { SpeechManager.stop(); document.getElementById('dict-spell-banner').classList.remove('show'); return; }
+        if (a === 'dict-spk' || a === 'dict-slw' || a === 'dict-spl' || a === 'dict-learn') {
+          e.stopPropagation(); const id = parseInt(el.getAttribute('data-id'), 10), w = DICT.find(x => x.id === id); if (!w) return;
+          if (a === 'dict-spk') SpeechManager.speak(w.en, false, el);
+          else if (a === 'dict-slw') SpeechManager.speak(w.en, true, el);
+          else if (a === 'dict-spl') {
+            const letters = w.en.replace(/[^a-zA-Z]/g, '').toUpperCase().split(''); if (!letters.length) return;
+            document.getElementById('dict-spell-word').textContent = w.en;
+            document.getElementById('dict-spell-tiles').innerHTML = letters.map((c, i) => `<span id="dst-${i}" class="letter-tile">${c}</span>`).join('');
+            document.getElementById('dict-spell-banner').classList.add('show');
+            SpeechManager.spell(w.en, idx => letters.forEach((_, i) => { const t = document.getElementById(`dst-${i}`); if (t) t.classList.toggle('active', i === idx); }), () => letters.forEach((_, i) => { const t = document.getElementById(`dst-${i}`); if (t) t.classList.remove('active'); }), el);
+          } else { if (learnedSet.has(id)) learnedSet.delete(id); else { learnedSet.add(id); addStars(5); } Store.set('p1mr_learned', [...learnedSet]); updateDictUI(); renderDict(); }
+          return;
+        }
+        if (a === 'select-level') { pLvl = el.getAttribute('data-level'); ['easy','normal','hard'].forEach(l => { document.getElementById(`lvl-${l}`).className = 'lvl-card' + (l === pLvl ? ` active-${l}` : ''); }); startPrac(); return; }
+        if (a === 'filter-prac') { pFilt = el.getAttribute('data-pfilter'); document.querySelectorAll('#prac-filters .pill').forEach(x => x.classList.remove('active')); el.classList.add('active'); startPrac(); return; }
+        if (a === 'switch-esub') { SpeechManager.stop(); curExamSub = el.getAttribute('data-esub'); document.querySelectorAll('#tab-exam .sub-panel').forEach(p => p.classList.remove('active')); document.getElementById(`esub-${curExamSub}`).classList.add('active'); document.querySelectorAll('#exam-pills .pill').forEach(x => x.classList.remove('active')); el.classList.add('active'); return; }
+      }
+      const card = e.target.closest('.flip-card'); if (card) card.classList.toggle('flipped');
+    });
+
+    document.getElementById('dict-search').addEventListener('input', renderDict);
+    document.getElementById('reportModal').addEventListener('click', e => { if (e.target === document.getElementById('reportModal')) closeFullReport(); });
+    window.addEventListener('keydown', e => {
+      if (curTab !== 'exam' || curExamSub !== 'bee') return;
+      if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+      if (beeDone && e.key === 'Enter') { beeIdx++; loadBee(); return; }
+      if (beeDone) return;
+      if (e.key === 'Backspace') { e.preventDefault(); beeUndo(); return; }
+      if (/^[a-zA-Z]$/.test(e.key)) { const idx = beeTiles.findIndex(t => !t.used && t.ch === e.key.toLowerCase()); if (idx > -1) pickBee(idx); }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-btn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('star-val').textContent = stars;
+    SpeechManager.init();
+    renderGuide(); renderStudentBar(); renderLabControls(); updateDictUI(); renderDict(); updateBestPrac(); startPrac(); startExam(); startBlitz(); startBee(); wireDelegation();
+  });
+})();
+</script>
+
+<!-- prospect-sync-bar -->
+<div id="prospect-sync-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  <a href="https://aminfallah801-a11y.github.io/prospect1/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);">📚 Grade 7</a>
+  <a href="https://aminfallah801-a11y.github.io/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0D9488;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);">🏠 Hub</a>
+</div>
+<div style="text-align:center;padding:10px 12px 64px;font-size:11.5px;color:#64748B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  Prospect 1 • Review (L1–3) & Photo Dictionary • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan
+</div>
+</body>
+</html>

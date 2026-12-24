@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Prospect 2 — Grade 8 Home | Amin Fallah</title>
+<meta name="theme-color" content="#059669">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.svg">
+<title>Prospect 2 — Grade 8 Home | Mohammad Amin Fallah</title>
 <style>
 :root {
   --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
@@ -11,6 +15,7 @@
   --accent: #059669; --accent-hover: #047857; --accent-soft: #ECFDF5;
   --indigo: #0284C7; --indigo-soft: #F0F9FF;
   --amber: #D97706; --amber-soft: #FFFBEB;
+  --rose: #E11D48; --rose-soft: #FFF1F2;
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
   --radius: 18px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -21,6 +26,7 @@
   --accent: #34D399; --accent-hover: #10B981; --accent-soft: rgba(52, 211, 153, 0.14);
   --indigo: #38BDF8; --indigo-soft: rgba(56, 189, 248, 0.14);
   --amber: #FBBF24; --amber-soft: rgba(245, 158, 11, 0.15);
+  --rose: #FB7185; --rose-soft: rgba(244, 63, 94, 0.15);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
 }
@@ -50,7 +56,7 @@ button { cursor: pointer; border: none; background: none; }
 .g-link:hover { border-color: var(--accent); color: var(--accent); }
 .g-link.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-.hero { background: linear-gradient(135deg, rgba(5,150,105,0.11), rgba(2,132,199,0.08)); border: 1px solid var(--border); border-radius: 24px; padding: 26px 24px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.hero { background: linear-gradient(135deg, rgba(5,150,105,0.11), rgba(2,132,199,0.08)); border: 1px solid var(--border); border-radius: 24px; padding: 26px 24px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .hero h1 { font-size: clamp(22px, 3.6vw, 30px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 6px; }
 .hero p { color: var(--text-muted); font-size: 14px; max-width: 600px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -58,6 +64,16 @@ button { cursor: pointer; border: none; background: none; }
 .cta-btn:hover { background: var(--accent-hover); }
 .ghost-btn { min-height: 42px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
 .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.prog-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+.prog-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.prog-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 640px) { .prog-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ps-box { background: var(--surface-2); border-radius: 12px; padding: 9px 12px; }
+.ps-val { font-size: 18px; font-weight: 900; line-height: 1.2; }
+.ps-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.p-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.p-fill { height: 100%; border-radius: 999px; background: var(--accent); width: 0%; transition: width 0.5s var(--ease); }
 
 .search-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 22px; }
 .search-inp { flex: 1 1 260px; max-width: 380px; min-height: 42px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 600; outline: none; }
@@ -75,11 +91,13 @@ button { cursor: pointer; border: none; background: none; }
 .card-icon { width: 44px; height: 44px; border-radius: 13px; background: var(--accent-soft); font-size: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
 .badge { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
-.badge-new { background: var(--amber-soft); color: var(--amber); }
 .badge-review { background: var(--indigo-soft); color: var(--indigo); }
+.badge-game { background: var(--rose-soft); color: var(--rose); }
+.badge-prog { background: var(--surface-2); color: var(--text); text-transform: none; }
 .card-title { font-size: 16.5px; font-weight: 800; line-height: 1.3; margin-bottom: 3px; }
 .card-fa { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
 .card-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 5px; }
+.card-prog-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
 .open-btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 700; }
 .open-btn:hover { background: var(--accent-hover); }
@@ -89,7 +107,7 @@ button { cursor: pointer; border: none; background: none; }
 .empty { text-align: center; padding: 40px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 18px; }
 .footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 16px; font-size: 12.5px; font-weight: 600; margin-top: auto; }
 .footer a { color: var(--accent); font-weight: 700; }
-@media (max-width: 600px) { .hero { padding: 20px 16px; } .search-inp { max-width: 100%; width: 100%; } }
+@media (max-width: 600px) { .hero { padding: 20px 16px; } .search-inp { max-width: 100%; width: 100%; } .top-actions .lbl { display: none; } }
 </style>
 </head>
 <body>
@@ -99,11 +117,12 @@ button { cursor: pointer; border: none; background: none; }
       <div class="brand-mark">P2</div>
       <div>
         <div class="brand-title">Prospect 2 — Grade 8</div>
-        <div class="brand-sub rtl">پایه هشتم • Amin Fallah</div>
+        <div class="brand-sub rtl">پایه هشتم • Mohammad Amin Fallah</div>
       </div>
     </div>
     <div class="top-actions">
-      <a class="pill-btn" href="../">🏠 All Grades</a>
+      <a class="pill-btn" href="../print-exam/">🖨️ <span class="lbl">Exam</span></a>
+      <a class="pill-btn" href="../">🏠 <span class="lbl">Hub</span></a>
       <button type="button" class="pill-btn icon-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
     </div>
   </div>
@@ -119,12 +138,26 @@ button { cursor: pointer; border: none; background: none; }
   <section class="hero">
     <div>
       <h1>Prospect 2 <span style="color:var(--accent);">Grade 8</span> <span class="rtl" style="font-size:0.75em;color:var(--text-muted);">(پایه هشتم)</span></h1>
-      <p>Interactive bilingual lessons and grammar reviews for 8th-grade English. Pick a lesson below to practice vocabulary, conversations, pronunciation, and quizzes.</p>
+      <p>Interactive bilingual lessons and grammar reviews for 8th-grade English with studio neural MP3 pronunciation, progress tracking, and instant quizzes.</p>
     </div>
     <div class="hero-actions">
-      <a class="cta-btn" href="https://aminfallah801-a11y.github.io/prospect2-lesson1/">Start Lesson 1 →</a>
+      <a class="cta-btn" href="./lesson1/">Start Lesson 1 →</a>
       <button type="button" class="ghost-btn" id="copy-btn">🔗 Copy Grade Link</button>
     </div>
+  </section>
+
+  <section class="prog-card" aria-label="Grade 8 Progress">
+    <div class="prog-head">
+      <div style="font-size:15px;font-weight:800;">📊 Grade 8 Progress <span class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:700;">(پیشرفت پایه هشتم)</span></div>
+      <span class="count-lbl" id="pg-pct">0% started</span>
+    </div>
+    <div class="prog-stats">
+      <div class="ps-box"><div class="ps-val" id="ps-stars" style="color:var(--amber);">⭐ 0</div><div class="ps-lbl">Grade Stars</div></div>
+      <div class="ps-box"><div class="ps-val" id="ps-started" style="color:var(--accent);">0 / 7</div><div class="ps-lbl">Lessons Started</div></div>
+      <div class="ps-box"><div class="ps-val" id="ps-words" style="color:var(--indigo);">0</div><div class="ps-lbl">Words Learned</div></div>
+      <div class="ps-box"><div class="ps-val" id="ps-arcade" style="color:var(--rose);">🎮 0</div><div class="ps-lbl">Arcade Stars</div></div>
+    </div>
+    <div class="p-bar"><div class="p-fill" id="p-fill"></div></div>
   </section>
 
   <div class="search-row">
@@ -142,61 +175,108 @@ button { cursor: pointer; border: none; background: none; }
 <script>
 (function () {
   'use strict';
-  const BASE = 'https://aminfallah801-a11y.github.io/';
   const GH = 'https://github.com/aminfallah801-a11y/';
+  const MONO_TREE = GH + 'aminfallah801-a11y.github.io/tree/main/prospect2/';
 
   const SECTIONS = [
     {
       title: '📖 Lessons (L1–L7 Complete!)', fa: 'همه درس‌های پایه هشتم',
       items: [
-        { repo: 'prospect2-lesson1', icon: '🌍', badge: 'Lesson 1', cls: '', title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
-        { repo: 'prospect2-lesson2', icon: '📅', badge: 'Lesson 2', cls: '', title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
-        { repo: 'prospect2-lesson3', icon: '⚽', badge: 'Lesson 3', cls: '', title: 'My Abilities', fa: 'درس ۳: توانایی‌های من', desc: "Can / can't abilities, flashcards, conversation & phonics." },
-        { repo: 'prospect2-lesson4', icon: '🩺', badge: 'Lesson 4', cls: '', title: 'My Health', fa: 'درس ۴: سلامتی من', desc: 'Aches & symptoms, doctor advice lab, st- clinic & 3-level quiz.' },
-        { repo: 'prospect2-lesson5', icon: '🕌', badge: 'Lesson 5', cls: '', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
-        { repo: 'prospect2-lesson6', icon: '⛰️', badge: 'Lesson 6', cls: '', isNew: true, title: 'My Village', fa: 'درس ۶: روستای من', desc: 'Mountain village, weather & seasons lab & 3-level quiz.' },
-        { repo: 'prospect2-lesson7', icon: '🎨', badge: 'Lesson 7', cls: '', isNew: true, title: 'My Hobbies', fa: 'درس ۷: سرگرمی‌های من', desc: 'Free time, love/enjoy + -ing lab, any & 3-level quiz.' }
+        { url: './lesson1/', code: MONO_TREE + 'lesson1', lsKey: 'p2_l1_', lsMode: 'std', isLesson: true, icon: '🌍', badge: 'Lesson 1', cls: '', title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
+        { url: './lesson2/', code: MONO_TREE + 'lesson2', lsKey: 'p2_l2_', lsMode: 'std', isLesson: true, icon: '📅', badge: 'Lesson 2', cls: '', title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
+        { url: './lesson3/', code: MONO_TREE + 'lesson3', lsKey: 'p2_l3_', lsMode: 'legacy', isLesson: true, icon: '⚽', badge: 'Lesson 3', cls: '', title: 'My Abilities', fa: 'درس ۳: توانایی‌های من', desc: "Can / can't abilities, flashcards, conversation & phonics." },
+        { url: './lesson4/', code: MONO_TREE + 'lesson4', lsKey: 'p2_l4_', lsMode: 'std', isLesson: true, icon: '🩺', badge: 'Lesson 4', cls: '', title: 'My Health', fa: 'درس ۴: سلامتی من', desc: 'Aches & symptoms, doctor advice lab, st- clinic & 3-level quiz.' },
+        { url: './lesson5/', code: MONO_TREE + 'lesson5', lsKey: 'p2_l5_', lsMode: 'std', isLesson: true, icon: '🕌', badge: 'Lesson 5', cls: '', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
+        { url: './lesson6/', code: MONO_TREE + 'lesson6', lsKey: 'p2_l6_', lsMode: 'std', isLesson: true, icon: '⛰️', badge: 'Lesson 6', cls: '', title: 'My Village', fa: 'درس ۶: روستای من', desc: 'Mountain village, weather & seasons lab & 3-level quiz.' },
+        { url: './lesson7/', code: MONO_TREE + 'lesson7', lsKey: 'p2_l7_', lsMode: 'std', isLesson: true, icon: '🎨', badge: 'Lesson 7', cls: '', title: 'My Hobbies', fa: 'درس ۷: سرگرمی‌های من', desc: 'Free time, love/enjoy + -ing lab, any & 3-level quiz.' }
       ]
     },
     {
       title: '🎮 Game Arcades & Reviews', fa: 'بازی‌ها و مرور گرامرها',
       items: [
-        { repo: 'prospect2-vocab-arcade', icon: '🎮', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Vocab Match & Memory (L1–7)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-        { repo: 'prospect2-quiz-challenge', icon: '⚡', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Speed Quiz & Blitz (L1–7)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
-        { repo: 'prospect2-grammar2', icon: '📗', badge: 'Grammar v2', cls: 'badge-review', title: 'Grammar Review (L1–3) v2', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه جدید)', desc: 'Updated guide, interactive lab, practice drills & games.' },
-        { repo: 'prospect2-grammar', icon: '📓', badge: 'Grammar v1', cls: 'badge-review', title: 'Grammar Review (L1–3) v1', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه اول)', desc: 'Original grammar guide, practice exercises & mini-games.' }
+        { url: './vocab-arcade/', code: MONO_TREE + 'vocab-arcade', lsKey: 'p2_va_', lsMode: 'arcade', icon: '🎮', badge: 'Arcade', cls: 'badge-game', title: 'Vocab Match & Memory (L1–7)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+        { url: './quiz-challenge/', code: MONO_TREE + 'quiz-challenge', lsKey: 'p2_qc_', lsMode: 'arcade', icon: '⚡', badge: 'Arcade', cls: 'badge-game', title: 'Speed Quiz & Blitz (L1–7)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
+        { url: './grammar-l1-3/', code: MONO_TREE + 'grammar-l1-3', icon: '📗', badge: 'Grammar v2', cls: 'badge-review', title: 'Grammar Review (L1–3) v2', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه جدید)', desc: 'Updated guide, interactive lab, practice drills & games.' },
+        { url: 'https://aminfallah801-a11y.github.io/prospect2-grammar/', code: GH + 'prospect2-grammar', icon: '📓', badge: 'Grammar v1', cls: 'badge-review', title: 'Grammar Review (L1–3) v1', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه اول)', desc: 'Original grammar guide, practice exercises & mini-games.' }
       ]
     }
   ];
 
+  const TOTAL_LESSONS = 7;
+  const rNum = k => { try { const v = parseInt(localStorage.getItem(k) || '0', 10); return v > 0 ? v : 0; } catch (e) { return 0; } };
+  const rLen = k => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; } };
+  function getP(a) {
+    if (!a.lsKey) return null;
+    if (a.lsMode === 'std') {
+      const stars = rNum(a.lsKey + 'stars'), learned = rLen(a.lsKey + 'learned');
+      let best = 0; try { const bp = JSON.parse(localStorage.getItem(a.lsKey + 'best_prac') || '{}'); best = Math.max(bp.easy || 0, bp.normal || 0, bp.hard || 0); } catch (e) {}
+      return { stars, learned, best, started: stars > 0 || learned > 0 || best > 0 };
+    }
+    if (a.lsMode === 'legacy') {
+      const stars = rNum(a.lsKey + 'score'), learned = rLen(a.lsKey + 'learned');
+      return { stars, learned, best: 0, started: stars > 0 || learned > 0 };
+    }
+    if (a.lsMode === 'arcade') {
+      const stars = rNum(a.lsKey + 'stars'), bestB = rNum(a.lsKey + 'bestB');
+      return { stars, learned: 0, bestB, started: stars > 0 || bestB > 0 };
+    }
+    return null;
+  }
+
+  function updateProgress() {
+    let stars = 0, arcade = 0, started = 0, words = 0;
+    for (const sec of SECTIONS) for (const a of sec.items) {
+      const p = getP(a); if (!p) continue;
+      stars += p.stars;
+      if (a.lsMode === 'arcade') arcade += p.stars;
+      if (a.isLesson) { words += p.learned; if (p.started) started++; }
+    }
+    const pct = Math.round((started / TOTAL_LESSONS) * 100);
+    document.getElementById('ps-stars').textContent = '⭐ ' + stars;
+    document.getElementById('ps-started').textContent = started + ' / ' + TOTAL_LESSONS;
+    document.getElementById('ps-words').textContent = String(words);
+    document.getElementById('ps-arcade').textContent = '🎮 ' + arcade;
+    document.getElementById('pg-pct').textContent = pct + '% started';
+    document.getElementById('p-fill').style.width = pct + '%';
+  }
+
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   function render() {
+    updateProgress();
     const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
     let total = 0;
     const html = SECTIONS.map(sec => {
-      const items = sec.items.filter(a => !q || (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.badge + ' ' + a.repo).toLowerCase().includes(q));
+      const items = sec.items.filter(a => !q || (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.badge + ' ' + a.url).toLowerCase().includes(q));
       total += items.length;
       if (!items.length) return '';
       return `<section class="section-block">
         <div class="section-head"><h2>${sec.title} <span class="rtl" style="font-size:13.5px;color:var(--text-muted);font-weight:700;">(${sec.fa})</span></h2><span class="count-lbl">${items.length}</span></div>
-        <div class="cards-grid">${items.map(a => `
-          <article class="app-card">
+        <div class="cards-grid">${items.map(a => {
+          const p = getP(a);
+          const pills = [];
+          if (p && p.stars > 0) pills.push(`<span class="badge badge-prog">⭐ ${p.stars}</span>`);
+          if (p && p.learned > 0) pills.push(`<span class="badge badge-prog">✓ ${p.learned}${a.lsMode === 'std' ? '/22' : ''}</span>`);
+          if (p && p.best > 0) pills.push(`<span class="badge badge-prog">Best ${p.best}%</span>`);
+          if (p && p.bestB > 0) pills.push(`<span class="badge badge-prog">⚡ Blitz ${p.bestB}</span>`);
+          return `<article class="app-card">
             <div>
               <div class="card-top">
                 <div class="card-icon">${a.icon}</div>
-                <div class="badges">${a.isNew ? '<span class="badge badge-new">New ✨</span>' : ''}<span class="badge ${a.cls}">${esc(a.badge)}</span></div>
+                <div class="badges"><span class="badge ${a.cls}">${esc(a.badge)}</span></div>
               </div>
               <div style="margin-top:12px;">
                 <h3 class="card-title">${esc(a.title)}</h3>
                 <div class="card-fa rtl">${esc(a.fa)}</div>
                 <p class="card-desc">${esc(a.desc)}</p>
+                ${pills.length ? `<div class="card-prog-row">${pills.join('')}</div>` : ''}
               </div>
             </div>
             <div class="card-actions">
-              <a class="open-btn" href="${BASE}${a.repo}/" target="_blank" rel="noopener">Open App →</a>
-              <a class="repo-link" href="${GH}${a.repo}" target="_blank" rel="noopener">Code</a>
+              <a class="open-btn" href="${a.url}">Open App →</a>
+              <a class="repo-link" href="${a.code}" target="_blank" rel="noopener">Code</a>
             </div>
-          </article>`).join('')}
+          </article>`;
+        }).join('')}
         </div>
       </section>`;
     }).filter(Boolean);
@@ -207,11 +287,11 @@ button { cursor: pointer; border: none; background: none; }
   document.getElementById('search-box').addEventListener('input', render);
   document.getElementById('copy-btn').addEventListener('click', function () {
     const btn = this;
-    const url = location.href;
-    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(() => {});
     btn.textContent = '✅ Link Copied!';
     setTimeout(() => { btn.textContent = '🔗 Copy Grade Link'; }, 1800);
   });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   const saved = (() => { try { return localStorage.getItem('prospect_hub_theme') || 'light'; } catch (e) { return 'light'; } })();
   document.documentElement.setAttribute('data-theme', saved);
   document.getElementById('theme-btn').textContent = saved === 'dark' ? '☀️' : '🌙';
@@ -221,6 +301,7 @@ button { cursor: pointer; border: none; background: none; }
     document.getElementById('theme-btn').textContent = n === 'dark' ? '☀️' : '🌙';
     try { localStorage.setItem('prospect_hub_theme', n); } catch (e) {}
   });
+  window.addEventListener('focus', render);
   render();
 })();
 </script>

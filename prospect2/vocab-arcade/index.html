@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Prospect 2 • Vocab Match & Memory (L1–7) | Mohammad Amin Fallah</title>
+<style>
+:root{
+  --bg:#F8FAFC;--surface:#FFFFFF;--surface-2:#F1F5F9;--text:#0F172A;--text-muted:#475569;--border:#E2E8F0;
+  --accent:#059669;--accent-hover:#047857;--accent-soft:#ECFDF5;
+  --sec:#0284C7;--sec-soft:#F0F9FF;
+  --emerald:#10B981;--emerald-soft:#ECFDF5;--emerald-dark:#059669;
+  --amber:#F59E0B;--amber-soft:#FFFBEB;--amber-dark:#D97706;
+  --rose:#F43F5E;--rose-soft:#FFF1F2;--rose-dark:#E11D48;
+  --shadow:0 8px 24px -6px rgba(15,23,42,.08);--ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{
+  --bg:#0B1120;--surface:#111827;--surface-2:#1E293B;--text:#F8FAFC;--text-muted:#94A3B8;--border:#1E293B;
+  --accent:#34D399;--accent-hover:#059669;--accent-soft:rgba(148,163,184,.16);
+  --sec-soft:rgba(148,163,184,.14);--emerald-soft:rgba(16,185,129,.16);--amber-soft:rgba(245,158,11,.16);--rose-soft:rgba(244,63,94,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;line-height:1.6}
+.rtl{direction:rtl;unicode-bidi:isolate;font-family:Tahoma,"Segoe UI",system-ui,sans-serif}
+.ltr{direction:ltr;unicode-bidi:isolate}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;touch-action:manipulation}
+@keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(540deg);opacity:0}}
+.shake{animation:shake .32s var(--ease)}
+.pop{animation:pop .25s var(--ease)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+[data-theme="dark"] .topbar{background:rgba(17,24,39,.88)}
+.top-in{max-width:1040px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.bmark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--sec));color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btitle{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsub{font-size:11px;font-weight:600;color:var(--text-muted)}
+.tcluster{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.hpill{min-height:38px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface);display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.hpill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.hstar{min-height:38px;padding:0 11px;border-radius:999px;background:var(--amber-soft);color:var(--amber-dark);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+@media(max-width:560px){.hlbl{display:none}}
+.wrap{max-width:980px;width:100%;margin:0 auto;padding:20px 14px 36px;flex:1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tab{min-height:50px;padding:8px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .16s var(--ease)}
+.tab:hover{border-color:var(--accent)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow)}
+@media(max-width:540px){.tab{flex-direction:column;font-size:11.5px;gap:2px;min-height:58px}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.hbadges{display:flex;flex-wrap:wrap;gap:8px}
+.chip-stat{padding:5px 12px;border-radius:999px;background:var(--surface-2);font-size:12.5px;font-weight:800}
+.btn{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s var(--ease)}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-p:hover:not(:disabled){background:var(--accent-hover);color:#fff}
+.btn-sm{min-height:38px;padding:6px 12px;font-size:12.5px}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mbtn{min-height:54px;padding:10px 12px;border-radius:13px;border:1.5px solid var(--border);background:var(--bg);font-size:14.5px;font-weight:700;transition:all .15s var(--ease)}
+.mbtn:hover:not(:disabled){border-color:var(--accent)}
+.mbtn.sel{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.02)}
+.mbtn.ok{background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald-dark);opacity:.75}
+.mbtn.bad{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-dark)}
+.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.mem-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcard{aspect-ratio:4/3;border-radius:14px;border:1.5px solid var(--border);background:linear-gradient(135deg,var(--accent),var(--sec));color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;transition:all .2s var(--ease)}
+.mcard.open,.mcard.done{background:var(--surface);color:var(--text);border-color:var(--accent);font-size:14px}
+.mcard.done{border-color:var(--emerald);background:var(--emerald-soft);color:var(--emerald-dark)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{min-height:52px;padding:12px 14px;border-radius:13px;border:1.5px solid var(--border);background:var(--bg);font-size:15px;font-weight:700;transition:all .15s var(--ease)}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald-dark)}
+.opt.bad{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-dark)}
+.qprompt{padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--border);font-size:18px;font-weight:800;text-align:center;margin-bottom:12px}
+.scr-zone{min-height:60px;padding:12px;border-radius:14px;border:2px dashed var(--accent);background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.wchip{min-height:42px;padding:7px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);font-size:14.5px;font-weight:700}
+.wchip.picked{background:var(--accent);border-color:var(--accent);color:#fff}
+.echunk{display:inline-block;min-height:44px;padding:8px 13px;margin:4px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface);font-size:15.5px;font-weight:700}
+.echunk.found{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-dark)}
+.echunk.fixed{background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald-dark)}
+.tbar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.tfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--sec));transition:width .25s linear}
+.panel{display:none}.panel.active{display:block;animation:pop .25s var(--ease)}
+.trophy{text-align:center;padding:24px 16px;border-radius:18px;background:linear-gradient(135deg,var(--accent-soft),var(--sec-soft));border:1.5px solid var(--accent)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.cp{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:fall 2.1s linear forwards}
+footer{background:var(--surface);border-top:1px solid var(--border);color:var(--text-muted);text-align:center;padding:14px;font-size:12px;font-weight:600;margin-top:auto}
+footer a{color:var(--accent);font-weight:700}
+</style>
+<script src="https://aminfallah801-a11y.github.io/assets/audio-player.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="top-in">
+  <div class="brand"><div class="bmark">🎮</div><div><div class="btitle">Prospect 2 • Vocab Match & Memory (L1–7)</div><div class="bsub">Grade 8 • All Lessons Vocab Games</div></div></div>
+  <div class="tcluster">
+    <a class="hpill" href="https://aminfallah801-a11y.github.io/prospect2/">📚 <span class="hlbl">Grade 8</span></a>
+    <a class="hpill" href="https://aminfallah801-a11y.github.io/">🏠 <span class="hlbl">Hub</span></a>
+    <div class="hstar">⭐ <span id="star-val">0</span></div>
+    <button type="button" class="hpill" id="theme-btn">🌙</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="tabs">
+    <button type="button" class="tab active" data-t="match">⚡ <span>Speed Match</span></button>
+    <button type="button" class="tab" data-t="mem">🃏 <span>Memory Flip</span></button>
+    <button type="button" class="tab" data-t="listen">🎧 <span>Listen &amp; Catch</span></button>
+  </div>
+  <section id="p-match" class="panel active"><div class="card" id="match-box"></div></section>
+  <section id="p-mem" class="panel"><div class="card" id="mem-box"></div></section>
+  <section id="p-listen" class="panel"><div class="card" id="listen-box"></div></section>
+</main>
+<div id="cf" class="confetti"></div>
+<footer>Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan • <a href="https://aminfallah801-a11y.github.io/prospect2/">Grade 8 Home</a></footer>
+<script>
+(function(){
+  'use strict';
+  const KEY="p2_va_";
+  const WORDS=[["Iranian","ایرانی","🇮🇷"],["French","فرانسوی","🇫🇷"],["cousin","پسرعمو/دخترخاله","🤝"],["country","کشور","🗺️"],["Wednesday","چهارشنبه","📅"],["gym","باشگاه","🏋️"],["relax","استراحت کردن","😌"],["headache","سردرد","🤕"],["toothache","دندان‌درد","🦷"],["fever","تب","🤒"],["cough","سرفه","😷"],["dentist","دندان‌پزشک","👩‍⚕️"],["mosque","مسجد","🕌"],["palace","کاخ","🏰"],["museum","موزه","🏛️"],["bridge","پل","🌉"],["village","روستا","🏡"],["mountain","کوه","⛰️"],["river","رودخانه","🏞️"],["weather","آب‌وهوا","🌤️"],["windy","بادخیز","🌬️"],["hobby","سرگرمی","🎨"],["magazine","مجله","📰"],["poem","شعر","📜"]];
+  const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+  let stars=0;try{stars=JSON.parse(localStorage.getItem(KEY+'stars')||'0');}catch(e){}
+  const addS=n=>{stars+=n;document.getElementById('star-val').textContent=stars;try{localStorage.setItem(KEY+'stars',JSON.stringify(stars));}catch(e){}};
+  document.getElementById('star-val').textContent=stars;
+  const speak=t=>{try{if(window.StudioAudio){window.StudioAudio.play(t);return;}if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u);}}catch(e){}};
+  const confetti=()=>{const c=document.getElementById('cf');c.innerHTML='';const cols=['#2563EB','#10B981','#F59E0B','#F43F5E','#8B5CF6'];for(let i=0;i<26;i++){const d=document.createElement('div');d.className='cp';d.style.left=(Math.random()*100)+'vw';d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.4)+'s';c.appendChild(d);}setTimeout(()=>c.innerHTML='',2300);};
+
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');document.getElementById('p-'+b.dataset.t).classList.add('active');
+  }));
+  const thBtn=document.getElementById('theme-btn');
+  let th='light';try{th=localStorage.getItem('prospect_hub_theme')||'light';}catch(e){}
+  document.documentElement.setAttribute('data-theme',th);thBtn.textContent=th==='dark'?'☀️':'🌙';
+  thBtn.addEventListener('click',()=>{const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);thBtn.textContent=n==='dark'?'☀️':'🌙';try{localStorage.setItem('prospect_hub_theme',n);}catch(e){}});
+
+  // GAME 1: SPEED MATCH
+  let mPairs=[],mEn=[],mFa=[],mSelEn=null,mSelFa=null,mDone=new Set(),mTries=0,mStart=0,mTimer=null;
+  function startMatch(){
+    clearInterval(mTimer);
+    mPairs=shuf(WORDS).slice(0,6);mEn=shuf(mPairs);mFa=shuf(mPairs);
+    mSelEn=null;mSelFa=null;mDone=new Set();mTries=0;mStart=Date.now();
+    renderMatch();
+    mTimer=setInterval(()=>{const el=document.getElementById('m-sec');if(el)el.textContent=((Date.now()-mStart)/1000).toFixed(1)+'s';},100);
+  }
+  function renderMatch(){
+    const box=document.getElementById('match-box');
+    if(mDone.size===6){
+      clearInterval(mTimer);const secs=((Date.now()-mStart)/1000).toFixed(1);confetti();addS(30);
+      box.innerHTML='<div class="trophy"><div style="font-size:44px">🏆</div><h2>Round Complete!</h2><p class="rtl" style="margin:6px 0 14px;color:var(--text-muted)">زمان: <strong>'+secs+'s</strong> | تلاش‌ها: <strong>'+mTries+'</strong> | +30 ⭐</p><button type="button" class="btn btn-p" id="m-again">Play Again 🔁</button></div>';
+      document.getElementById('m-again').addEventListener('click',startMatch);return;
+    }
+    box.innerHTML='<div class="hud"><div class="hbadges"><span class="chip-stat">⚡ '+mDone.size+'/6</span><span class="chip-stat">⏱️ <span id="m-sec">0.0s</span></span><span class="chip-stat">🎯 '+mTries+' tries</span></div><button type="button" class="btn btn-sm" id="m-re">New Round 🔄</button></div>'+
+      '<div class="match-grid"><div class="mcol">'+mEn.map(w=>'<button type="button" class="mbtn ltr '+(mDone.has(w[0])?'ok':'')+' '+(mSelEn===w[0]?'sel':'')+'" data-en="'+esc(w[0])+'" '+(mDone.has(w[0])?'disabled':'')+'>'+w[2]+' '+esc(w[0])+'</button>').join('')+'</div>'+
+      '<div class="mcol">'+mFa.map(w=>'<button type="button" class="mbtn rtl '+(mDone.has(w[0])?'ok':'')+' '+(mSelFa===w[0]?'sel':'')+'" data-fa="'+esc(w[0])+'" '+(mDone.has(w[0])?'disabled':'')+'>'+esc(w[1])+'</button>').join('')+'</div></div>';
+    document.getElementById('m-re').addEventListener('click',startMatch);
+    box.querySelectorAll('[data-en]').forEach(b=>b.addEventListener('click',()=>{mSelEn=b.dataset.en;speak(mSelEn);checkMatch();}));
+    box.querySelectorAll('[data-fa]').forEach(b=>b.addEventListener('click',()=>{mSelFa=b.dataset.fa;checkMatch();}));
+  }
+  function checkMatch(){
+    if(mSelEn&&mSelFa){
+      mTries++;
+      if(mSelEn===mSelFa){mDone.add(mSelEn);addS(5);mSelEn=null;mSelFa=null;renderMatch();}
+      else{const e=mSelEn,f=mSelFa;mSelEn=null;mSelFa=null;renderMatch();const be=document.querySelector('[data-en="'+e.replace(/"/g,'\"')+'"]');const bf=document.querySelector('[data-fa="'+f.replace(/"/g,'\"')+'"]');if(be){be.classList.add('bad','shake');}if(bf){bf.classList.add('bad','shake');}setTimeout(renderMatch,380);}
+    } else renderMatch();
+  }
+
+  // GAME 2: MEMORY FLIP
+  let memDeck=[],memOpen=[],memLocked=false,memMoves=0,memMatched=0;
+  function startMem(){
+    const pick=shuf(WORDS).slice(0,6);
+    memDeck=shuf(pick.flatMap((w,i)=>[{id:i,t:'en',txt:w[2]+' '+w[0],say:w[0]},{id:i,t:'fa',txt:w[1],say:w[0]}]));
+    memOpen=[];memLocked=false;memMoves=0;memMatched=0;renderMem();
+  }
+  function renderMem(){
+    const box=document.getElementById('mem-box');
+    if(memMatched===6){
+      confetti();addS(35);
+      box.innerHTML='<div class="trophy"><div style="font-size:44px">🎉</div><h2>All Pairs Found!</h2><p class="rtl" style="margin:6px 0 14px;color:var(--text-muted)">تعداد حرکت: <strong>'+memMoves+'</strong> | +35 ⭐</p><button type="button" class="btn btn-p" id="mem-again">Play Again 🔁</button></div>';
+      document.getElementById('mem-again').addEventListener('click',startMem);return;
+    }
+    box.innerHTML='<div class="hud"><div class="hbadges"><span class="chip-stat">🃏 '+memMatched+'/6 pairs</span><span class="chip-stat">Moves: '+memMoves+'</span></div><button type="button" class="btn btn-sm" id="mem-re">Shuffle 🔄</button></div>'+
+      '<div class="mem-grid">'+memDeck.map((c,i)=>{const isO=memOpen.includes(i),isD=c.done;return '<button type="button" class="mcard '+(isO?'open':'')+' '+(isD?'done':'')+' '+(c.t==='fa'?'rtl':'ltr')+'" data-mi="'+i+'" '+(isD?'disabled':'')+'>'+(isO||isD?esc(c.txt):'❓')+'</button>';}).join('')+'</div>';
+    document.getElementById('mem-re').addEventListener('click',startMem);
+    box.querySelectorAll('[data-mi]').forEach(b=>b.addEventListener('click',()=>{
+      const i=+b.dataset.mi;if(memLocked||memOpen.includes(i)||memDeck[i].done)return;
+      memOpen.push(i);if(memDeck[i].t==='en')speak(memDeck[i].say);renderMem();
+      if(memOpen.length===2){
+        memMoves++;memLocked=true;const [a,c]=memOpen;
+        if(memDeck[a].id===memDeck[c].id&&a!==c){memDeck[a].done=true;memDeck[c].done=true;memMatched++;addS(5);memOpen=[];memLocked=false;setTimeout(renderMem,260);}
+        else{setTimeout(()=>{memOpen=[];memLocked=false;renderMem();},680);}
+      }
+    }));
+  }
+
+  // GAME 3: LISTEN & CATCH
+  let lQueue=[],lIdx=0,lRight=0,lStreak=0;
+  function startListen(){lQueue=shuf(WORDS).slice(0,10);lIdx=0;lRight=0;lStreak=0;renderListen();}
+  function renderListen(){
+    const box=document.getElementById('listen-box');
+    if(lIdx>=lQueue.length){
+      const pct=Math.round((lRight/lQueue.length)*100);if(pct>=70)confetti();
+      box.innerHTML='<div class="trophy"><div style="font-size:44px">🎧</div><h2>Listening Complete!</h2><p class="rtl" style="margin:6px 0 14px;color:var(--text-muted)">امتیاز: <strong>'+lRight+' / '+lQueue.length+' ('+pct+'%)</strong></p><button type="button" class="btn btn-p" id="l-again">Play Again 🔁</button></div>';
+      document.getElementById('l-again').addEventListener('click',startListen);return;
+    }
+    const cur=lQueue[lIdx];
+    const opts=shuf([cur,...shuf(WORDS.filter(w=>w[0]!==cur[0])).slice(0,3)]);
+    box.innerHTML='<div class="hud"><div class="hbadges"><span class="chip-stat">🎧 '+(lIdx+1)+'/'+lQueue.length+'</span><span class="chip-stat">✅ '+lRight+'</span><span class="chip-stat">🔥 '+lStreak+'</span></div><button type="button" class="btn btn-sm" id="l-re">Restart 🔄</button></div>'+
+      '<div class="qprompt"><div style="margin-bottom:10px;font-size:15px;color:var(--text-muted)" class="rtl">روی دکمه بزن، گوش بده و معنی درست را انتخاب کن:</div><button type="button" class="btn btn-p" id="l-play">🔊 Play Word</button></div>'+
+      '<div class="opts">'+opts.map(o=>'<button type="button" class="opt rtl" data-lo="'+esc(o[0])+'">'+esc(o[1])+'</button>').join('')+'</div><div id="l-fb" class="rtl" style="margin-top:12px;font-weight:800;text-align:center;min-height:24px"></div>';
+    document.getElementById('l-re').addEventListener('click',startListen);
+    document.getElementById('l-play').addEventListener('click',()=>speak(cur[0]));
+    speak(cur[0]);
+    box.querySelectorAll('[data-lo]').forEach(b=>b.addEventListener('click',()=>{
+      box.querySelectorAll('[data-lo]').forEach(x=>x.disabled=true);
+      const fb=document.getElementById('l-fb');
+      if(b.dataset.lo===cur[0]){b.classList.add('ok');lRight++;lStreak++;addS(10);fb.style.color='var(--emerald-dark)';fb.textContent='✅ آفرین! '+cur[2]+' '+cur[0]+' = '+cur[1]+' (+10 ⭐)';}
+      else{b.classList.add('bad','shake');box.querySelector('[data-lo="'+cur[0].replace(/"/g,'\"')+'"]').classList.add('ok');lStreak=0;fb.style.color='var(--rose-dark)';fb.textContent='❌ درست: '+cur[2]+' '+cur[0]+' = '+cur[1];}
+      setTimeout(()=>{lIdx++;renderListen();},950);
+    }));
+  }
+
+  startMatch();startMem();startListen();
+})();
+</script>
+</body></html>

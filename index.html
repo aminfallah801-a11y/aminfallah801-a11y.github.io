@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Prospect English Hub (Grades 7–9) | Amin Fallah</title>
+<meta name="theme-color" content="#0D9488">
+<meta name="description" content="Complete bilingual (EN/FA) interactive web apps for Iran's Prospect 1, 2, and 3 English textbooks with studio neural audio, student progress tracking, game arcades, and printable exams.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
+<title>Prospect English Hub (Grades 7–9) | Mohammad Amin Fallah</title>
 <style>
 :root {
   --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
@@ -42,24 +47,61 @@ button { cursor: pointer; border: none; background: none; }
 
 .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
 [data-theme="dark"] .topbar { background: rgba(17,24,39,0.88); }
-.topbar-inner { max-width: 1140px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar-inner { max-width: 1140px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--indigo)); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(13,148,136,0.28); }
 .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 .brand-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
-.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.icon-btn { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; transition: all 0.16s var(--ease); }
+.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.icon-btn { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; transition: all 0.16s var(--ease); }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.icon-btn.accent-pill { background: var(--accent); border-color: var(--accent); color: #fff; }
+.icon-btn.accent-pill:hover { background: var(--accent-hover); color: #fff; }
+#install-btn { display: none; }
 
 .container { max-width: 1140px; width: 100%; margin: 0 auto; padding: 24px 16px 40px; flex: 1; }
 
-.hero { background: linear-gradient(135deg, rgba(13,148,136,0.10), rgba(79,70,229,0.09)); border: 1px solid var(--border); border-radius: 24px; padding: 28px 24px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.hero { background: linear-gradient(135deg, rgba(13,148,136,0.10), rgba(79,70,229,0.09)); border: 1px solid var(--border); border-radius: 24px; padding: 28px 24px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
 .hero h1 { font-size: clamp(22px, 3.6vw, 31px); font-weight: 900; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 6px; }
 .hero p { color: var(--text-muted); font-size: 14.5px; max-width: 620px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hbadge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
 .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.stat-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; min-width: 104px; text-align: center; box-shadow: var(--shadow-sm); }
+.stat-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; min-width: 98px; text-align: center; box-shadow: var(--shadow-sm); }
 .stat-num { font-size: 20px; font-weight: 900; color: var(--accent); line-height: 1.2; }
 .stat-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+/* Live Student Progress Dashboard */
+.prog-dash { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+.prog-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.prog-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.prog-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.prog-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 680px) { .prog-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pm-box { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; }
+.pm-val { font-size: 19px; font-weight: 900; color: var(--text); line-height: 1.2; }
+.pm-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+.prog-grades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .prog-grades { grid-template-columns: 1fr; } }
+.pg-row { display: flex; flex-direction: column; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; transition: border-color 0.16s; }
+.pg-row:hover { border-color: var(--gc); }
+.pg-top { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 800; }
+.pg-bar { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.pg-fill { height: 100%; border-radius: 999px; background: var(--gc); width: 0%; transition: width 0.5s var(--ease); }
+.reset-btn { font-size: 11.5px; font-weight: 700; color: var(--text-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+.reset-btn:hover { color: var(--rose); border-color: var(--rose); background: var(--rose-soft); }
+
+.grade-home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 720px) { .grade-home-cards { grid-template-columns: 1fr; } }
+.gh-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease); }
+.gh-card:hover { transform: translateY(-2px); border-color: var(--gc); box-shadow: var(--shadow-md); }
+.gh-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--gc-soft); color: var(--gc); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.gh-arrow { font-size: 13px; font-weight: 800; color: var(--gc); white-space: nowrap; }
+
+.quick-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.qt-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.16s var(--ease), border-color 0.16s; }
+.qt-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.qt-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
 
 .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
 .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -77,12 +119,6 @@ button { cursor: pointer; border: none; background: none; }
 .grade-title { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
 .grade-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
 .grade-meta { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
-.grade-home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
-@media (max-width: 720px) { .grade-home-cards { grid-template-columns: 1fr; } }
-.gh-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease); }
-.gh-card:hover { transform: translateY(-2px); border-color: var(--gc); box-shadow: var(--shadow-md); }
-.gh-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--gc-soft); color: var(--gc); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.gh-arrow { font-size: 13px; font-weight: 800; color: var(--gc); white-space: nowrap; }
 .grade-page-link { font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--gc-soft); color: var(--gc); transition: opacity 0.16s; }
 .grade-page-link:hover { opacity: 0.85; }
 
@@ -97,9 +133,11 @@ button { cursor: pointer; border: none; background: none; }
 .badge-lesson { background: var(--card-soft); color: var(--card-accent); }
 .badge-review { background: var(--indigo-soft); color: var(--indigo); }
 .badge-game { background: var(--rose-soft); color: var(--rose); }
+.badge-prog { background: var(--accent-soft); color: var(--accent); text-transform: none; }
 .card-title { font-size: 16px; font-weight: 800; line-height: 1.3; margin-bottom: 3px; }
 .card-fa { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
 .card-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 4px; }
+.card-prog-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
 .open-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 10px; background: var(--card-accent, var(--accent)); color: #fff; font-size: 12.5px; font-weight: 700; transition: opacity 0.16s; }
 .open-btn:hover { opacity: 0.9; }
@@ -107,12 +145,12 @@ button { cursor: pointer; border: none; background: none; }
 .repo-link:hover { color: var(--text); background: var(--surface-2); }
 
 .empty { text-align: center; padding: 48px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 20px; }
-.footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 16px; font-size: 12.5px; font-weight: 600; margin-top: auto; }
+.footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 18px 16px; font-size: 12.5px; font-weight: 600; margin-top: auto; }
 .footer a { color: var(--accent); font-weight: 700; }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .hero { padding: 20px 16px; }
   .search-inp { max-width: 100%; width: 100%; }
-  .top-actions .gh-lbl { display: none; }
+  .top-actions .btn-lbl { display: none; }
 }
 </style>
 </head>
@@ -124,11 +162,13 @@ button { cursor: pointer; border: none; background: none; }
       <div class="brand-mark">📚</div>
       <div>
         <div class="brand-title">Prospect English Hub</div>
-        <div class="brand-sub">Interactive Lessons • Amin Fallah</div>
+        <div class="brand-sub">Grades 7–9 • Mohammad Amin Fallah</div>
       </div>
     </div>
     <div class="top-actions">
-      <a class="icon-btn" href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">GitHub <span class="gh-lbl">↗</span></a>
+      <button type="button" class="icon-btn accent-pill" id="install-btn">📲 <span class="btn-lbl">Install</span></button>
+      <a class="icon-btn" href="./print-exam/">🖨️ <span class="btn-lbl">Print Exam</span></a>
+      <a class="icon-btn" href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">GitHub <span class="btn-lbl">↗</span></a>
       <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
     </div>
   </div>
@@ -138,12 +178,48 @@ button { cursor: pointer; border: none; background: none; }
   <section class="hero">
     <div>
       <h1>Prospect 1, 2 &amp; 3 <span style="color:var(--accent);">Interactive Library</span></h1>
-      <p>Organized directory of bilingual (English / Persian) offline-ready web apps for Iran's junior high school English textbooks. Pick your grade and lesson below to launch vocabulary flashcards, conversations, grammar labs, quizzes, and spelling games.</p>
+      <p>Complete bilingual (English / Persian) offline-ready web apps for Iran's junior high school English textbooks. All 21 lessons, game arcades, grammar reviews, neural studio pronunciation, and printable quizzes — together in one fast app.</p>
+      <div class="hero-badges">
+        <span class="hbadge">🎙️ Studio Neural Audio (MP3)</span>
+        <span class="hbadge">📊 Live Progress Sync</span>
+        <span class="hbadge">📲 Installable Offline (PWA)</span>
+        <span class="hbadge">🖨️ Teacher Exam Generator</span>
+      </div>
     </div>
     <div class="stats-row">
       <div class="stat-chip"><div class="stat-num" id="st-total">34</div><div class="stat-lbl">Web Apps</div></div>
       <div class="stat-chip"><div class="stat-num">21/21</div><div class="stat-lbl">All Lessons</div></div>
       <div class="stat-chip"><div class="stat-num" style="color:var(--amber);">7</div><div class="stat-lbl">Game Arcades</div></div>
+    </div>
+  </section>
+
+  <section class="prog-dash" id="prog-dash" aria-label="Student Progress Dashboard">
+    <div class="prog-head">
+      <div>
+        <div class="prog-title">📊 My Progress Dashboard <span class="rtl" style="font-size:12.5px;color:var(--text-muted);font-weight:700;">(پیشرفت من)</span></div>
+        <div class="prog-sub">Saved automatically on this device across all lessons &amp; games in this hub.</div>
+      </div>
+      <button type="button" class="reset-btn" id="reset-prog-btn">Reset Progress</button>
+    </div>
+    <div class="prog-metrics">
+      <div class="pm-box"><div class="pm-val" id="pm-stars" style="color:var(--amber);">⭐ 0</div><div class="pm-lbl">Total Stars</div></div>
+      <div class="pm-box"><div class="pm-val" id="pm-lessons" style="color:var(--accent);">0 / 21</div><div class="pm-lbl">Lessons Started</div></div>
+      <div class="pm-box"><div class="pm-val" id="pm-words" style="color:var(--indigo);">0</div><div class="pm-lbl">Words Learned</div></div>
+      <div class="pm-box"><div class="pm-val" id="pm-arcade" style="color:var(--rose);">0</div><div class="pm-lbl">Arcade Stars</div></div>
+    </div>
+    <div class="prog-grades">
+      <a class="pg-row" href="./prospect1/" style="--gc:var(--p1);">
+        <div class="pg-top"><span>Prospect 1 (Grade 7)</span><span id="pg-txt-1">0/8 lessons</span></div>
+        <div class="pg-bar"><div class="pg-fill" id="pg-fill-1"></div></div>
+      </a>
+      <a class="pg-row" href="./prospect2/" style="--gc:var(--p2);">
+        <div class="pg-top"><span>Prospect 2 (Grade 8)</span><span id="pg-txt-2">0/7 lessons</span></div>
+        <div class="pg-bar"><div class="pg-fill" id="pg-fill-2"></div></div>
+      </a>
+      <a class="pg-row" href="./prospect3/" style="--gc:var(--p3);">
+        <div class="pg-top"><span>Prospect 3 (Grade 9)</span><span id="pg-txt-3">0/6 lessons</span></div>
+        <div class="pg-bar"><div class="pg-fill" id="pg-fill-3"></div></div>
+      </a>
     </div>
   </section>
 
@@ -180,6 +256,29 @@ button { cursor: pointer; border: none; background: none; }
     </a>
   </section>
 
+  <section class="quick-tools" aria-label="Teacher and study tools">
+    <a class="qt-card" href="./print-exam/">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+        <div class="qt-icon">🖨️</div>
+        <div style="min-width:0;">
+          <div style="font-size:14.5px;font-weight:800;">Teacher Print &amp; Exam Generator</div>
+          <div style="font-size:12px;color:var(--text-muted);">Create shuffled 10/15/20-question worksheets with PDF print &amp; answer keys.</div>
+        </div>
+      </div>
+      <span style="font-weight:800;color:var(--accent);font-size:13px;white-space:nowrap;">Open →</span>
+    </a>
+    <div class="qt-card">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+        <div class="qt-icon" style="background:var(--indigo-soft);">🎙️</div>
+        <div style="min-width:0;">
+          <div style="font-size:14.5px;font-weight:800;">Studio Neural Audio</div>
+          <div style="font-size:12px;color:var(--text-muted);">Real pre-generated MP3 voice clips across lessons &amp; arcades, cached for offline replay.</div>
+        </div>
+      </div>
+      <span class="badge badge-prog" id="audio-status">Ready</span>
+    </div>
+  </section>
+
   <section class="controls">
     <div class="filter-pills" id="grade-pills">
       <button type="button" class="fpill active" data-g="all">All Grades</button>
@@ -195,72 +294,126 @@ button { cursor: pointer; border: none; background: none; }
 
 <footer class="footer">
   Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan<br>
-  <a href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">github.com/aminfallah801-a11y</a> • 100% Free &amp; Offline-Ready GitHub Pages Apps
+  <a href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">github.com/aminfallah801-a11y</a> • 100% Free &amp; Offline-Ready PWA
 </footer>
 
 <script>
 (function () {
   'use strict';
-  const BASE = 'https://aminfallah801-a11y.github.io/';
   const GH = 'https://github.com/aminfallah801-a11y/';
+  const MONO_TREE = GH + 'aminfallah801-a11y.github.io/tree/main/';
 
   const GRADES = [
-    { id: 1, title: 'Prospect 1 — Grade 7', fa: 'پایه هفتم', color: 'var(--p1)', soft: 'var(--p1-soft)' },
-    { id: 2, title: 'Prospect 2 — Grade 8', fa: 'پایه هشتم', color: 'var(--p2)', soft: 'var(--p2-soft)' },
-    { id: 3, title: 'Prospect 3 — Grade 9', fa: 'پایه نهم', color: 'var(--p3)', soft: 'var(--p3-soft)' }
+    { id: 1, title: 'Prospect 1 — Grade 7', fa: 'پایه هفتم', lessons: 8, color: 'var(--p1)', soft: 'var(--p1-soft)' },
+    { id: 2, title: 'Prospect 2 — Grade 8', fa: 'پایه هشتم', lessons: 7, color: 'var(--p2)', soft: 'var(--p2-soft)' },
+    { id: 3, title: 'Prospect 3 — Grade 9', fa: 'پایه نهم', lessons: 6, color: 'var(--p3)', soft: 'var(--p3-soft)' }
   ];
 
+  // Unified monorepo URLs share same-origin localStorage for the live Progress Dashboard & PWA cache
   const APPS = [
     // Prospect 1 (Grade 7 — L1–L8 COMPLETE + Games & Reviews)
-    { g: 1, repo: 'prospect1-lesson1', icon: '👋', kind: 'lesson', label: 'Lesson 1', title: 'My Name', fa: 'درس ۱: نام من', desc: 'Greetings, Mr./Mrs./Miss, spelling names, alphabet lab & 3-level quiz.' },
-    { g: 1, repo: 'prospect1-lesson2', icon: '🤝', kind: 'lesson', label: 'Lesson 2', title: 'My Classmates', fa: 'درس ۲: همکلاسی‌های من', desc: 'Photo dictionary, classroom conversation, practices & sounds.' },
-    { g: 1, repo: 'prospect1-lesson3', icon: '🎂', kind: 'lesson', label: 'Lesson 3', title: 'My Age', fa: 'درس ۳: سن من', desc: 'Asking age, numbers, birthday conversation & pronunciation.' },
-    { g: 1, repo: 'prospect1-lesson4', icon: '👨‍👩‍👧‍👦', kind: 'lesson', label: 'Lesson 4', title: 'My Family', fa: 'درس ۴: خانواده من', desc: 'Family & jobs flashcards, age/job lab, Uu/Ss/Gg & 3-level quiz.' },
-    { g: 1, repo: 'prospect1-lesson5', icon: '👕', kind: 'lesson', label: 'Lesson 5', title: 'My Appearance', fa: 'درس ۵: ظاهر من', desc: 'Clothes & height, wearing lab, spelling guide & 3-level quiz.' },
-    { g: 1, repo: 'prospect1-lesson6', icon: '🏠', kind: 'lesson', label: 'Lesson 6', isNew: true, title: 'My House', fa: 'درس ۶: خانه من', desc: 'Rooms, Present Continuous, My House Lab & 3-level quiz.' },
-    { g: 1, repo: 'prospect1-lesson7', icon: '📍', kind: 'lesson', label: 'Lesson 7', isNew: true, title: 'My Address', fa: 'درس ۷: آدرس من', desc: 'Addresses, phone numbers, Address Builder Lab & 3-level quiz.' },
-    { g: 1, repo: 'prospect1-lesson8', icon: '🍽️', kind: 'lesson', label: 'Lesson 8', isNew: true, title: 'My Favorite Food', fa: 'درس ۸: غذای مورد علاقه من', desc: 'Foods & drinks, hungry/thirsty, Favorite Food Lab & 3-level quiz.' },
-    { g: 1, repo: 'prospect1-vocab-arcade', icon: '🎮', kind: 'game', label: 'Games', isNew: true, title: 'Vocab Match & Memory (L1–8)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-    { g: 1, repo: 'prospect1-quiz-challenge', icon: '⚡', kind: 'game', label: 'Games', isNew: true, title: 'Speed Quiz & Builder (L1–8)', fa: 'مسابقه سرعتی و جمله‌سازی (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
-    { g: 1, repo: 'prospect1-lesson3-games', icon: '🎈', kind: 'game', label: 'Games', title: 'Lesson 3: Numbers Games', fa: 'بازی‌های اعداد (درس ۳)', desc: 'Listen, balloon pop, spelling, memory match & quiz.' },
-    { g: 1, repo: 'prospect1-grammar2', icon: '📘', kind: 'review', label: 'Grammar', title: 'Practices & Grammar (L1–3)', fa: 'مرور گرامر و تمرین (درس ۱ تا ۳)', desc: 'Consolidated grammar lessons, hub exercises & review quiz.' },
-    { g: 1, repo: 'prospect1-review', icon: '🗂️', kind: 'review', label: 'Review', title: 'Review (L1–3) & Photo Dict', fa: 'مرور کامل و فرهنگ تصویری (درس ۱ تا ۳)', desc: 'Study guide, interactive lab, full dictionary & exam.' },
-    { g: 1, repo: 'PROSPECT1-REVIEW1', icon: '🧭', kind: 'game', label: 'Quest', title: 'Prospect 1 Quest (L1–3)', fa: 'ماجراجویی مرور درس ۱ تا ۳', desc: 'Quest map, studio, vault, arena & final review exam.' },
+    { g: 1, url: './prospect1/lesson1/', code: MONO_TREE + 'prospect1/lesson1', lsKey: 'p1_l1_', lsMode: 'std', icon: '👋', kind: 'lesson', label: 'Lesson 1', title: 'My Name', fa: 'درس ۱: نام من', desc: 'Greetings, Mr./Mrs./Miss, spelling names, alphabet lab & 3-level quiz.' },
+    { g: 1, url: './prospect1/lesson2/', code: MONO_TREE + 'prospect1/lesson2', lsKey: 'p1_l2_', lsMode: 'legacy', icon: '🤝', kind: 'lesson', label: 'Lesson 2', title: 'My Classmates', fa: 'درس ۲: همکلاسی‌های من', desc: 'Photo dictionary, classroom conversation, practices & sounds.' },
+    { g: 1, url: './prospect1/lesson3/', code: MONO_TREE + 'prospect1/lesson3', lsKey: 'p1_l3_', lsMode: 'legacy', icon: '🎂', kind: 'lesson', label: 'Lesson 3', title: 'My Age', fa: 'درس ۳: سن من', desc: 'Asking age, numbers, birthday conversation & pronunciation.' },
+    { g: 1, url: './prospect1/lesson4/', code: MONO_TREE + 'prospect1/lesson4', lsKey: 'p1_l4_', lsMode: 'std', icon: '👨‍👩‍👧‍👦', kind: 'lesson', label: 'Lesson 4', title: 'My Family', fa: 'درس ۴: خانواده من', desc: 'Family & jobs flashcards, age/job lab, Uu/Ss/Gg & 3-level quiz.' },
+    { g: 1, url: './prospect1/lesson5/', code: MONO_TREE + 'prospect1/lesson5', lsKey: 'p1_l5_', lsMode: 'std', icon: '👕', kind: 'lesson', label: 'Lesson 5', title: 'My Appearance', fa: 'درس ۵: ظاهر من', desc: 'Clothes & height, wearing lab, spelling guide & 3-level quiz.' },
+    { g: 1, url: './prospect1/lesson6/', code: MONO_TREE + 'prospect1/lesson6', lsKey: 'p1_l6_', lsMode: 'std', icon: '🏠', kind: 'lesson', label: 'Lesson 6', title: 'My House', fa: 'درس ۶: خانه من', desc: 'Rooms, Present Continuous, My House Lab & 3-level quiz.' },
+    { g: 1, url: './prospect1/lesson7/', code: MONO_TREE + 'prospect1/lesson7', lsKey: 'p1_l7_', lsMode: 'std', icon: '📍', kind: 'lesson', label: 'Lesson 7', title: 'My Address', fa: 'درس ۷: آدرس من', desc: 'Addresses, phone numbers, Address Builder Lab & 3-level quiz.' },
+    { g: 1, url: './prospect1/lesson8/', code: MONO_TREE + 'prospect1/lesson8', lsKey: 'p1_l8_', lsMode: 'std', icon: '🍽️', kind: 'lesson', label: 'Lesson 8', title: 'My Favorite Food', fa: 'درس ۸: غذای مورد علاقه من', desc: 'Foods & drinks, hungry/thirsty, Favorite Food Lab & 3-level quiz.' },
+    { g: 1, url: './prospect1/vocab-arcade/', code: MONO_TREE + 'prospect1/vocab-arcade', lsKey: 'p1_va_', lsMode: 'arcade', icon: '🎮', kind: 'game', label: 'Arcade', title: 'Vocab Match & Memory (L1–8)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+    { g: 1, url: './prospect1/quiz-challenge/', code: MONO_TREE + 'prospect1/quiz-challenge', lsKey: 'p1_qc_', lsMode: 'arcade', icon: '⚡', kind: 'game', label: 'Arcade', title: 'Speed Quiz & Builder (L1–8)', fa: 'مسابقه سرعتی و جمله‌سازی (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
+    { g: 1, url: './prospect1/lesson3-games/', code: MONO_TREE + 'prospect1/lesson3-games', icon: '🎈', kind: 'game', label: 'Games', title: 'Lesson 3: Numbers Games', fa: 'بازی‌های اعداد (درس ۳)', desc: 'Listen, balloon pop, spelling, memory match & quiz.' },
+    { g: 1, url: './prospect1/grammar-l1-3/', code: MONO_TREE + 'prospect1/grammar-l1-3', icon: '📘', kind: 'review', label: 'Grammar', title: 'Practices & Grammar (L1–3)', fa: 'مرور گرامر و تمرین (درس ۱ تا ۳)', desc: 'Consolidated grammar lessons, hub exercises & review quiz.' },
+    { g: 1, url: './prospect1/review-l1-3/', code: MONO_TREE + 'prospect1/review-l1-3', icon: '🗂️', kind: 'review', label: 'Review', title: 'Review (L1–3) & Photo Dict', fa: 'مرور کامل و فرهنگ تصویری (درس ۱ تا ۳)', desc: 'Study guide, interactive lab, full dictionary & exam.' },
+    { g: 1, url: './prospect1/quest-l1-3/', code: MONO_TREE + 'prospect1/quest-l1-3', icon: '🧭', kind: 'game', label: 'Quest', title: 'Prospect 1 Quest (L1–3)', fa: 'ماجراجویی مرور درس ۱ تا ۳', desc: 'Quest map, studio, vault, arena & final review exam.' },
 
     // Prospect 2 (Grade 8 — L1–L7 COMPLETE + Games & Reviews)
-    { g: 2, repo: 'prospect2-lesson1', icon: '🌍', kind: 'lesson', label: 'Lesson 1', title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
-    { g: 2, repo: 'prospect2-lesson2', icon: '📅', kind: 'lesson', label: 'Lesson 2', title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
-    { g: 2, repo: 'prospect2-lesson3', icon: '⚽', kind: 'lesson', label: 'Lesson 3', title: 'My Abilities', fa: 'درس ۳: توانایی‌های من', desc: "Can / can't abilities, flashcards, conversation & phonics." },
-    { g: 2, repo: 'prospect2-lesson4', icon: '🩺', kind: 'lesson', label: 'Lesson 4', title: 'My Health', fa: 'درس ۴: سلامتی من', desc: 'Aches & symptoms, doctor advice lab, st- clinic & 3-level quiz.' },
-    { g: 2, repo: 'prospect2-lesson5', icon: '🕌', kind: 'lesson', label: 'Lesson 5', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
-    { g: 2, repo: 'prospect2-lesson6', icon: '⛰️', kind: 'lesson', label: 'Lesson 6', isNew: true, title: 'My Village', fa: 'درس ۶: روستای من', desc: 'Mountain village, weather & seasons lab & 3-level quiz.' },
-    { g: 2, repo: 'prospect2-lesson7', icon: '🎨', kind: 'lesson', label: 'Lesson 7', isNew: true, title: 'My Hobbies', fa: 'درس ۷: سرگرمی‌های من', desc: 'Free time, love/enjoy + -ing lab, any & 3-level quiz.' },
-    { g: 2, repo: 'prospect2-vocab-arcade', icon: '🎮', kind: 'game', label: 'Games', isNew: true, title: 'Vocab Match & Memory (L1–7)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-    { g: 2, repo: 'prospect2-quiz-challenge', icon: '⚡', kind: 'game', label: 'Games', isNew: true, title: 'Speed Quiz & Blitz (L1–7)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
-    { g: 2, repo: 'prospect2-grammar2', icon: '📗', kind: 'review', label: 'Grammar v2', title: 'Grammar Review (L1–3) v2', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه جدید)', desc: 'Updated guide, interactive lab, practice drills & games.' },
-    { g: 2, repo: 'prospect2-grammar', icon: '📓', kind: 'review', label: 'Grammar v1', title: 'Grammar Review (L1–3) v1', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه اول)', desc: 'Original grammar guide, practice exercises & mini-games.' },
+    { g: 2, url: './prospect2/lesson1/', code: MONO_TREE + 'prospect2/lesson1', lsKey: 'p2_l1_', lsMode: 'std', icon: '🌍', kind: 'lesson', label: 'Lesson 1', title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
+    { g: 2, url: './prospect2/lesson2/', code: MONO_TREE + 'prospect2/lesson2', lsKey: 'p2_l2_', lsMode: 'std', icon: '📅', kind: 'lesson', label: 'Lesson 2', title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
+    { g: 2, url: './prospect2/lesson3/', code: MONO_TREE + 'prospect2/lesson3', lsKey: 'p2_l3_', lsMode: 'legacy', icon: '⚽', kind: 'lesson', label: 'Lesson 3', title: 'My Abilities', fa: 'درس ۳: توانایی‌های من', desc: "Can / can't abilities, flashcards, conversation & phonics." },
+    { g: 2, url: './prospect2/lesson4/', code: MONO_TREE + 'prospect2/lesson4', lsKey: 'p2_l4_', lsMode: 'std', icon: '🩺', kind: 'lesson', label: 'Lesson 4', title: 'My Health', fa: 'درس ۴: سلامتی من', desc: 'Aches & symptoms, doctor advice lab, st- clinic & 3-level quiz.' },
+    { g: 2, url: './prospect2/lesson5/', code: MONO_TREE + 'prospect2/lesson5', lsKey: 'p2_l5_', lsMode: 'std', icon: '🕌', kind: 'lesson', label: 'Lesson 5', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
+    { g: 2, url: './prospect2/lesson6/', code: MONO_TREE + 'prospect2/lesson6', lsKey: 'p2_l6_', lsMode: 'std', icon: '⛰️', kind: 'lesson', label: 'Lesson 6', title: 'My Village', fa: 'درس ۶: روستای من', desc: 'Mountain village, weather & seasons lab & 3-level quiz.' },
+    { g: 2, url: './prospect2/lesson7/', code: MONO_TREE + 'prospect2/lesson7', lsKey: 'p2_l7_', lsMode: 'std', icon: '🎨', kind: 'lesson', label: 'Lesson 7', title: 'My Hobbies', fa: 'درس ۷: سرگرمی‌های من', desc: 'Free time, love/enjoy + -ing lab, any & 3-level quiz.' },
+    { g: 2, url: './prospect2/vocab-arcade/', code: MONO_TREE + 'prospect2/vocab-arcade', lsKey: 'p2_va_', lsMode: 'arcade', icon: '🎮', kind: 'game', label: 'Arcade', title: 'Vocab Match & Memory (L1–7)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+    { g: 2, url: './prospect2/quiz-challenge/', code: MONO_TREE + 'prospect2/quiz-challenge', lsKey: 'p2_qc_', lsMode: 'arcade', icon: '⚡', kind: 'game', label: 'Arcade', title: 'Speed Quiz & Blitz (L1–7)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
+    { g: 2, url: './prospect2/grammar-l1-3/', code: MONO_TREE + 'prospect2/grammar-l1-3', icon: '📗', kind: 'review', label: 'Grammar v2', title: 'Grammar Review (L1–3) v2', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه جدید)', desc: 'Updated guide, interactive lab, practice drills & games.' },
+    { g: 2, url: 'https://aminfallah801-a11y.github.io/prospect2-grammar/', code: GH + 'prospect2-grammar', icon: '📓', kind: 'review', label: 'Grammar v1', title: 'Grammar Review (L1–3) v1', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه اول)', desc: 'Original grammar guide, practice exercises & mini-games.' },
 
     // Prospect 3 (Grade 9 — L1–L6 COMPLETE + Games & Reviews)
-    { g: 3, repo: 'prospect3-lesson1', icon: '🧠', kind: 'lesson', label: 'Lesson 1', title: 'Personality', fa: 'درس ۱: شخصیت', desc: 'Personality traits, always lab, falling intonation ↘ & 3-level quiz.' },
-    { g: 3, repo: 'prospect3-lesson2', icon: '✈️', kind: 'lesson', label: 'Lesson 2', title: 'Travel', fa: 'درس ۲: سفر', desc: 'Hotel & airport vocab, Present Continuous lab, rising tone ↗ & quiz.' },
-    { g: 3, repo: 'prospect3-lesson3', icon: '🎉', kind: 'lesson', label: 'Lesson 3', title: 'Festivals & Ceremonies', fa: 'درس ۳: جشنواره‌ها و مراسم', desc: 'Cultural vocab, grammar, dialogue, festivals & games.' },
-    { g: 3, repo: 'prospect3-lesson4', icon: '🛠️', kind: 'lesson', label: 'Lesson 4', title: 'Services', fa: 'درس ۴: خدمات', desc: 'Services dictionary, conversation, grammar melody & quiz.' },
-    { g: 3, repo: 'prospect3-lesson5', icon: '📺', kind: 'lesson', label: 'Lesson 5', title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' },
-    { g: 3, repo: 'prospect3-lesson6', icon: '🩹', kind: 'lesson', label: 'Lesson 6', isNew: true, title: 'Health and Injuries', fa: 'درس ۶: سلامت و جراحات', desc: 'Irregular past verbs, Wh- questions, First Aid & 3-level quiz.' },
-    { g: 3, repo: 'prospect3-vocab-arcade', codeUrl: 'https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-vocab-arcade', icon: '🎮', kind: 'game', label: 'Games', isNew: true, title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-    { g: 3, repo: 'prospect3-quiz-challenge', codeUrl: 'https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-quiz-challenge', icon: '⚡', kind: 'game', label: 'Games', isNew: true, title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
-    { g: 3, repo: 'prospect3-grammer-review', icon: '📙', kind: 'review', label: 'Grammar', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
+    { g: 3, url: './prospect3/lesson1/', code: MONO_TREE + 'prospect3/lesson1', lsKey: 'p3_l1_', lsMode: 'std', icon: '🧠', kind: 'lesson', label: 'Lesson 1', title: 'Personality', fa: 'درس ۱: شخصیت', desc: 'Personality traits, always lab, falling intonation ↘ & 3-level quiz.' },
+    { g: 3, url: './prospect3/lesson2/', code: MONO_TREE + 'prospect3/lesson2', lsKey: 'p3_l2_', lsMode: 'std', icon: '✈️', kind: 'lesson', label: 'Lesson 2', title: 'Travel', fa: 'درس ۲: سفر', desc: 'Hotel & airport vocab, Present Continuous lab, rising tone ↗ & quiz.' },
+    { g: 3, url: './prospect3/lesson3/', code: MONO_TREE + 'prospect3/lesson3', icon: '🎉', kind: 'lesson', label: 'Lesson 3', title: 'Festivals & Ceremonies', fa: 'درس ۳: جشنواره‌ها و مراسم', desc: 'Cultural vocab, grammar, dialogue, festivals & games.' },
+    { g: 3, url: './prospect3/lesson4/', code: MONO_TREE + 'prospect3/lesson4', icon: '🛠️', kind: 'lesson', label: 'Lesson 4', title: 'Services', fa: 'درس ۴: خدمات', desc: 'Services dictionary, conversation, grammar melody & quiz.' },
+    { g: 3, url: './prospect3/lesson5/', code: MONO_TREE + 'prospect3/lesson5', lsKey: 'p3_l5_', lsMode: 'std', icon: '📺', kind: 'lesson', label: 'Lesson 5', title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' },
+    { g: 3, url: './prospect3/lesson6/', code: MONO_TREE + 'prospect3/lesson6', lsKey: 'p3_l6_', lsMode: 'std', icon: '🩹', kind: 'lesson', label: 'Lesson 6', title: 'Health and Injuries', fa: 'درس ۶: سلامت و جراحات', desc: 'Irregular past verbs, Wh- questions, First Aid & 3-level quiz.' },
+    { g: 3, url: './prospect3/vocab-arcade/', code: MONO_TREE + 'prospect3/vocab-arcade', lsKey: 'p3_va_', lsMode: 'arcade', icon: '🎮', kind: 'game', label: 'Arcade', title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+    { g: 3, url: './prospect3/quiz-challenge/', code: MONO_TREE + 'prospect3/quiz-challenge', lsKey: 'p3_qc_', lsMode: 'arcade', icon: '⚡', kind: 'game', label: 'Arcade', title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
+    { g: 3, url: './prospect3/grammar-l1-3/', code: MONO_TREE + 'prospect3/grammar-l1-3', icon: '📙', kind: 'review', label: 'Grammar', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
   ];
+
+  function readNum(k) {
+    try { const v = parseInt(localStorage.getItem(k) || '0', 10); return Number.isFinite(v) && v > 0 ? v : 0; } catch (e) { return 0; }
+  }
+  function readArrLen(k) {
+    try { const raw = localStorage.getItem(k); if (!raw) return 0; const a = JSON.parse(raw); return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; }
+  }
+  function getAppProgress(a) {
+    if (!a.lsKey) return null;
+    if (a.lsMode === 'std') {
+      const stars = readNum(a.lsKey + 'stars');
+      const learned = readArrLen(a.lsKey + 'learned');
+      let best = 0;
+      try { const bp = JSON.parse(localStorage.getItem(a.lsKey + 'best_prac') || '{}'); best = Math.max(bp.easy || 0, bp.normal || 0, bp.hard || 0); } catch (e) {}
+      return { stars, learned, best, started: stars > 0 || learned > 0 || best > 0 };
+    }
+    if (a.lsMode === 'legacy') {
+      const stars = readNum(a.lsKey + 'score');
+      const learned = readArrLen(a.lsKey + 'learned');
+      return { stars, learned, best: 0, started: stars > 0 || learned > 0 };
+    }
+    if (a.lsMode === 'arcade') {
+      const stars = readNum(a.lsKey + 'stars');
+      const bestB = readNum(a.lsKey + 'bestB');
+      return { stars, learned: 0, bestB, started: stars > 0 || bestB > 0 };
+    }
+    return null;
+  }
+
+  function renderDashboard() {
+    let totalStars = 0, arcadeStars = 0, startedLessons = 0, wordsLearned = 0;
+    const perG = { 1: 0, 2: 0, 3: 0 };
+    for (const a of APPS) {
+      const p = getAppProgress(a);
+      if (!p) continue;
+      totalStars += p.stars;
+      if (a.lsMode === 'arcade') arcadeStars += p.stars;
+      if (a.kind === 'lesson') {
+        wordsLearned += p.learned;
+        if (p.started) { startedLessons++; perG[a.g]++; }
+      }
+    }
+    document.getElementById('pm-stars').textContent = '⭐ ' + totalStars;
+    document.getElementById('pm-lessons').textContent = startedLessons + ' / 21';
+    document.getElementById('pm-words').textContent = String(wordsLearned);
+    document.getElementById('pm-arcade').textContent = '🎮 ' + arcadeStars;
+    for (const gr of GRADES) {
+      const cnt = perG[gr.id];
+      document.getElementById('pg-txt-' + gr.id).textContent = `${cnt}/${gr.lessons} lessons`;
+      document.getElementById('pg-fill-' + gr.id).style.width = Math.round((cnt / gr.lessons) * 100) + '%';
+    }
+  }
 
   let activeGrade = 'all';
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
   function render() {
+    renderDashboard();
     const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
     const visible = APPS.filter(a => {
       if (activeGrade !== 'all' && String(a.g) !== activeGrade) return false;
       if (!q) return true;
-      return (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.label + ' ' + a.repo + ' ' + a.kind).toLowerCase().includes(q);
+      return (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.label + ' ' + a.url + ' ' + a.kind).toLowerCase().includes(q);
     });
     document.getElementById('st-total').textContent = APPS.length;
 
@@ -279,13 +432,17 @@ button { cursor: pointer; border: none; background: none; }
           <div class="cards-grid">
             ${items.map(a => {
               const kindCls = a.kind === 'review' ? 'badge-review' : a.kind === 'game' ? 'badge-game' : 'badge-lesson';
+              const p = getAppProgress(a);
+              const pills = [];
+              if (p && p.stars > 0) pills.push(`<span class="badge badge-prog">⭐ ${p.stars}</span>`);
+              if (p && p.learned > 0) pills.push(`<span class="badge badge-prog">✓ ${p.learned}${a.lsMode === 'std' ? '/22' : ''}</span>`);
+              if (p && p.bestB > 0) pills.push(`<span class="badge badge-prog">⚡ ${p.bestB}</span>`);
               return `
                 <article class="app-card" style="--card-accent:${gr.color};--card-soft:${gr.soft};">
                   <div>
                     <div class="card-top">
                       <div class="card-icon">${a.icon}</div>
                       <div class="badges">
-                        ${a.isNew ? '<span class="badge badge-new">New ✨</span>' : ''}
                         <span class="badge ${kindCls}">${esc(a.label)}</span>
                       </div>
                     </div>
@@ -293,11 +450,12 @@ button { cursor: pointer; border: none; background: none; }
                       <h3 class="card-title">${esc(a.title)}</h3>
                       <div class="card-fa rtl">${esc(a.fa)}</div>
                       <p class="card-desc">${esc(a.desc)}</p>
+                      ${pills.length ? `<div class="card-prog-row">${pills.join('')}</div>` : ''}
                     </div>
                   </div>
                   <div class="card-actions">
-                    <a class="open-btn" href="${BASE}${a.repo}/" target="_blank" rel="noopener">Open App →</a>
-                    <a class="repo-link" href="${a.codeUrl || (GH + a.repo)}" target="_blank" rel="noopener">Code</a>
+                    <a class="open-btn" href="${a.url}">Open App →</a>
+                    <a class="repo-link" href="${a.code}" target="_blank" rel="noopener">Code</a>
                   </div>
                 </article>`;
             }).join('')}
@@ -315,6 +473,43 @@ button { cursor: pointer; border: none; background: none; }
     render();
   });
   document.getElementById('search-box').addEventListener('input', render);
+  document.getElementById('reset-prog-btn').addEventListener('click', () => {
+    if (!confirm('Clear saved stars and progress on this device?')) return;
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && /^p[123]_(l\d|va|qc)_/.test(k)) localStorage.removeItem(k);
+      }
+    } catch (e) {}
+    render();
+  });
+
+  // Check audio manifest count badge silently
+  fetch('./audio/manifest.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (d && typeof d === 'object') {
+      const n = Object.keys(d).length;
+      if (n > 0) document.getElementById('audio-status').textContent = n + ' clips';
+    }
+  }).catch(() => {});
+
+  // PWA Service Worker + Install prompt
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('install-btn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'inline-flex';
+  });
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (e) {}
+    deferredPrompt = null;
+    installBtn.style.display = 'none';
+  });
 
   const savedTheme = (() => { try { return localStorage.getItem('prospect_hub_theme') || 'light'; } catch (e) { return 'light'; } })();
   document.documentElement.setAttribute('data-theme', savedTheme);
@@ -326,6 +521,7 @@ button { cursor: pointer; border: none; background: none; }
     try { localStorage.setItem('prospect_hub_theme', n); } catch (e) {}
   });
 
+  window.addEventListener('focus', renderDashboard);
   render();
 })();
 </script>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D9488">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Teacher Print &amp; Exam Worksheet Generator | Mohammad Amin Fallah</title>
+<style>
+:root {
+  --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #CBD5E1;
+  --accent: #0D9488; --accent-dark: #0F766E; --accent-soft: #F0FDFA; --indigo: #4F46E5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+.rtl { direction: rtl; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", sans-serif; }
+a { color: inherit; text-decoration: none; }
+.topbar { background: #fff; border-bottom: 1px solid #E2E8F0; position: sticky; top: 0; z-index: 20; }
+.top-in { max-width: 1000px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.btn { min-height: 40px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-p { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-p:hover { background: var(--accent-dark); color: #fff; }
+.wrap { max-width: 960px; width: 100%; margin: 0 auto; padding: 20px 16px 40px; flex: 1; }
+.controls { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 18px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; align-items: end; box-shadow: 0 4px 16px rgba(15,23,42,.05); }
+label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+select, input { width: 100%; min-height: 40px; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); font-size: 14px; font-weight: 600; font-family: inherit; }
+
+/* PRINTABLE SHEET */
+.sheet { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 28px 32px; box-shadow: 0 6px 20px rgba(15,23,42,.05); }
+.s-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #0F172A; padding-bottom: 12px; margin-bottom: 18px; }
+.s-head h1 { font-size: 20px; font-weight: 900; }
+.s-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.s-stu { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; font-weight: 700; margin-bottom: 18px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; }
+.q-item { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed #E2E8F0; page-break-inside: avoid; }
+.q-txt { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+.q-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; font-size: 13.5px; padding-left: 16px; }
+.ans-key { margin-top: 24px; padding-top: 14px; border-top: 2px solid #0F172A; page-break-before: auto; }
+.ans-key h3 { font-size: 14px; font-weight: 900; margin-bottom: 8px; }
+.ans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px 12px; font-size: 12.5px; }
+.s-foot { margin-top: 22px; text-align: center; font-size: 11px; color: var(--muted); border-top: 1px solid #E2E8F0; padding-top: 8px; }
+.no-key .ans-key { display: none; }
+footer { text-align: center; padding: 14px; font-size: 12px; color: var(--muted); }
+
+@media print {
+  body { background: #fff; }
+  .topbar, .controls, footer { display: none !important; }
+  .wrap { padding: 0; max-width: 100%; }
+  .sheet { border: none; box-shadow: none; padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-in">
+  <div style="font-size:15px;font-weight:900;">🖨️ Teacher Print &amp; Exam Generator</div>
+  <div style="display:flex;gap:8px;">
+    <a class="btn" href="../">🏠 Hub</a>
+    <button type="button" class="btn btn-p" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="controls">
+    <div>
+      <label>Grade / Book</label>
+      <select id="sel-grade">
+        <option value="p1">Prospect 1 (Grade 7)</option>
+        <option value="p2">Prospect 2 (Grade 8)</option>
+        <option value="p3">Prospect 3 (Grade 9)</option>
+      </select>
+    </div>
+    <div>
+      <label>Exam Title</label>
+      <input id="inp-title" type="text" value="English Quiz — Midterm Review">
+    </div>
+    <div>
+      <label>Number of Questions</label>
+      <select id="sel-count">
+        <option value="10">10 Questions</option>
+        <option value="15">15 Questions</option>
+        <option value="20" selected>20 Questions</option>
+      </select>
+    </div>
+    <div>
+      <label>Answer Key</label>
+      <select id="sel-key">
+        <option value="show" selected>Include Answer Key</option>
+        <option value="hide">Student Copy (No Key)</option>
+      </select>
+    </div>
+    <div>
+      <button type="button" class="btn btn-p" id="btn-gen" style="width:100%;">🔀 Shuffle &amp; Generate</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet"></div>
+</main>
+
+<footer>Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan</footer>
+
+<script>
+(function () {
+  'use strict';
+  const BANK = {
+    p1: {
+      name: 'Prospect 1 (Grade 7)',
+      qs: [
+        ["Good morning, _____ Ahmadi.", ["Mr.", "Ali", "First", "Spell"], "A"],
+        ["What's your _____ name? — Karimi.", ["first", "last", "fine", "great"], "B"],
+        ["How do you _____ your name? — M-I-N-A.", ["wear", "spell", "live", "call"], "B"],
+        ["My brother is _____ engineer.", ["a", "an", "the", "—"], "B"],
+        ["How old _____ your father?", ["am", "is", "are", "do"], "B"],
+        ["Which word means «مکانیک»?", ["doctor", "mechanic", "nurse", "pilot"], "B"],
+        ["What's _____ job? — She's a housewife.", ["his", "her", "he", "my"], "B"],
+        ["She's wearing a _____ scarf.", ["scarf brown", "brown a", "brown", "browns"], "C"],
+        ["He's wearing _____ shoes.", ["a black", "black", "an black", "blacks"], "B"],
+        ["Which one is your math _____?", ["suit", "teacher", "kitchen", "food"], "B"],
+        ["Mom is _____ the kitchen.", ["on", "at", "in", "to"], "C"],
+        ["Dad is _____ the car in the garage.", ["cooking", "fixing", "sleeping", "reading"], "B"],
+        ["What is Mom _____? — Cooking lunch.", ["do", "does", "doing", "did"], "C"],
+        ["_____ do you live? — 5 Azadi Street.", ["What", "Who", "Where", "How"], "C"],
+        ["Which address order is correct?", ["Azadi Street 5", "5 Azadi Street", "Street Azadi 5", "Street 5 Azadi"], "B"],
+        ["Call me _____ you go.", ["before", "around", "sure", "well"], "A"],
+        ["I'm _____. I need some water.", ["hungry", "thirsty", "tall", "old"], "B"],
+        ["My favorite _____ is kebab.", ["drink", "food", "room", "job"], "B"],
+        ["I eat _____ egg every morning.", ["a", "an", "some", "—"], "B"],
+        ["You should eat _____ and vegetables.", ["cake", "ice cream", "fruit", "tea"], "C"]
+      ]
+    },
+    p2: {
+      name: 'Prospect 2 (Grade 8)',
+      qs: [
+        ["I'm from _____.", ["Iranian", "French", "Iran", "Chinese"], "C"],
+        ["He speaks _____ and English.", ["France", "French", "Iran", "Spain"], "B"],
+        ["I'm _____ Iranian, but I live in France.", ["originally", "actually", "really", "very"], "A"],
+        ["I go to the gym _____ Sundays.", ["in", "on", "at", "to"], "B"],
+        ["I study _____ the afternoon.", ["in", "on", "at", "from"], "A"],
+        ["Shiva is good _____ English.", ["in", "on", "at", "for"], "C"],
+        ["I stay _____ home and relax.", ["on", "in", "at", "to"], "C"],
+        ["He _____ a toothache.", ["have", "has", "is", "are"], "B"],
+        ["I have _____ earache.", ["a", "an", "the", "—"], "B"],
+        ["She has _____ flu.", ["a", "an", "the", "—"], "C"],
+        ["You should _____ some rest.", ["get", "gets", "getting", "to get"], "A"],
+        ["Isfahan is famous _____ its mosques.", ["to", "at", "for", "in"], "C"],
+        ["_____ there any museums in Shiraz?", ["Is", "Are", "Do", "Have"], "B"],
+        ["What's Isfahan _____? — Big and clean.", ["like", "likes", "look", "live"], "A"],
+        ["It is very cold _____ Aban _____ Farvardin.", ["in / at", "from / to", "on / in", "at / to"], "B"],
+        ["They work _____ farms and raise animals.", ["in", "on", "at", "for"], "B"],
+        ["It is hot _____ summer.", ["in", "on", "at", "from"], "A"],
+        ["I enjoy _____ the web.", ["search", "searches", "searching", "searched"], "C"],
+        ["I don't have _____ hobbies.", ["a", "an", "some", "any"], "D"],
+        ["Sports news _____ the Net.", ["in", "on", "at", "by"], "B"]
+      ]
+    },
+    p3: {
+      name: 'Prospect 3 (Grade 9)',
+      qs: [
+        ["What _____ he like? — He's clever.", ["do", "does", "is", "are"], "C"],
+        ["He always _____ me with my lessons.", ["help", "helps", "helping", "helped"], "B"],
+        ["Which word means «سخت‌کوش»?", ["lazy", "careless", "hard-working", "selfish"], "C"],
+        ["Are you _____ here for two nights?", ["stay", "stays", "staying", "stayed"], "C"],
+        ["I have a _____ at this hotel.", ["reservation", "timetable", "ticket", "map"], "A"],
+        ["She is standing _____ the gift shop.", ["by", "on", "for", "of"], "A"],
+        ["What is the receptionist checking?", ["passport", "lake", "wound", "blog"], "A"],
+        ["The plane is _____ off now.", ["take", "takes", "taking", "took"], "C"],
+        ["Did you _____ the reports on TV?", ["watched", "watch", "watches", "watching"], "B"],
+        ["They didn't _____ the file yesterday.", ["downloaded", "downloads", "download", "downloading"], "C"],
+        ["I am interested _____ movies.", ["on", "at", "for", "in"], "D"],
+        ["He _____ his blog two days ago.", ["update", "updates", "updated", "updating"], "C"],
+        ["Which word means «جشنواره»?", ["festival", "report", "blog", "media"], "A"],
+        ["What is the past form of 'break'?", ["breaked", "broke", "broken", "breaks"], "B"],
+        ["What is the past form of 'fall'?", ["falled", "felt", "fell", "fallen"], "C"],
+        ["Where did she _____ her leg?", ["broke", "break", "broken", "breaks"], "B"],
+        ["I twisted my _____ last winter.", ["ankle", "scar", "cast", "lake"], "A"],
+        ["Please stick a _____ on the wound.", ["bruise", "plaster", "knee", "trip"], "B"],
+        ["I learned how to take care of _____.", ["me", "my", "myself", "I"], "C"],
+        ["Can you give me some _____?", ["advice", "cut", "bleed", "burn"], "A"]
+      ]
+    }
+  };
+
+  const shuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+  function generate() {
+    const g = document.getElementById('sel-grade').value;
+    const title = document.getElementById('inp-title').value.trim() || 'English Quiz';
+    const cnt = parseInt(document.getElementById('sel-count').value, 10);
+    const showKey = document.getElementById('sel-key').value === 'show';
+    const info = BANK[g];
+    const picked = shuf(info.qs).slice(0, Math.min(cnt, info.qs.length));
+    const letters = ['A', 'B', 'C', 'D'];
+    const sheet = document.getElementById('sheet');
+    sheet.className = 'sheet' + (showKey ? '' : ' no-key');
+    sheet.innerHTML = `
+      <div class="s-head">
+        <div>
+          <h1>${esc(title)}</h1>
+          <div class="s-meta">${esc(info.name)} • ${picked.length} Multiple-Choice Questions • Time: ${picked.length} min</div>
+        </div>
+        <div class="s-meta" style="text-align:right;font-weight:700;">Mohammad Amin Fallah<br>EFL Teacher, Ardakan</div>
+      </div>
+      <div class="s-stu">
+        <span>Student Name: ___________________________</span>
+        <span>Class: __________</span>
+        <span>Score: _____ / ${picked.length}</span>
+      </div>
+      <div>
+        ${picked.map((q, idx) => `
+          <div class="q-item">
+            <div class="q-txt">${idx + 1}. ${esc(q[0])}</div>
+            <div class="q-opts">${q[1].map((o, i) => `<div><strong>${letters[i]})</strong> ${esc(o)}</div>`).join('')}</div>
+          </div>`).join('')}
+      </div>
+      <div class="ans-key">
+        <h3>🔑 Answer Key (Teacher Copy)</h3>
+        <div class="ans-grid">${picked.map((q, i) => `<div><strong>${i + 1}:</strong> ${q[2]} (${esc(q[1][letters.indexOf(q[2])])})</div>`).join('')}</div>
+      </div>
+      <div class="s-foot">Made by Mohammad Amin Fallah — EFL Teacher, Ardakan • aminfallah801-a11y.github.io</div>
+    `;
+  }
+
+  document.getElementById('btn-gen').addEventListener('click', generate);
+  ['sel-grade', 'sel-count', 'sel-key'].forEach(id => document.getElementById(id).addEventListener('change', generate));
+  document.getElementById('inp-title').addEventListener('input', generate);
+  generate();
+})();
+</script>
+</body>
+</html>

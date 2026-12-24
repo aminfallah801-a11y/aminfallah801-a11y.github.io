@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prospect 3 — Lesson 4: Services</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASE STYLES (100% Offline, System UI Fonts)
+       ========================================================================== */
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ccfbf1;
+      --cyan: #0891b2;
+      --cyan-light: #cffafe;
+      --bg-sky: #f0f9ff;
+      --bg-slate: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --emerald: #10b981;
+      --emerald-bg: #d1fae5;
+      --emerald-text: #065f46;
+      --rose: #e11d48;
+      --rose-bg: #ffe4e6;
+      --rose-text: #9f1239;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-en: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-fa: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-en);
+      background: linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-slate) 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: right;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 36px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--bg-sky);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Student Info Bar */
+    .student-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-sky);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .student-bar label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .student-bar input {
+      flex: 1 1 130px;
+      min-width: 110px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .student-bar input:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-sky);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.25);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & COMMON COMPONENTS
+       ========================================================================== */
+    .main-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--cyan-light);
+      color: #0e7490;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease;
+      min-height: 42px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      background: var(--bg-sky);
+      color: var(--primary-dark);
+      border: 1px solid #bae6fd;
+    }
+
+    .btn-secondary:hover {
+      background: #e0f2fe;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .audio-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #bae6fd;
+      background: var(--bg-sky);
+      color: var(--cyan);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .audio-btn:hover {
+      background: var(--cyan);
+      color: #fff;
+      border-color: var(--cyan);
+    }
+
+    .audio-btn.speaking {
+      background: var(--amber);
+      color: #fff;
+      border-color: var(--amber);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .tip-box {
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 14px;
+      color: var(--amber-text);
+      font-size: 0.92rem;
+    }
+
+    .tip-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Toast Notification (Replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       TAB 1: CONVERSATION & PRACTICES
+       ========================================================================== */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-slate);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chat-row.speaker-tourist {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      margin-right: 18px;
+    }
+
+    .chat-row.speaker-pedram {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      margin-left: 18px;
+    }
+
+    .chat-row.active-line {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .chat-speaker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .speaker-tourist .chat-speaker {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .speaker-pedram .chat-speaker {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .chat-text-en {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .chat-text-fa {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--surface);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .qa-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .qa-a-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .qa-reveal-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--primary);
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .qa-answer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       TAB 2: PHOTO DICTIONARY
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .vocab-card.flashcard-mode {
+      cursor: pointer;
+      min-height: 210px;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+    }
+
+    .vocab-badge-svg {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f0f9ff, #ccfbf1);
+      display: grid;
+      place-items: center;
+      color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+
+    .vocab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .vocab-bonus-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .vocab-en {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .vocab-fa {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .vocab-ex {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-slate);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid var(--cyan);
+    }
+
+    /* ==========================================================================
+       TAB 3: GRAMMAR, MELODY & FIND IT
+       ========================================================================== */
+    .grammar-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 420px;
+    }
+
+    table.grammar-table th,
+    table.grammar-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    table.grammar-table th {
+      background: linear-gradient(135deg, #0d9488, #0891b2);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    table.grammar-table td {
+      background: #fff;
+    }
+
+    .highlight-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .example-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .example-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+    }
+
+    .example-item.special-rule {
+      background: #f0fdfa;
+      border-color: var(--primary);
+    }
+
+    /* Adverbs of Frequency Interactive Bars */
+    .freq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .freq-row {
+      display: grid;
+      grid-template-columns: 95px 1fr 52px;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .freq-row:hover,
+    .freq-row.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .freq-bar-bg {
+      height: 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .freq-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--cyan));
+      transition: width 0.3s ease;
+    }
+
+    .freq-detail {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-sky);
+      border: 1px solid #bae6fd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Falling Intonation */
+    .melody-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .melody-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      cursor: pointer;
+    }
+
+    .melody-card:hover {
+      border-color: var(--cyan);
+      background: #e0f2fe;
+    }
+
+    .fall-arrow {
+      color: var(--rose);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    /* Find It Interactive Activity */
+    .findit-line {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .findit-line:hover {
+      border-color: var(--cyan);
+      background: var(--bg-sky);
+    }
+
+    .findit-line.found-correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald-text);
+    }
+
+    .findit-line.found-trap {
+      background: var(--rose-bg);
+      border-color: var(--rose);
+      color: var(--rose-text);
+    }
+
+    .findit-feedback {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       TAB 4: INTERACTIVE PRACTICE GAMES
+       ========================================================================== */
+    .builder-zone {
+      min-height: 58px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px dashed #94a3b8;
+      background: var(--bg-slate);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .builder-zone.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .builder-zone.wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .word-chip {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      transition: all 0.15s ease;
+      min-height: 40px;
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--bg-sky);
+    }
+
+    .word-chip.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .word-chip.placed {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Match-Up Game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-item {
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .match-item:hover {
+      border-color: var(--cyan);
+      background: var(--bg-sky);
+    }
+
+    .match-item.selected {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .match-item.matched {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      pointer-events: none;
+    }
+
+    .match-item.error {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: var(--rose-text);
+    }
+
+    /* ==========================================================================
+       TAB 5: QUIZ & SCREENSHOT RESULT CARD
+       ========================================================================== */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--cyan));
+      transition: width 0.3s ease;
+    }
+
+    .quiz-q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quiz-opt {
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+      background: var(--bg-sky);
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      color: var(--primary-dark);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Screenshot-Ready Result Card */
+    .result-card {
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+
+    .result-banner {
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .result-banner h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .result-banner p {
+      font-size: 0.86rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .result-body {
+      padding: 20px;
+    }
+
+    .result-student-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-sky);
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .result-score-box {
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .cat-box .cat-name {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .cat-box .cat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .result-timestamp {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .review-item {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .review-item.ok {
+      border-left: 4px solid var(--emerald);
+      background: #f0fdf4;
+    }
+
+    .review-item.bad {
+      border-left: 4px solid var(--rose);
+      background: #fff1f2;
+    }
+
+    @media (max-width: 600px) {
+      .chat-row.speaker-tourist { margin-right: 0; }
+      .chat-row.speaker-pedram { margin-left: 0; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .match-grid { gap: 8px; }
+      .match-item { font-size: 0.82rem; padding: 10px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       STICKY HEADER
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">L4</div>
+          <div class="brand-title">
+            <h1>Prospect 3 — Lesson 4: Services</h1>
+            <p>Grade 9 English • Pages 63–75 &amp; Photo Dictionary 122–124</p>
+          </div>
+        </div>
+        <div class="header-controls">
+          <button id="speedToggleBtn" class="pill-btn" type="button" title="Toggle Audio Speed">
+            <span>🔊</span> <span id="speedLabel">Speed: 1.0x</span>
+          </button>
+          <button id="globalFaToggleBtn" class="pill-btn active" type="button" title="Toggle Persian Translations">
+            <span>🌐</span> <span id="faLabel">Persian: ON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Info Bar (Synced with localStorage & Quiz Result Card) -->
+      <div class="student-bar">
+        <label for="topStudentName">👤 Student:</label>
+        <input id="topStudentName" type="text" placeholder="Full Name (نام و نام خانوادگی)" autocomplete="name" />
+        <label for="topStudentClass">🏫 Class:</label>
+        <input id="topStudentClass" type="text" placeholder="e.g., 9/A (کلاس)" />
+      </div>
+
+      <!-- 5 Main Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-conv" role="tab">💬 Conversation &amp; Practices</button>
+        <button class="tab-btn" data-tab="tab-vocab" role="tab">🖼️ Photo Dictionary (15)</button>
+        <button class="tab-btn" data-tab="tab-grammar" role="tab">📘 Grammar, Melody &amp; Find It</button>
+        <button class="tab-btn" data-tab="tab-games" role="tab">🎮 Practice Games</button>
+        <button class="tab-btn" data-tab="tab-quiz" role="tab">🏆 Quiz &amp; Result Card</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ====================================================================
+         TAB 1: CONVERSATION & PRACTICES (Pages 64–65)
+         ==================================================================== -->
+    <section id="tab-conv" class="tab-panel">
+      <!-- Main Conversation -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>💬</span> Main Conversation: Pedram &amp; a Tourist
+            <span class="page-tag">Page 64</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="playFullConvBtn" class="btn btn-primary" type="button">▶ Play Full Conversation</button>
+            <button id="stopConvBtn" class="btn btn-outline hidden" type="button">⏹ Stop</button>
+          </div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
+          Tap any speech bubble to listen. Use the top button to toggle Persian translations.
+        </p>
+        <div id="conversationContainer" class="chat-list"></div>
+      </div>
+
+      <!-- Practice 1 -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🗣️</span> Practice 1 — Talking about Services (1)
+            <span class="page-tag">Page 65</span>
+          </div>
+        </div>
+        <div id="practice1Container" class="practice-grid"></div>
+      </div>
+
+      <!-- Practice 2 -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🗣️</span> Practice 2 — Talking about Services (2)
+            <span class="page-tag">Page 65</span>
+          </div>
+        </div>
+        <div id="practice2Container" class="practice-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: PHOTO DICTIONARY (Pages 66–67 & 122–124)
+         ==================================================================== -->
+    <section id="tab-vocab" class="tab-panel hidden">
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🖼️</span> Services Photo Dictionary
+            <span class="page-tag">Pages 66–67 &amp; 122–124</span>
+          </div>
+          <button id="flashcardToggleBtn" class="btn btn-secondary" type="button">🃏 Flashcard Mode: OFF</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group">
+            <button class="pill-btn active" data-vfilter="all" type="button">All (15)</button>
+            <button class="pill-btn" data-vfilter="main" type="button">Lesson Pages (10)</button>
+            <button class="pill-btn" data-vfilter="bonus" type="button">Photo Dictionary Bonus (5)</button>
+          </div>
+          <span id="flashcardHint" class="hidden" style="font-size:0.84rem; color:var(--primary-dark); font-weight:700;">
+            Tap any card to flip between English &amp; Persian!
+          </span>
+        </div>
+
+        <div id="vocabGrid" class="vocab-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: GRAMMAR, MELODY & FIND IT (Pages 68–71)
+         ==================================================================== -->
+    <section id="tab-grammar" class="tab-panel hidden">
+      <!-- Wh-Questions Grammar Tables -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>📘</span> Grammar: Wh-Questions
+            <span class="page-tag">Page 69</span>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.98rem; margin-bottom:8px; color:var(--primary-dark);">Table A: Wh-Questions with "to be" (am / is / are)</h3>
+        <div class="grammar-table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr><th>Wh-Word</th><th>to be</th><th>Subject</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="highlight-chip">What</span> / <span class="highlight-chip">Where</span></td>
+                <td><strong>is</strong></td>
+                <td>that?</td>
+              </tr>
+              <tr>
+                <td><span class="highlight-chip">What</span> / <span class="highlight-chip">Where</span></td>
+                <td><strong>are</strong></td>
+                <td>those?</td>
+              </tr>
+              <tr>
+                <td><span class="highlight-chip">Who</span></td>
+                <td><strong>is</strong></td>
+                <td>your best friend?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:0.98rem; margin:16px 0 8px; color:var(--primary-dark);">Table B: Wh-Questions with "do / does" (Simple Present)</h3>
+        <div class="grammar-table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr><th>Wh-Word</th><th>Auxiliary</th><th>Subject</th><th>Base Verb</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2">
+                  <span class="highlight-chip">When</span> <span class="highlight-chip">Where</span><br />
+                  <span class="highlight-chip">Why</span> <span class="highlight-chip">How</span> <span class="highlight-chip">What</span>
+                </td>
+                <td><strong>do</strong></td>
+                <td>I / you / we / they</td>
+                <td rowspan="2"><strong>go</strong> / <strong>work</strong> / <strong>study</strong> ?</td>
+              </tr>
+              <tr>
+                <td><strong>does</strong></td>
+                <td>he / she / it</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:0.98rem; margin:14px 0 8px;">Key Examples (Tap to Listen)</h3>
+        <div id="grammarExamplesList" class="example-list"></div>
+
+        <div class="tip-box fa">
+          <strong>💡 نکته طلایی گرامر (درس ۴):</strong>
+          ۱) وقتی در جمله فعل اصلی داریم (مثل live, study, open)، برای ساخت سؤال با کلمات پرسشی (Wh) از <b>do</b> (برای I, you, we, they) و <b>does</b> (برای he, she, it) استفاده می‌کنیم و فعل اصلی همیشه به <b>شکل ساده (بدون s)</b> می‌آید.<br />
+          ۲) وقتی فعل جمله <b>am / is / are</b> باشد، دیگر از do/does استفاده نمی‌کنیم (مثلاً: Where <b>is</b> the post office?).<br />
+          ۳) نکته ویژه <b>Who</b>: وقتی با Who درباره <b>فاعل</b> (انجام‌دهنده کار) می‌پرسیم، از do/does استفاده نمی‌شود و فعل s سوم‌شخص می‌گیرد: <b>Who helps children?</b>
+        </div>
+      </div>
+
+      <!-- See Also: Adverbs of Frequency -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>📊</span> See Also: Adverbs of Frequency
+            <span class="page-tag">Page 70</span>
+          </div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
+          Tap each frequency bar to see and hear its example sentence.
+        </p>
+        <div id="freqContainer" class="freq-list"></div>
+        <div id="freqDetailBox" class="freq-detail"></div>
+        <div class="tip-box fa">
+          <strong>📍 جایگاه قیدهای تکرار در جمله:</strong>
+          قیدهای تکرار (always, usually, often, sometimes, never) معمولاً <b>قبل از فعل اصلی</b> می‌آیند (مثال: She <b>always</b> studies hard) اما <b>بعد از افعال to be (am/is/are)</b> قرار می‌گیرند (مثال: He is <b>always</b> polite).
+        </div>
+      </div>
+
+      <!-- Language Melody: Falling Intonation -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🎵</span> Language Melody: Falling Intonation (↘)
+            <span class="page-tag">Page 68</span>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+          In English, <strong>Wh-questions</strong> usually have <strong>falling intonation (↘)</strong> at the end.
+          <span class="fa-toggle fa" style="display:block; margin-top:4px;">در زبان انگلیسی، آهنگ صدای جملات پرسشی با کلمات Wh در انتهای جمله <b>افتاده (پایین‌رونده ↘)</b> است.</span>
+        </p>
+
+        <h3 style="font-size:0.95rem; margin-bottom:8px; color:var(--primary-dark);">Mini Dialogue: Clara &amp; Police Officer</h3>
+        <div id="melodyDialogueContainer" class="chat-list" style="margin-bottom:16px;"></div>
+
+        <h3 style="font-size:0.95rem; margin-bottom:6px; color:var(--primary-dark);">Listen &amp; Practice (Wh-Questions ↘)</h3>
+        <div id="melodyPracticeGrid" class="melody-grid"></div>
+
+        <div style="margin-top:16px; padding:14px; border-radius:14px; background:#f0fdfa; border:1px solid #99f6e4; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:800; color:var(--primary-dark); text-transform:uppercase;">Talk to Your Teacher</div>
+            <div style="font-size:1.02rem; font-weight:800;">"I'd like to know about ...."</div>
+            <div class="fa fa-toggle" style="font-size:0.85rem; color:var(--text-muted);">«مایلم درباره ... بدانم.»</div>
+          </div>
+          <button class="audio-btn" type="button" onclick="speakText('I would like to know about it.', this)" title="Listen">🔊</button>
+        </div>
+      </div>
+
+      <!-- Interactive Find It Activity -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🔎</span> Find It! (Parsa &amp; Hamid)
+            <span class="page-tag">Page 71</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="findItCounter" class="page-tag" style="background:var(--emerald-bg); color:var(--emerald-text); font-size:0.85rem;">Found: 0 / 4</span>
+            <button id="resetFindItBtn" class="btn btn-outline" style="min-height:34px; padding:6px 12px; font-size:0.82rem;" type="button">↺ Reset</button>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+          Tap <strong>ONLY the 4 Wh-Questions</strong> in this conversation! (Careful: do not tap Yes/No questions!)
+        </p>
+        <div id="findItContainer"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: INTERACTIVE PRACTICE GAMES
+         ==================================================================== -->
+    <section id="tab-games" class="tab-panel hidden">
+      <!-- Game 1: Sentence Builder -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🧩</span> Game 1: Sentence Builder (Word Order)
+          </div>
+          <span id="builderRoundBadge" class="page-tag">Round 1 / 6</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
+          Tap the scrambled words in the correct order to build a Lesson 4 sentence.
+        </p>
+        <div id="builderHintFa" class="fa fa-toggle" style="font-size:0.9rem; color:var(--primary-dark); font-weight:700; margin-bottom:10px;"></div>
+        <div id="builderZone" class="builder-zone"></div>
+        <div id="builderBank" class="word-bank"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button id="builderCheckBtn" class="btn btn-primary" type="button">✔ Check Sentence</button>
+          <button id="builderUndoBtn" class="btn btn-outline" type="button">↩ Undo</button>
+          <button id="builderClearBtn" class="btn btn-outline" type="button">🗑 Clear</button>
+          <button id="builderNextBtn" class="btn btn-secondary hidden" type="button">Next Round ➡</button>
+        </div>
+        <div id="builderFeedback" style="margin-top:10px; font-weight:700; font-size:0.92rem;"></div>
+      </div>
+
+      <!-- Game 2: Services Match-Up -->
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🔗</span> Game 2: Services Match-Up
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="matchStats" class="page-tag">Matched: 0 / 8 • Attempts: 0</span>
+            <button id="resetMatchBtn" class="btn btn-outline" style="min-height:34px; padding:6px 12px; font-size:0.82rem;" type="button">↺ Reset</button>
+          </div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
+          Tap one item on the left and its matching service/place on the right.
+        </p>
+        <div class="match-grid">
+          <div id="matchLeftCol" class="match-col"></div>
+          <div id="matchRightCol" class="match-col"></div>
+        </div>
+        <div id="matchCompleteBanner" class="hidden" style="margin-top:14px; padding:14px; border-radius:14px; background:var(--emerald-bg); color:var(--emerald-text); font-weight:800; text-align:center;">
+          🎉 Awesome! You matched all 8 services!
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 5: QUIZ & SCREENSHOT RESULT CARD
+         ==================================================================== -->
+    <section id="tab-quiz" class="tab-panel hidden">
+      <!-- Quiz Flow View -->
+      <div id="quizPlayArea" class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🏆</span> Lesson 4 Quiz (12 Questions)
+          </div>
+          <span id="quizProgressText" class="page-tag">Question 1 / 12</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill" style="width: 8%;"></div>
+        </div>
+
+        <div id="quizQuestionBox" class="quiz-q-card"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button id="quizPrevBtn" class="btn btn-outline" type="button">⬅ Previous</button>
+          <button id="quizNextBtn" class="btn btn-primary" type="button">Next ➡</button>
+          <button id="quizSubmitBtn" class="btn btn-primary hidden" type="button">✅ Finish &amp; See Result Card</button>
+        </div>
+      </div>
+
+      <!-- Screenshot-Ready Result Card View -->
+      <div id="quizResultArea" class="hidden">
+        <div class="result-card" id="screenshotCard">
+          <div class="result-banner">
+            <h2>Prospect 3 — Lesson 4: Services</h2>
+            <p>Official Interactive Quiz Result Card</p>
+          </div>
+          <div class="result-body">
+            <div class="result-student-box">
+              <div>
+                <div style="font-size:0.75rem; color:var(--cyan); font-weight:700;">STUDENT NAME</div>
+                <div id="resStudentName" style="font-size:1.05rem; font-weight:800;">—</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem; color:var(--cyan); font-weight:700;">CLASS</div>
+                <div id="resStudentClass" style="font-size:1.05rem; font-weight:800;">—</div>
+              </div>
+            </div>
+
+            <div class="result-score-box">
+              <div id="resScoreBig" class="score-big">0 / 12</div>
+              <div id="resPercent" style="font-size:1rem; font-weight:700; color:var(--text-muted); margin-top:2px;">0%</div>
+              <div id="resGradePill" class="grade-pill">Excellent</div>
+            </div>
+
+            <div class="cat-grid">
+              <div class="cat-box">
+                <div class="cat-name">Vocabulary</div>
+                <div id="resCatVocab" class="cat-val">0 / 4</div>
+              </div>
+              <div class="cat-box">
+                <div class="cat-name">Grammar &amp; Freq.</div>
+                <div id="resCatGrammar" class="cat-val">0 / 7</div>
+              </div>
+              <div class="cat-box">
+                <div class="cat-name">Melody</div>
+                <div id="resCatMelody" class="cat-val">0 / 1</div>
+              </div>
+            </div>
+
+            <div id="resTimestamp" class="result-timestamp"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <button id="toggleReviewBtn" class="btn btn-secondary" type="button">📋 Review Answers</button>
+          <button id="retakeQuizBtn" class="btn btn-primary" type="button">🔄 Retake Quiz</button>
+        </div>
+
+        <div id="quizReviewContainer" class="section-card hidden">
+          <h3 style="margin-bottom:12px;">Answer Breakdown</h3>
+          <div id="quizReviewList"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       APP STATE & TEXT-TO-SPEECH (Web Speech API)
+       ========================================================================== */
+    const state = {
+      speechRate: 1.0,
+      showPersian: true,
+      vocabFilter: 'all',
+      flashcardMode: false,
+      isPlayingConv: false,
+      convTimer: null,
+      findItFound: new Set(),
+      builderRound: 0,
+      builderPlaced: [],
+      matchSelectedLeft: null,
+      matchSelectedRight: null,
+      matchMatched: new Set(),
+      matchAttempts: 0,
+      quizIndex: 0,
+      quizAnswers: new Array(12).fill(null)
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function speakText(text, btnEl = null, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio TTS is not supported in this browser.');
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+        utter.lang = 'en-US';
+        utter.rate = state.speechRate;
+
+        if (btnEl) btnEl.classList.add('speaking');
+        utter.onend = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+          if (onEndCallback) onEndCallback();
+        };
+        utter.onerror = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+          if (onEndCallback) onEndCallback();
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (btnEl) btnEl.classList.remove('speaking');
+        showToast('Unable to play audio.');
+        if (onEndCallback) onEndCallback();
+      }
+    }
+
+    /* ==========================================================================
+       DATA: TAB 1 — CONVERSATION & PRACTICES (Pages 64–65)
+       ========================================================================== */
+    const mainConversation = [
+      { speaker: 'Tourist', en: 'Excuse me sir! Can you help me please?', fa: 'ببخشید آقا! ممکن است لطفاً به من کمک کنید؟' },
+      { speaker: 'Pedram', en: 'What can I do for you?', fa: 'چه کاری می‌توانم برایتان انجام دهم؟' },
+      { speaker: 'Tourist', en: 'I want a postcard, an envelope and a stamp.', fa: 'یک کارت‌پستال، یک پاکت نامه و یک تمبر می‌خواهم.' },
+      { speaker: 'Pedram', en: 'Umm..., you can get them from a post office.', fa: 'اوم...، می‌توانید آن‌ها را از اداره پست تهیه کنید.' },
+      { speaker: 'Tourist', en: 'Where is the post office?', fa: 'اداره پست کجاست؟' },
+      { speaker: 'Pedram', en: "Actually it's near here. It's just round the corner.", fa: 'در واقع نزدیک همین‌جاست. دقیقاً سرِ نبش است.' },
+      { speaker: 'Tourist', en: 'Good! Thank you. What time does it open?', fa: 'خوب است! متشکرم. چه ساعتی باز می‌شود؟' },
+      { speaker: 'Pedram', en: 'It opens at 8.', fa: 'ساعت ۸ باز می‌شود.' },
+      { speaker: 'Tourist', en: 'Thanks a lot!', fa: 'خیلی ممنون!' }
+    ];
+
+    const practice1Data = [
+      { q: 'What is her job?', a: "She's an employee.", fa: 'شغل او چیست؟ او کارمند است.' },
+      { q: 'Where is the post office?', a: "It's over there.", fa: 'اداره پست کجاست؟ آنجاست.' },
+      { q: "Who's that man?", a: 'He is a postman.', fa: 'آن مرد کیست؟ او پستچی است.' },
+      { q: 'When is the break?', a: "It's at 9:30.", fa: 'زنگ تفریح چه زمانی است؟ ساعت ۹:۳۰ است.' }
+    ];
+
+    const practice2Data = [
+      { q: 'What time does it open?', a: 'It opens at 8 in the morning.', fa: 'چه ساعتی باز می‌شود؟ ساعت ۸ صبح باز می‌شود.' },
+      { q: 'When do they work?', a: 'They work from Saturday to Wednesday.', fa: 'چه روزهایی کار می‌کنند؟ از شنبه تا چهارشنبه کار می‌کنند.' },
+      { q: 'Who helps lost children?', a: 'The police help them.', fa: 'چه کسی به کودکان گمشده کمک می‌کند؟ پلیس به آن‌ها کمک می‌کند.' },
+      { q: 'Where does she buy stamps?', a: 'She buys them from a post office.', fa: 'او تمبرها را از کجا می‌خرد؟ از اداره پست می‌خرد.' },
+      { q: 'Why does he go to work by bus?', a: "Because it's fast and cheap.", fa: 'چرا او با اتوبوس به سر کار می‌رود؟ چون سریع و ارزان است.' },
+      { q: 'How do you come to school?', a: 'I take a bus.', fa: 'چگونه به مدرسه می‌آیید؟ با اتوبوس می‌آیم.' }
+    ];
+
+    /* ==========================================================================
+       DATA: TAB 2 — PHOTO DICTIONARY (15 Phrases + Inline SVGs)
+       ========================================================================== */
+    const vocabItems = [
+      {
+        id: 1, group: 'main', en: 'call the emergency (115)', fa: 'تماس با اورژانس (۱۱۵)',
+        ex: 'In an accident, call the emergency (115).',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14 2v4M12 4h4" stroke="#e11d48"/></svg>`
+      },
+      {
+        id: 2, group: 'main', en: 'send an e-mail', fa: 'ارسال ایمیل',
+        ex: 'I send an e-mail to my teacher every week.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`
+      },
+      {
+        id: 3, group: 'main', en: 'take out money (ATM)', fa: 'برداشت پول از خودپرداز',
+        ex: 'He goes to the ATM to take out money.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="16" cy="14.5" r="1.5"/></svg>`
+      },
+      {
+        id: 4, group: 'main', en: 'get on a bus', fa: 'سوار اتوبوس شدن',
+        ex: 'Students get on a bus at 7:30 in the morning.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M7 17v2M17 17v2"/><path d="M12 19v-5m0 0-2 2m2-2 2 2" stroke="#10b981"/></svg>`
+      },
+      {
+        id: 5, group: 'main', en: 'get off a bus', fa: 'پیاده شدن از اتوبوس',
+        ex: 'We get off the bus near our school.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M7 17v2M17 17v2"/><path d="M12 14v5m0 0-2-2m2 2 2-2" stroke="#f59e0b"/></svg>`
+      },
+      {
+        id: 6, group: 'main', en: 'hire a taxi', fa: 'کرایه کردن تاکسی',
+        ex: 'When it rains, we usually hire a taxi.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-4H7l-2 4v5z"/><path d="M9 8V6h6v2" stroke="#f59e0b"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>`
+      },
+      {
+        id: 7, group: 'main', en: 'open an account', fa: 'افتتاح حساب بانکی',
+        ex: 'My father wants to open an account at the bank.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M6 10v11M10 10v11M14 10v11M18 10v11"/></svg>`
+      },
+      {
+        id: 8, group: 'main', en: 'put out fire', fa: 'خاموش کردن آتش',
+        ex: 'Firefighters put out fire and save lives.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`
+      },
+      {
+        id: 9, group: 'main', en: 'recharge the E-ticket', fa: 'شارژ کردن بلیت الکترونیک',
+        ex: 'I recharge my E-ticket every week.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M13 9l-2 3h3l-2 3" stroke="#f59e0b"/></svg>`
+      },
+      {
+        id: 10, group: 'main', en: 'ask the information desk', fa: 'پرسیدن از بخش اطلاعات',
+        ex: 'Tourists can ask the information desk for help.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
+      },
+      {
+        id: 11, group: 'bonus', en: 'donate blood', fa: 'اهدای خون',
+        ex: 'Healthy people often donate blood to help patients.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`
+      },
+      {
+        id: 12, group: 'bonus', en: 'do voluntary work', fa: 'انجام کار داوطلبانه',
+        ex: 'Many students do voluntary work on weekends.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6" stroke="#10b981"/></svg>`
+      },
+      {
+        id: 13, group: 'bonus', en: 'help charity', fa: 'کمک به خیریه',
+        ex: 'Kind people always help charity.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+      },
+      {
+        id: 14, group: 'bonus', en: 'bring to the ER (Emergency Room)', fa: 'آوردن به بخش اورژانس',
+        ex: 'The ambulance brings injured people to the ER.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8" stroke="#e11d48"/></svg>`
+      },
+      {
+        id: 15, group: 'bonus', en: 'keep the city clean', fa: 'تمیز نگه داشتن شهر',
+        ex: 'We should always keep the city clean.',
+        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       DATA: TAB 3 — GRAMMAR, FREQUENCY, MELODY & FIND IT (Pages 68–71)
+       ========================================================================== */
+    const grammarExamples = [
+      { en: 'What do you study? I study French.', fa: 'چه رشته‌ای/درسی می‌خوانید؟ من فرانسوی می‌خوانم.', special: false },
+      { en: 'Where do you live? We live in Marivan.', fa: 'کجا زندگی می‌کنید؟ ما در مریوان زندگی می‌کنیم.', special: false },
+      { en: 'What does your father do? He teaches English.', fa: 'پدر شما چه‌کاره است؟ او انگلیسی تدریس می‌کند.', special: false },
+      { en: 'When does she wake up? She wakes up at 6:00.', fa: 'او چه زمانی بیدار می‌شود؟ ساعت ۶ بیدار می‌شود.', special: false },
+      { en: 'Who helps children? The teacher helps children.', fa: 'چه کسی به کودکان کمک می‌کند؟ معلم کمک می‌کند. (نکته ویژه: بدون do/does!)', special: true }
+    ];
+
+    const frequencyData = [
+      { word: 'always', pct: 100, fa: 'همیشه', ex: 'I always wake up at 5:30. / She always studies hard.' },
+      { word: 'usually', pct: 80, fa: 'معمولاً', ex: 'We usually take a bus to school.' },
+      { word: 'often', pct: 60, fa: 'اغلب', ex: 'He often plays outside.' },
+      { word: 'sometimes', pct: 40, fa: 'گاهی اوقات', ex: 'She sometimes hires a taxi.' },
+      { word: 'never', pct: 0, fa: 'هرگز', ex: 'They never come late.' }
+    ];
+
+    const melodyDialogue = [
+      { speaker: 'Clara', en: "Excuse me sir! I'm lost.", fa: 'ببخشید آقا! من گم شده‌ام.' },
+      { speaker: 'Police officer', en: "Don't worry. What's your name? ↘", fa: 'نگران نباش. اسمت چیست؟' },
+      { speaker: 'Clara', en: "My name's Clara.", fa: 'اسم من کلارا است.' },
+      { speaker: 'Police officer', en: 'Where do you live? ↘', fa: 'کجا زندگی می‌کنی؟' },
+      { speaker: 'Clara', en: 'On Main Street, near the gas station.', fa: 'در خیابان اصلی، نزدیک پمپ‌بنزین.' },
+      { speaker: 'Police officer', en: "Don't worry. I can take you home.", fa: 'نگران نباش. می‌توانم تو را به خانه ببرم.' },
+      { speaker: 'Clara', en: 'Thank you sir.', fa: 'ممنونم آقا.' }
+    ];
+
+    const melodyQuestions = [
+      "What's your name?",
+      'How old are you?',
+      'Where do you live?',
+      'Why are you here?',
+      'When does it open?',
+      'Who is that man?'
+    ];
+
+    const findItLines = [
+      { id: 0, speaker: 'Parsa', text: "What's your favorite job?", type: 'wh' },
+      { id: 1, speaker: 'Hamid', text: 'I like to be a firefighter.', type: 'stmt' },
+      { id: 2, speaker: 'Parsa', text: 'What does a firefighter do?', type: 'wh' },
+      { id: 3, speaker: 'Hamid', text: "He puts out fire and saves people's lives.", type: 'stmt' },
+      { id: 4, speaker: 'Parsa', text: 'And is it an easy job?!', type: 'yn' },
+      { id: 5, speaker: 'Hamid', text: "No! Actually it's very hard.", type: 'stmt' },
+      { id: 6, speaker: 'Parsa', text: 'When does a firefighter go to work?', type: 'wh' },
+      { id: 7, speaker: 'Hamid', text: 'I think he goes to work on shifts.', type: 'stmt' },
+      { id: 8, speaker: 'Parsa', text: 'Oh! Where does he work?', type: 'wh' },
+      { id: 9, speaker: 'Hamid', text: 'At a fire station.', type: 'stmt' },
+      { id: 10, speaker: 'Parsa', text: 'Is there a fire station near here?', type: 'yn' },
+      { id: 11, speaker: 'Hamid', text: "Yes, there's one over there.", type: 'stmt' }
+    ];
+
+    /* ==========================================================================
+       DATA: TAB 4 — PRACTICE GAMES
+       ========================================================================== */
+    const builderRounds = [
+      { words: ['What', 'time', 'does', 'it', 'open', '?'], fa: 'چه ساعتی باز می‌شود؟' },
+      { words: ['Where', 'does', 'she', 'buy', 'stamps', '?'], fa: 'او تمبرها را از کجا می‌خرد؟' },
+      { words: ['They', 'never', 'come', 'late', '.'], fa: 'آن‌ها هرگز دیر نمی‌آیند.' },
+      { words: ['She', 'always', 'studies', 'hard', '.'], fa: 'او همیشه سخت درس می‌خواند.' },
+      { words: ['Who', 'helps', 'lost', 'children', '?'], fa: 'چه کسی به کودکان گمشده کمک می‌کند؟' },
+      { words: ['Why', 'does', 'he', 'go', 'to', 'work', 'by', 'bus', '?'], fa: 'چرا او با اتوبوس به سر کار می‌رود؟' }
+    ];
+
+    const matchPairs = [
+      { id: 'm1', left: 'Firefighter', right: 'puts out fire' },
+      { id: 'm2', left: 'Post office', right: 'buy stamps & envelopes' },
+      { id: 'm3', left: 'ATM', right: 'take out money' },
+      { id: 'm4', left: '115', right: 'call the emergency' },
+      { id: 'm5', left: 'Bank', right: 'open an account' },
+      { id: 'm6', left: 'Bus stop', right: 'get on / get off a bus' },
+      { id: 'm7', left: 'Information desk', right: 'ask for help' },
+      { id: 'm8', left: 'E-ticket booth', right: 'recharge the E-ticket' }
+    ];
+
+    /* ==========================================================================
+       DATA: TAB 5 — 12-QUESTION QUIZ
+       ========================================================================== */
+    const quizQuestions = [
+      { cat: 'Vocabulary', q: 'You go to an ATM to ______.', opts: ['take out money', 'put out fire', 'hire a taxi', 'donate blood'], ans: 0 },
+      { cat: 'Vocabulary', q: "Firefighters ______ and save people's lives.", opts: ['put out fire', 'open an account', 'send an e-mail', 'recharge E-tickets'], ans: 0 },
+      { cat: 'Vocabulary', q: 'Where can you buy a postcard, an envelope, and a stamp?', opts: ['At a post office', 'At a fire station', 'At a gas station', 'At an ATM'], ans: 0 },
+      { cat: 'Vocabulary', q: 'In an accident, you should call ______ in Iran.', opts: ['115', '8:00', '9:30', '100%'], ans: 0 },
+      { cat: 'Grammar', q: 'What time ______ the bank open?', opts: ['does', 'do', 'is', 'are'], ans: 0 },
+      { cat: 'Grammar', q: 'Where ______ they live?', opts: ['do', 'does', 'is', 'am'], ans: 0 },
+      { cat: 'Grammar', q: 'What does your father ______?', opts: ['do', 'does', 'doing', 'did'], ans: 0 },
+      { cat: 'Grammar', q: 'Who ______ lost children?', opts: ['helps', 'help does', 'do help', 'helping'], ans: 0 },
+      { cat: 'Grammar', q: 'Where ______ the post office?', opts: ['is', 'does', 'do', 'are'], ans: 0 },
+      { cat: 'Grammar', q: 'Which adverb of frequency means 0% (هرگز)?', opts: ['never', 'always', 'often', 'usually'], ans: 0 },
+      { cat: 'Grammar', q: 'Choose the correct sentence:', opts: ['They never come late.', 'They come never late.', 'Never they come late.', 'They come late never.'], ans: 0 },
+      { cat: 'Melody', q: 'Wh-questions (like "Where do you live?") usually have ______ intonation.', opts: ['falling ↘', 'rising ↗', 'silent', 'no'], ans: 0 }
+    ];
+
+    // Shuffle options deterministically per session for variety while tracking correct index
+    let activeQuiz = [];
+    function prepareQuiz() {
+      activeQuiz = quizQuestions.map(item => {
+        const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        for (let i = indexed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+        }
+        return {
+          cat: item.cat,
+          q: item.q,
+          opts: indexed.map(o => o.text),
+          ans: indexed.findIndex(o => o.isCorrect)
+        };
+      });
+    }
+
+    /* ==========================================================================
+       RENDER FUNCTIONS
+       ========================================================================== */
+    function renderConversation() {
+      const container = document.getElementById('conversationContainer');
+      container.innerHTML = mainConversation.map((line, idx) => `
+        <div class="chat-row ${line.speaker === 'Tourist' ? 'speaker-tourist' : 'speaker-pedram'}" data-conv-idx="${idx}">
+          <button class="audio-btn" type="button" aria-label="Listen">🔊</button>
+          <div style="flex:1;">
+            <span class="chat-speaker">${line.speaker}</span>
+            <div class="chat-text-en">${line.en}</div>
+            <div class="chat-text-fa fa fa-toggle ${state.showPersian ? '' : 'hidden'}">${line.fa}</div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.chat-row').forEach(row => {
+        row.addEventListener('click', () => {
+          stopFullConversation();
+          const idx = Number(row.dataset.convIdx);
+          const btn = row.querySelector('.audio-btn');
+          speakText(mainConversation[idx].en, btn);
+        });
+      });
+    }
+
+    function playFullConversation() {
+      stopFullConversation();
+      state.isPlayingConv = true;
+      document.getElementById('playFullConvBtn').classList.add('hidden');
+      document.getElementById('stopConvBtn').classList.remove('hidden');
+
+      let i = 0;
+      function nextLine() {
+        if (!state.isPlayingConv || i >= mainConversation.length) {
+          stopFullConversation();
+          return;
+        }
+        document.querySelectorAll('#conversationContainer .chat-row').forEach(r => r.classList.remove('active-line'));
+        const row = document.querySelector(`#conversationContainer .chat-row[data-conv-idx="${i}"]`);
+        if (row) {
+          row.classList.add('active-line');
+          row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        const btn = row ? row.querySelector('.audio-btn') : null;
+        speakText(mainConversation[i].en, btn, () => {
+          i++;
+          if (state.isPlayingConv) {
+            state.convTimer = setTimeout(nextLine, 350);
+          }
+        });
+      }
+      nextLine();
+    }
+
+    function stopFullConversation() {
+      state.isPlayingConv = false;
+      clearTimeout(state.convTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('#conversationContainer .chat-row').forEach(r => r.classList.remove('active-line'));
+      document.getElementById('playFullConvBtn').classList.remove('hidden');
+      document.getElementById('stopConvBtn').classList.add('hidden');
+    }
+
+    function renderPracticeList(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map((item, idx) => `
+        <div class="qa-card">
+          <div class="qa-top">
+            <div class="qa-q">${item.q}</div>
+            <button class="audio-btn" type="button" onclick="speakText('${item.q.replace(/'/g, "\\'")}', this)" title="Listen Question">🔊</button>
+          </div>
+          <div class="fa fa-toggle ${state.showPersian ? '' : 'hidden'}" style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">${item.fa}</div>
+          <div class="qa-a-wrap">
+            <button class="qa-reveal-btn" type="button" data-reveal="${containerId}-${idx}">Tap to Reveal Answer</button>
+            <div class="qa-answer hidden" id="ans-${containerId}-${idx}">
+              <span>${item.a}</span>
+              <button class="audio-btn" type="button" onclick="speakText('${item.a.replace(/'/g, "\\'")}', this)" title="Listen Answer">🔊</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.qa-reveal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = 'ans-' + btn.dataset.reveal;
+          btn.classList.add('hidden');
+          document.getElementById(targetId).classList.remove('hidden');
+        });
+      });
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById('vocabGrid');
+      const filtered = vocabItems.filter(v => state.vocabFilter === 'all' || v.group === state.vocabFilter);
+
+      grid.innerHTML = filtered.map(v => {
+        if (state.flashcardMode) {
+          return `
+            <div class="vocab-card flashcard-mode" data-flipped="false">
+              ${v.group === 'bonus' ? '<span class="vocab-bonus-tag">Bonus</span>' : ''}
+              <div class="fc-front" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <div class="vocab-badge-svg">${v.svg}</div>
+                <div class="vocab-en">${v.en}</div>
+                <button class="audio-btn" type="button" onclick="event.stopPropagation(); speakText('${v.en.replace(/'/g, "\\'")}', this)">🔊</button>
+                <span style="font-size:0.75rem; color:var(--text-muted);">Tap card to flip</span>
+              </div>
+              <div class="fc-back hidden" style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                <div class="vocab-fa fa" style="font-size:1.1rem;">${v.fa}</div>
+                <div class="vocab-ex" style="text-align:left;">${v.ex}</div>
+                <button class="audio-btn" type="button" onclick="event.stopPropagation(); speakText('${v.ex.replace(/'/g, "\\'")}', this)">🔊</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="vocab-card">
+            ${v.group === 'bonus' ? '<span class="vocab-bonus-tag">Bonus</span>' : ''}
+            <div class="vocab-top">
+              <div class="vocab-badge-svg">${v.svg}</div>
+              <button class="audio-btn" type="button" onclick="speakText('${v.en.replace(/'/g, "\\'")}', this)" title="Listen">🔊</button>
+            </div>
+            <div class="vocab-en">${v.en}</div>
+            <div class="vocab-fa fa fa-toggle ${state.showPersian ? '' : 'hidden'}">${v.fa}</div>
+            <div class="vocab-ex">${v.ex}</div>
+          </div>
+        `;
+      }).join('');
+
+      if (state.flashcardMode) {
+        grid.querySelectorAll('.vocab-card.flashcard-mode').forEach(card => {
+          card.addEventListener('click', () => {
+            const front = card.querySelector('.fc-front');
+            const back = card.querySelector('.fc-back');
+            front.classList.toggle('hidden');
+            back.classList.toggle('hidden');
+          });
+        });
+      }
+    }
+
+    function renderGrammarSection() {
+      // Key Examples
+      document.getElementById('grammarExamplesList').innerHTML = grammarExamples.map(ex => `
+        <div class="example-item ${ex.special ? 'special-rule' : ''}">
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">${ex.en}</div>
+            <div class="fa fa-toggle ${state.showPersian ? '' : 'hidden'}" style="font-size:0.84rem; color:var(--text-muted);">${ex.fa}</div>
+          </div>
+          <button class="audio-btn" type="button" onclick="speakText('${ex.en.replace(/'/g, "\\'")}', this)">🔊</button>
+        </div>
+      `).join('');
+
+      // Adverbs of Frequency
+      const freqContainer = document.getElementById('freqContainer');
+      freqContainer.innerHTML = frequencyData.map((f, idx) => `
+        <div class="freq-row ${idx === 0 ? 'active' : ''}" data-freq-idx="${idx}">
+          <div>
+            <div style="font-weight:800; color:var(--primary-dark);">${f.word}</div>
+            <div class="fa fa-toggle ${state.showPersian ? '' : 'hidden'}" style="font-size:0.78rem; color:var(--text-muted);">${f.fa}</div>
+          </div>
+          <div class="freq-bar-bg">
+            <div class="freq-bar-fill" style="width:${f.pct}%;"></div>
+          </div>
+          <div style="font-weight:800; text-align:right; font-size:0.88rem;">${f.pct}%</div>
+        </div>
+      `).join('');
+
+      function selectFreq(idx) {
+        const f = frequencyData[idx];
+        freqContainer.querySelectorAll('.freq-row').forEach(r => r.classList.remove('active'));
+        const activeRow = freqContainer.querySelector(`.freq-row[data-freq-idx="${idx}"]`);
+        if (activeRow) activeRow.classList.add('active');
+        document.getElementById('freqDetailBox').innerHTML = `
+          <div>
+            <div style="font-size:0.78rem; font-weight:800; color:var(--cyan); text-transform:uppercase;">${f.word} (${f.pct}%) — <span class="fa">${f.fa}</span></div>
+            <div style="font-weight:700; font-size:0.98rem; margin-top:2px;">${f.ex}</div>
+          </div>
+          <button class="audio-btn" type="button" onclick="speakText('${f.ex.replace(/'/g, "\\'")}', this)">🔊</button>
+        `;
+      }
+
+      freqContainer.querySelectorAll('.freq-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const idx = Number(row.dataset.freqIdx);
+          selectFreq(idx);
+          speakText(frequencyData[idx].ex);
+        });
+      });
+      selectFreq(0);
+
+      // Melody Dialogue
+      document.getElementById('melodyDialogueContainer').innerHTML = melodyDialogue.map(line => `
+        <div class="chat-row ${line.speaker === 'Clara' ? 'speaker-tourist' : 'speaker-pedram'}" onclick="speakText('${line.en.replace('↘', '').replace(/'/g, "\\'")}', this.querySelector('.audio-btn'))">
+          <button class="audio-btn" type="button">🔊</button>
+          <div style="flex:1;">
+            <span class="chat-speaker">${line.speaker}</span>
+            <div class="chat-text-en">${line.en.replace('↘', '<span class="fall-arrow">↘</span>')}</div>
+            <div class="chat-text-fa fa fa-toggle ${state.showPersian ? '' : 'hidden'}">${line.fa}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Melody 6 Practice Questions
+      document.getElementById('melodyPracticeGrid').innerHTML = melodyQuestions.map(q => `
+        <div class="melody-card" onclick="speakText('${q.replace(/'/g, "\\'")}', this.querySelector('.audio-btn'))">
+          <div>
+            <span style="font-weight:700;">${q}</span>
+            <span class="fall-arrow" title="Falling Intonation"> ↘</span>
+          </div>
+          <button class="audio-btn" type="button">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    function renderFindIt() {
+      const container = document.getElementById('findItContainer');
+      document.getElementById('findItCounter').textContent = `Found: ${state.findItFound.size} / 4`;
+
+      container.innerHTML = findItLines.map(line => {
+        const isFound = state.findItFound.has(line.id);
+        return `
+          <div class="findit-line ${isFound ? 'found-correct' : ''}" data-fid="${line.id}">
+            <div>
+              <strong>${line.speaker}:</strong> ${line.text}
+            </div>
+            <span class="findit-feedback">${isFound ? '✔ Wh-Question!' : ''}</span>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.findit-line').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = Number(el.dataset.fid);
+          const line = findItLines.find(l => l.id === id);
+          const fb = el.querySelector('.findit-feedback');
+
+          if (line.type === 'wh') {
+            if (!state.findItFound.has(id)) {
+              state.findItFound.add(id);
+              el.classList.add('found-correct');
+              fb.textContent = '✔ Wh-Question!';
+              document.getElementById('findItCounter').textContent = `Found: ${state.findItFound.size} / 4`;
+              speakText(line.text);
+              if (state.findItFound.size === 4) {
+                showToast('🎉 Great job! You found all 4 Wh-Questions!');
+              }
+            }
+          } else if (line.type === 'yn') {
+            el.classList.add('found-trap');
+            fb.textContent = '✖ Trap! That is a Yes/No question (starts with Is).';
+            showToast('Careful! That is a Yes/No question, not a Wh-question.');
+          } else {
+            el.classList.add('found-trap');
+            fb.textContent = '✖ That is a statement, not a question.';
+            setTimeout(() => {
+              el.classList.remove('found-trap');
+              fb.textContent = '';
+            }, 1400);
+          }
+        });
+      });
+    }
+
+    /* ==========================================================================
+       TAB 4: PRACTICE GAMES LOGIC
+       ========================================================================== */
+    let currentScrambled = [];
+    function initBuilderRound() {
+      const round = builderRounds[state.builderRound];
+      state.builderPlaced = [];
+      currentScrambled = round.words.map((w, idx) => ({ id: idx, text: w }));
+      for (let i = currentScrambled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentScrambled[i], currentScrambled[j]] = [currentScrambled[j], currentScrambled[i]];
+      }
+      document.getElementById('builderRoundBadge').textContent = `Round ${state.builderRound + 1} / ${builderRounds.length}`;
+      document.getElementById('builderHintFa').textContent = round.fa;
+      document.getElementById('builderFeedback').textContent = '';
+      document.getElementById('builderNextBtn').classList.add('hidden');
+      renderBuilderUI();
+    }
+
+    function renderBuilderUI() {
+      const zone = document.getElementById('builderZone');
+      const bank = document.getElementById('builderBank');
+      zone.className = 'builder-zone';
+
+      if (state.builderPlaced.length === 0) {
+        zone.innerHTML = `<span style="color:#94a3b8; font-size:0.88rem;">Tap words below to build the sentence...</span>`;
+      } else {
+        zone.innerHTML = state.builderPlaced.map((item, idx) => `
+          <button class="word-chip placed" type="button" data-placed-idx="${idx}">${item.text}</button>
+        `).join('');
+        zone.querySelectorAll('.word-chip.placed').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pIdx = Number(btn.dataset.placedIdx);
+            state.builderPlaced.splice(pIdx, 1);
+            renderBuilderUI();
+          });
+        });
+      }
+
+      const usedIds = new Set(state.builderPlaced.map(p => p.id));
+      bank.innerHTML = currentScrambled.map(item => `
+        <button class="word-chip ${usedIds.has(item.id) ? 'used' : ''}" type="button" data-bank-id="${item.id}">${item.text}</button>
+      `).join('');
+
+      bank.querySelectorAll('.word-chip:not(.used)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.bankId);
+          const item = currentScrambled.find(w => w.id === id);
+          state.builderPlaced.push(item);
+          renderBuilderUI();
+        });
+      });
+    }
+
+    let shuffledRightMatch = [];
+    function initMatchGame() {
+      state.matchSelectedLeft = null;
+      state.matchSelectedRight = null;
+      state.matchMatched = new Set();
+      state.matchAttempts = 0;
+      shuffledRightMatch = [...matchPairs].sort(() => Math.random() - 0.5);
+      document.getElementById('matchCompleteBanner').classList.add('hidden');
+      renderMatchUI();
+    }
+
+    function renderMatchUI() {
+      document.getElementById('matchStats').textContent = `Matched: ${state.matchMatched.size} / ${matchPairs.length} • Attempts: ${state.matchAttempts}`;
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+
+      leftCol.innerHTML = matchPairs.map(p => `
+        <button class="match-item ${state.matchMatched.has(p.id) ? 'matched' : ''} ${state.matchSelectedLeft === p.id ? 'selected' : ''}" data-lid="${p.id}" type="button">${p.left}</button>
+      `).join('');
+
+      rightCol.innerHTML = shuffledRightMatch.map(p => `
+        <button class="match-item ${state.matchMatched.has(p.id) ? 'matched' : ''} ${state.matchSelectedRight === p.id ? 'selected' : ''}" data-rid="${p.id}" type="button">${p.right}</button>
+      `).join('');
+
+      leftCol.querySelectorAll('.match-item:not(.matched)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.matchSelectedLeft = btn.dataset.lid;
+          checkMatchPair();
+        });
+      });
+
+      rightCol.querySelectorAll('.match-item:not(.matched)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.matchSelectedRight = btn.dataset.rid;
+          checkMatchPair();
+        });
+      });
+    }
+
+    function checkMatchPair() {
+      if (state.matchSelectedLeft && state.matchSelectedRight) {
+        state.matchAttempts++;
+        if (state.matchSelectedLeft === state.matchSelectedRight) {
+          state.matchMatched.add(state.matchSelectedLeft);
+          state.matchSelectedLeft = null;
+          state.matchSelectedRight = null;
+          renderMatchUI();
+          if (state.matchMatched.size === matchPairs.length) {
+            document.getElementById('matchCompleteBanner').classList.remove('hidden');
+            showToast('🎉 All 8 services matched!');
+          }
+        } else {
+          const lBtn = document.querySelector(`.match-item[data-lid="${state.matchSelectedLeft}"]`);
+          const rBtn = document.querySelector(`.match-item[data-rid="${state.matchSelectedRight}"]`);
+          if (lBtn) lBtn.classList.add('error');
+          if (rBtn) rBtn.classList.add('error');
+          setTimeout(() => {
+            state.matchSelectedLeft = null;
+            state.matchSelectedRight = null;
+            renderMatchUI();
+          }, 450);
+        }
+      } else {
+        renderMatchUI();
+      }
+    }
+
+    /* ==========================================================================
+       TAB 5: QUIZ & SCREENSHOT RESULT CARD
+       ========================================================================== */
+    function renderQuizQuestion() {
+      const idx = state.quizIndex;
+      const item = activeQuiz[idx];
+      const total = activeQuiz.length;
+
+      document.getElementById('quizProgressText').textContent = `Question ${idx + 1} / ${total}`;
+      document.getElementById('quizProgressFill').style.width = `${((idx + 1) / total) * 100}%`;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quizQuestionBox').innerHTML = `
+        <span class="page-tag" style="margin-bottom:8px; display:inline-block;">${item.cat}</span>
+        <div style="font-size:1.08rem; font-weight:800; color:var(--text-main);">${idx + 1}. ${item.q}</div>
+        <div class="quiz-options">
+          ${item.opts.map((opt, oIdx) => `
+            <button class="quiz-opt ${state.quizAnswers[idx] === oIdx ? 'selected' : ''}" data-opt="${oIdx}" type="button">
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('#quizQuestionBox .quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quizAnswers[idx] = Number(btn.dataset.opt);
+          renderQuizQuestion();
+        });
+      });
+
+      document.getElementById('quizPrevBtn').disabled = idx === 0;
+      document.getElementById('quizPrevBtn').style.opacity = idx === 0 ? '0.5' : '1';
+      document.getElementById('quizNextBtn').classList.toggle('hidden', idx === total - 1);
+      document.getElementById('quizSubmitBtn').classList.toggle('hidden', idx !== total - 1);
+    }
+
+    function showQuizResults() {
+      const unanswered = state.quizAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        showToast(`Please answer all questions (${unanswered} remaining).`);
+        return;
+      }
+
+      let totalCorrect = 0;
+      let vocabCorrect = 0, grammarCorrect = 0, melodyCorrect = 0;
+
+      activeQuiz.forEach((item, idx) => {
+        const isOk = state.quizAnswers[idx] === item.ans;
+        if (isOk) {
+          totalCorrect++;
+          if (item.cat === 'Vocabulary') vocabCorrect++;
+          else if (item.cat === 'Grammar') grammarCorrect++;
+          else melodyCorrect++;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / activeQuiz.length) * 100);
+      const nameVal = document.getElementById('topStudentName').value.trim() || 'Student';
+      const classVal = document.getElementById('topStudentClass').value.trim() || 'Grade 9';
+
+      document.getElementById('resStudentName').textContent = nameVal;
+      document.getElementById('resStudentClass').textContent = classVal;
+      document.getElementById('resScoreBig').textContent = `${totalCorrect} / ${activeQuiz.length}`;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+
+      const pill = document.getElementById('resGradePill');
+      if (pct >= 90) {
+        pill.textContent = '⭐⭐⭐ Excellent!';
+        pill.style.background = 'var(--emerald-bg)';
+        pill.style.color = 'var(--emerald-text)';
+      } else if (pct >= 75) {
+        pill.textContent = '⭐⭐ Great Job!';
+        pill.style.background = 'var(--cyan-light)';
+        pill.style.color = '#0e7490';
+      } else if (pct >= 50) {
+        pill.textContent = '⭐ Good Effort!';
+        pill.style.background = 'var(--amber-bg)';
+        pill.style.color = 'var(--amber-text)';
+      } else {
+        pill.textContent = '💪 Keep Practicing!';
+        pill.style.background = 'var(--rose-bg)';
+        pill.style.color = 'var(--rose-text)';
+      }
+
+      document.getElementById('resCatVocab').textContent = `${vocabCorrect} / 4`;
+      document.getElementById('resCatGrammar').textContent = `${grammarCorrect} / 7`;
+      document.getElementById('resCatMelody').textContent = `${melodyCorrect} / 1`;
+      document.getElementById('resTimestamp').textContent = `Completed on ${new Date().toLocaleString()}`;
+
+      // Build review list
+      document.getElementById('quizReviewList').innerHTML = activeQuiz.map((item, idx) => {
+        const chosen = state.quizAnswers[idx];
+        const isOk = chosen === item.ans;
+        return `
+          <div class="review-item ${isOk ? 'ok' : 'bad'}">
+            <div style="font-weight:700;">${idx + 1}. ${item.q}</div>
+            <div style="margin-top:4px;">
+              Your answer: <strong>${item.opts[chosen]}</strong> ${isOk ? '✅' : '❌'}
+              ${!isOk ? `<br />Correct answer: <strong style="color:var(--emerald-text);">${item.opts[item.ans]}</strong>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quizPlayArea').classList.add('hidden');
+      document.getElementById('quizResultArea').classList.remove('hidden');
+      document.getElementById('quizReviewContainer').classList.add('hidden');
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS & INITIALIZATION
+       ========================================================================== */
+    function initApp() {
+      // Load saved student info
+      const savedName = localStorage.getItem('p3l4_student_name') || '';
+      const savedClass = localStorage.getItem('p3l4_student_class') || '';
+      const nameInput = document.getElementById('topStudentName');
+      const classInput = document.getElementById('topStudentClass');
+      nameInput.value = savedName;
+      classInput.value = savedClass;
+
+      nameInput.addEventListener('input', () => localStorage.setItem('p3l4_student_name', nameInput.value));
+      classInput.addEventListener('input', () => localStorage.setItem('p3l4_student_class', classInput.value));
+
+      // Speed Toggle
+      document.getElementById('speedToggleBtn').addEventListener('click', () => {
+        state.speechRate = state.speechRate === 1.0 ? 0.75 : 1.0;
+        document.getElementById('speedLabel').textContent = `Speed: ${state.speechRate}x`;
+        showToast(`Audio speed set to ${state.speechRate === 1.0 ? 'Normal (1.0x)' : 'Slow (0.75x)'}`);
+      });
+
+      // Global Persian Toggle
+      document.getElementById('globalFaToggleBtn').addEventListener('click', function () {
+        state.showPersian = !state.showPersian;
+        this.classList.toggle('active', state.showPersian);
+        document.getElementById('faLabel').textContent = `Persian: ${state.showPersian ? 'ON' : 'OFF'}`;
+        document.querySelectorAll('.fa-toggle').forEach(el => el.classList.toggle('hidden', !state.showPersian));
+      });
+
+      // Tab Navigation
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopFullConversation();
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(btn.dataset.tab).classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Tab 1 Controls
+      document.getElementById('playFullConvBtn').addEventListener('click', playFullConversation);
+      document.getElementById('stopConvBtn').addEventListener('click', stopFullConversation);
+
+      // Tab 2 Controls
+      document.querySelectorAll('[data-vfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-vfilter]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.vocabFilter = btn.dataset.vfilter;
+          renderVocab();
+        });
+      });
+
+      document.getElementById('flashcardToggleBtn').addEventListener('click', function () {
+        state.flashcardMode = !state.flashcardMode;
+        this.textContent = `🃏 Flashcard Mode: ${state.flashcardMode ? 'ON' : 'OFF'}`;
+        document.getElementById('flashcardHint').classList.toggle('hidden', !state.flashcardMode);
+        renderVocab();
+      });
+
+      // Tab 3 Controls
+      document.getElementById('resetFindItBtn').addEventListener('click', () => {
+        state.findItFound.clear();
+        renderFindIt();
+      });
+
+      // Tab 4 Controls (Sentence Builder)
+      document.getElementById('builderUndoBtn').addEventListener('click', () => {
+        state.builderPlaced.pop();
+        renderBuilderUI();
+      });
+      document.getElementById('builderClearBtn').addEventListener('click', () => {
+        state.builderPlaced = [];
+        document.getElementById('builderFeedback').textContent = '';
+        renderBuilderUI();
+      });
+      document.getElementById('builderCheckBtn').addEventListener('click', () => {
+        const round = builderRounds[state.builderRound];
+        const built = state.builderPlaced.map(p => p.text).join(' ');
+        const target = round.words.join(' ');
+        const zone = document.getElementById('builderZone');
+        const fb = document.getElementById('builderFeedback');
+
+        if (built === target) {
+          zone.classList.add('correct');
+          fb.style.color = 'var(--emerald-text)';
+          fb.textContent = '✅ Correct! Great sentence!';
+          speakText(target.replace(' ?', '?').replace(' .', '.'));
+          if (state.builderRound < builderRounds.length - 1) {
+            document.getElementById('builderNextBtn').classList.remove('hidden');
+          } else {
+            fb.textContent = '🏆 Amazing! You completed all 6 rounds!';
+          }
+        } else {
+          zone.classList.add('wrong');
+          fb.style.color = 'var(--rose-text)';
+          fb.textContent = '❌ Not quite right. Try rearranging the words!';
+        }
+      });
+      document.getElementById('builderNextBtn').addEventListener('click', () => {
+        state.builderRound = (state.builderRound + 1) % builderRounds.length;
+        initBuilderRound();
+      });
+
+      // Tab 4 Controls (Match-Up)
+      document.getElementById('resetMatchBtn').addEventListener('click', initMatchGame);
+
+      // Tab 5 Controls (Quiz)
+      document.getElementById('quizPrevBtn').addEventListener('click', () => {
+        if (state.quizIndex > 0) {
+          state.quizIndex--;
+          renderQuizQuestion();
+        }
+      });
+      document.getElementById('quizNextBtn').addEventListener('click', () => {
+        if (state.quizIndex < activeQuiz.length - 1) {
+          state.quizIndex++;
+          renderQuizQuestion();
+        }
+      });
+      document.getElementById('quizSubmitBtn').addEventListener('click', showQuizResults);
+      document.getElementById('toggleReviewBtn').addEventListener('click', () => {
+        document.getElementById('quizReviewContainer').classList.toggle('hidden');
+      });
+      document.getElementById('retakeQuizBtn').addEventListener('click', () => {
+        state.quizIndex = 0;
+        state.quizAnswers = new Array(12).fill(null);
+        prepareQuiz();
+        document.getElementById('quizResultArea').classList.add('hidden');
+        document.getElementById('quizPlayArea').classList.remove('hidden');
+        renderQuizQuestion();
+      });
+
+      // Initial Renders
+      renderConversation();
+      renderPracticeList('practice1Container', practice1Data);
+      renderPracticeList('practice2Container', practice2Data);
+      renderVocab();
+      renderGrammarSection();
+      renderFindIt();
+      initBuilderRound();
+      initMatchGame();
+      prepareQuiz();
+      renderQuizQuestion();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<!-- prospect-sync-bar -->
+<div id="prospect-sync-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  <a href="https://aminfallah801-a11y.github.io/prospect3/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);">📚 Grade 9</a>
+  <a href="https://aminfallah801-a11y.github.io/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0D9488;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);">🏠 Hub</a>
+</div>
+<div style="text-align:center;padding:10px 12px 64px;font-size:11.5px;color:#64748B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  Prospect 3 • Lesson 4: Services • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan
+</div>
+</body>
+</html>

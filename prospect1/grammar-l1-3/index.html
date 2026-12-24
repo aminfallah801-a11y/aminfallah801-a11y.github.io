@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Prospect 1 • Practices &amp; Grammar (L1–3) | Amin Fallah</title>
+<style>
+/* =========================================================
+   1. MINIMALIST DESIGN TOKENS (LIGHT & DARK)
+========================================================= */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-soft: #64748B;
+  --border: #E2E8F0;
+
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: #EEF2FF;
+
+  --emerald: #10B981;
+  --emerald-dark: #059669;
+  --emerald-soft: #ECFDF5;
+
+  --amber: #F59E0B;
+  --amber-dark: #D97706;
+  --amber-soft: #FFFBEB;
+
+  --rose: #F43F5E;
+  --rose-dark: #E11D48;
+  --rose-soft: #FFF1F2;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+  --radius: 16px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0F172A;
+  --surface: #1E293B;
+  --surface-2: #0B1120;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-soft: #64748B;
+  --border: #334155;
+
+  --accent: #818CF8;
+  --accent-hover: #6366F1;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+
+  --emerald: #34D399;
+  --emerald-dark: #10B981;
+  --emerald-soft: rgba(16, 185, 129, 0.15);
+
+  --amber: #FBBF24;
+  --amber-dark: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+
+  --rose: #FB7185;
+  --rose-dark: #F43F5E;
+  --rose-soft: rgba(244, 63, 94, 0.15);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.48);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.65;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+/* STRICT BIDIRECTIONAL TYPOGRAPHY */
+.ltr { direction: ltr; text-align: left; unicode-bidi: isolate; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+.rtl { direction: rtl; text-align: right; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", system-ui, sans-serif; }
+.en-bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0 6px;
+  border-radius: 6px;
+  margin: 0 2px;
+}
+
+button, input, select { font-family: inherit; color: inherit; touch-action: manipulation; }
+button { cursor: pointer; border: none; background: none; }
+.card, .grid-2 > *, .grid-3 > *, .container, .header-inner { min-width: 0; }
+
+/* =========================================================
+   2. ANIMATIONS & REDUCED MOTION
+========================================================= */
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes gentleShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-3px)} }
+@keyframes softGlow { 0%{box-shadow:0 0 0 0 rgba(16,185,129,0.45)} 100%{box-shadow:0 0 0 12px rgba(16,185,129,0)} }
+@keyframes speakPulse { 0%{box-shadow:0 0 0 0 rgba(79,70,229,0.45)} 70%{box-shadow:0 0 0 8px rgba(79,70,229,0)} 100%{box-shadow:0 0 0 0 rgba(79,70,229,0)} }
+@keyframes confettiFall { 0%{transform:translateY(0) rotate(0deg);opacity:0.95} 100%{transform:translateY(102vh) rotate(540deg);opacity:0} }
+
+.shake { animation: gentleShake 0.36s var(--ease); }
+.glow-ok { animation: softGlow 0.55s var(--ease); }
+.speaking { animation: speakPulse 0.9s infinite; border-color: var(--accent) !important; color: var(--accent) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   3. STREAMLINED GLASSMORPHIC HEADER (NO BELL, NO VOICE)
+========================================================= */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="dark"] .app-header { background: rgba(15, 23, 42, 0.86); }
+
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--accent); color: #fff;
+  font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.brand-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.brand-title { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11px; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.header-cluster { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.h-pill, .h-star, .h-icon {
+  min-height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  font-size: 12.5px; font-weight: 700; transition: transform 0.14s var(--ease), background 0.18s, border-color 0.18s;
+}
+.h-pill { padding: 6px 12px; }
+.h-pill:hover, .h-icon:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.h-pill:active, .h-icon:active { transform: scale(0.96); }
+.h-star { padding: 6px 11px; background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.3); color: var(--amber-dark); font-weight: 800; }
+[data-theme="dark"] .h-star { color: var(--amber); }
+.h-star.pop { transform: scale(1.12); }
+.h-icon { width: 44px; font-size: 16px; }
+
+@media (max-width: 540px) {
+  .header-inner { padding: 6px 10px; gap: 6px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 11.5px; }
+  .brand-title { font-size: 12.5px; }
+  .brand-sub { font-size: 10.5px; }
+  .h-pill, .h-star { padding: 5px 9px; font-size: 11.5px; }
+}
+
+/* =========================================================
+   4. ENGLISH-ONLY STUDENT IDENTITY BAR
+========================================================= */
+.student-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 14px; }
+.student-bar-inner { max-width: 1160px; margin: 0 auto; }
+.student-form {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 14px;
+}
+.student-input {
+  min-height: 44px; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--surface); font-size: 16px; font-weight: 600; outline: none; flex: 1; min-width: 165px;
+}
+.student-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.student-input.invalid { border-color: var(--rose); background: var(--rose-soft); }
+.name-warn { width: 100%; font-size: 12px; font-weight: 700; color: var(--rose-dark); background: var(--rose-soft); padding: 7px 11px; border-radius: 10px; display: none; }
+[data-theme="dark"] .name-warn { color: var(--rose); }
+.name-warn.show { display: block; }
+.student-pill-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border);
+}
+@media (max-width: 540px) {
+  .student-form { flex-direction: column; align-items: stretch; }
+  .student-input { width: 100%; max-width: 100% !important; }
+  .student-form .btn { width: 100%; }
+  .student-pill-bar { border-radius: 14px; }
+}
+
+/* =========================================================
+   5. 5-TAB NAVIGATION (DESKTOP TOP / MOBILE FIXED BOTTOM)
+========================================================= */
+.main-nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-grid { max-width: 1160px; margin: 0 auto; padding: 8px 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.nav-tab {
+  min-height: 46px; padding: 8px 10px; border-radius: 12px; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 700;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+.nav-tab:hover { background: var(--surface-2); color: var(--text); }
+.nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+.nav-ic { font-size: 16px; line-height: 1; }
+.nav-lbl { white-space: nowrap; }
+
+@media (max-width: 768px) {
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .main-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 900; border-bottom: none;
+    border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-bottom: env(safe-area-inset-bottom);
+  }
+  [data-theme="dark"] .main-nav { background: rgba(15, 23, 42, 0.94); }
+  .nav-grid { padding: 6px 6px 8px; gap: 4px; }
+  .nav-tab { flex-direction: column; min-height: 52px; padding: 5px 2px; gap: 2px; }
+  .nav-ic { font-size: 18px; }
+  .nav-lbl { font-size: 10px; }
+}
+
+/* =========================================================
+   6. COMMON LAYOUT, CARDS, BUTTONS & CONTROLS
+========================================================= */
+.container { max-width: 1100px; width: 100%; margin: 0 auto; padding: 20px 14px 32px; flex: 1; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeSlideUp 0.3s var(--ease); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); margin-bottom: 18px; }
+.card-title { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+.badge-amber { background: var(--amber-soft); color: var(--amber-dark); }
+.badge-rose { background: var(--rose-soft); color: var(--rose-dark); }
+[data-theme="dark"] .badge-emerald { color: var(--emerald); }
+[data-theme="dark"] .badge-amber { color: var(--amber); }
+[data-theme="dark"] .badge-rose { color: var(--rose); }
+
+.btn {
+  min-height: 44px; padding: 9px 15px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  transition: transform 0.14s var(--ease), background 0.18s, border-color 0.18s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.btn-emerald:hover:not(:disabled) { background: var(--emerald-dark); border-color: var(--emerald-dark); color: #fff; }
+.btn-rose { background: var(--rose); border-color: var(--rose); color: #fff; }
+.btn-sm { min-height: 44px; padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+
+.input-field { width: 100%; min-height: 46px; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: 16px; font-weight: 600; outline: none; }
+.input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+@media (max-width: 680px) {
+  .pill-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .pill-row::-webkit-scrollbar { display: none; }
+}
+.pill {
+  min-height: 44px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+  transition: all 0.18s var(--ease);
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.progress-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.4s var(--ease); }
+
+/* =========================================================
+   7. TEXTBOOK PRACTICE BOXES & GRAMMAR POINTS
+========================================================= */
+.tb-box { direction: ltr; text-align: left; unicode-bidi: isolate; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: var(--surface); }
+.tb-head { padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tb-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+.tb-sub { font-size: 12px; color: var(--text-muted); }
+.tb-head-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.tb-cols { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; padding: 8px 16px; background: var(--surface-2); font-size: 11px; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.tb-cols.single { grid-template-columns: 1fr auto; }
+
+.tb-row { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+.tb-row.single { grid-template-columns: 1fr auto; }
+.tb-ans { color: var(--accent); font-weight: 700; }
+.tb-btns { display: flex; gap: 6px; }
+.tb-fa { direction: rtl; text-align: right; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", sans-serif; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+.tb-box.hide-fa .tb-fa { display: none; }
+
+@media (max-width: 640px) {
+  .tb-cols { display: none; }
+  .tb-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 14px; }
+  .tb-ans { padding-left: 10px; border-left: 2px solid var(--accent); }
+}
+
+.gram-section {
+  direction: rtl; text-align: right; unicode-bidi: isolate;
+  background: var(--bg); border: 1px solid var(--border); border-right: 3px solid var(--accent);
+  border-radius: 14px; padding: 15px 16px; margin-bottom: 16px;
+}
+.gram-title { font-weight: 800; color: var(--accent); margin-bottom: 10px; font-size: 15px; }
+.gram-list { display: flex; flex-direction: column; gap: 8px; }
+.gram-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; font-size: 13.5px; line-height: 1.85; }
+.teen-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; direction: ltr; }
+
+/* Interactive Book Drill */
+.drill-box { border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); padding: 16px; }
+.drill-item { border: 1px solid var(--border); border-radius: 13px; background: var(--bg); padding: 12px 14px; margin-bottom: 10px; }
+.drill-item:last-child { margin-bottom: 0; }
+.drill-sent { direction: ltr; text-align: left; font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+.drill-blank { display: inline-block; min-width: 64px; padding: 0 8px; border-bottom: 2px dashed var(--accent); color: var(--accent); text-align: center; font-weight: 800; }
+.drill-blank.ok { border-bottom-style: solid; border-color: var(--emerald); color: var(--emerald-dark); }
+.drill-opts { display: flex; flex-wrap: wrap; gap: 7px; direction: ltr; }
+.drill-fb { margin-top: 8px; font-size: 12.5px; font-weight: 700; display: none; }
+.drill-fb.show { display: block; }
+
+/* Tables & Traps */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; direction: ltr; margin-bottom: 16px; }
+.styled-table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 13.5px; direction: ltr; text-align: left; }
+.styled-table th, .styled-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+.styled-table th { background: var(--bg); font-weight: 700; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+.trap-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+
+/* Sentence Lab */
+.chip-group { margin-bottom: 12px; }
+.chip-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; direction: ltr; }
+.chip { min-height: 44px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; font-weight: 600; transition: all 0.16s var(--ease); }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lab-stage { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 14px; }
+.lab-dialogue { direction: ltr; text-align: left; display: flex; flex-direction: column; gap: 7px; font-size: 15.5px; font-weight: 700; margin-bottom: 10px; }
+.lab-fa { direction: rtl; text-align: right; font-size: 13.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+
+/* =========================================================
+   8. 3-LEVEL QUIZ & SCREENSHOT-READY REPORT CARDS
+========================================================= */
+.lvl-card {
+  min-height: 88px; padding: 15px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+  text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; transition: all 0.16s var(--ease);
+}
+.lvl-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.lvl-card.active-easy { border-color: var(--emerald); background: var(--emerald-soft); }
+.lvl-card.active-normal { border-color: var(--amber); background: var(--amber-soft); }
+.lvl-card.active-hard { border-color: var(--rose); background: var(--rose-soft); }
+
+.q-box { direction: ltr; text-align: left; font-size: 16px; font-weight: 700; padding: 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 12px; }
+.opt-btn { width: 100%; min-height: 48px; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); direction: ltr; text-align: left; font-size: 14.5px; font-weight: 600; transition: all 0.14s var(--ease); }
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-dark); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-dark); font-weight: 700; }
+
+.scramble-zone { direction: ltr; min-height: 58px; padding: 12px; border-radius: 14px; border: 1.5px dashed var(--accent); background: var(--bg); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.w-chip { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 700; direction: ltr; }
+.w-chip.picked { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Report Card + SVG Ring */
+.report-card { max-width: 560px; margin: 0 auto 16px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); direction: rtl; text-align: right; animation: fadeSlideUp 0.35s var(--ease); }
+.report-top { background: var(--accent); color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.report-body { padding: 16px 18px; }
+.report-stu { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; }
+.report-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+.ring-wrap { position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ring-svg { transform: rotate(-90deg); width: 96px; height: 96px; }
+.ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 8; }
+.ring-fg { fill: none; stroke: var(--emerald); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.85s var(--ease); }
+.ring-pct { position: absolute; font-size: 18px; font-weight: 800; color: var(--text); direction: ltr; }
+.report-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: 1; min-width: 200px; }
+.r-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
+.r-stat-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.r-stat-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+.report-foot { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+
+.modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; }
+.modal-overlay.open { display: flex; }
+.modal-box { width: 100%; max-width: 580px; max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 950; overflow: hidden; }
+.confetti-piece { position: absolute; top: -10px; width: 7px; height: 11px; border-radius: 2px; animation: confettiFall 2.2s linear forwards; }
+.app-footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 14px; font-size: 12px; font-weight: 600; margin-top: auto; }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     1. STREAMLINED GLASSMORPHIC HEADER
+========================================================= -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-group">
+      <div class="brand-mark">P1</div>
+      <div class="brand-meta">
+        <div class="brand-title">Prospect 1 • Practices &amp; Grammar</div>
+        <div class="brand-sub ltr">Lessons 1–3 • Amin Fallah</div>
+      </div>
+    </div>
+    <div class="header-cluster">
+      <button type="button" class="h-pill rtl" data-action="open-report">📸 کارنامه</button>
+      <div id="star-pill" class="h-star">⭐ <span id="star-val">0</span></div>
+      <button type="button" class="h-icon" id="theme-btn" data-action="toggle-theme" aria-label="Toggle Dark Mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     2. ENGLISH-ONLY STUDENT IDENTITY BAR
+========================================================= -->
+<div class="student-bar" dir="rtl">
+  <div class="student-bar-inner" id="student-bar-inner"></div>
+</div>
+
+<!-- =========================================================
+     3. 5-TAB NAVIGATION (TOP ON DESKTOP / BOTTOM ON MOBILE)
+========================================================= -->
+<nav class="main-nav">
+  <div class="nav-grid">
+    <button type="button" class="nav-tab active" data-action="switch-tab" data-tab="l1"><span class="nav-ic">📘</span><span class="nav-lbl rtl">درس ۱</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="l2"><span class="nav-ic">📗</span><span class="nav-lbl rtl">درس ۲</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="l3"><span class="nav-ic">📙</span><span class="nav-lbl rtl">درس ۳</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="hub"><span class="nav-ic">⚡</span><span class="nav-lbl rtl">گرامر جامع</span></button>
+    <button type="button" class="nav-tab" data-action="switch-tab" data-tab="quiz"><span class="nav-ic">🎯</span><span class="nav-lbl rtl">تمرین و آزمون</span></button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- =========================================================
+       TAB 1 — LESSON 1: MY NAME (صفحات ۷ و ۸ کتاب)
+  ========================================================= -->
+  <section id="tab-l1" class="tab-panel active">
+    <div class="card">
+      <h2 class="card-title">Lesson 1: My Name <span class="badge rtl">صفحات ۷ و ۸ کتاب درسی</span></h2>
+      <div id="l1-boxes"></div>
+
+      <div class="gram-section" dir="rtl">
+        <div class="gram-title">💡 نکات گرامری درس ۱ (My Name)</div>
+        <div class="gram-list">
+          <div class="gram-item"><strong>۱. سلام و احوال‌پرسی:</strong> برای سلام دوستانه از <bdi dir="ltr" class="en-bdi">Hi</bdi> و برای رسمی‌تر از <bdi dir="ltr" class="en-bdi">Hello</bdi> استفاده می‌کنیم. صبح می‌گوییم <bdi dir="ltr" class="en-bdi">Good morning</bdi> و بعدازظهر <bdi dir="ltr" class="en-bdi">Good afternoon</bdi>. در پاسخ احوال‌پرسی، <bdi dir="ltr" class="en-bdi">Fine</bdi> یعنی «خوبم» و <bdi dir="ltr" class="en-bdi">Great</bdi> یعنی «عالی‌ام».</div>
+          <div class="gram-item"><strong>۲. کاربرد القاب احترام (<bdi dir="ltr" class="en-bdi">Mr. / Mrs. / Miss</bdi>) — نکته طلایی:</strong> <bdi dir="ltr" class="en-bdi">Mr.</bdi> برای آقایان، <bdi dir="ltr" class="en-bdi">Mrs.</bdi> برای خانم‌های متأهل و <bdi dir="ltr" class="en-bdi">Miss</bdi> برای خانم‌های مجرد به کار می‌رود. <strong>قانون طلایی:</strong> القاب همیشه <strong>فقط قبل از نام خانوادگی (Last Name)</strong> می‌آیند (✅ <bdi dir="ltr" class="en-bdi">Mr. Ahmadi</bdi> / ❌ <bdi dir="ltr" class="en-bdi">Mr. Ali</bdi>). همچنین بعد از <bdi dir="ltr" class="en-bdi">Mr.</bdi> و <bdi dir="ltr" class="en-bdi">Mrs.</bdi> نقطه می‌آید ولی بعد از <bdi dir="ltr" class="en-bdi">Miss</bdi> نقطه نمی‌آید!</div>
+          <div class="gram-item"><strong>۳. دو روش معرفی خود و تفاوت نام کوچک و فامیل:</strong> می‌توانیم بگوییم <bdi dir="ltr" class="en-bdi">My name is ...</bdi> (یا <bdi dir="ltr" class="en-bdi">My name's ...</bdi>) و یا <bdi dir="ltr" class="en-bdi">I am ...</bdi> (یا <bdi dir="ltr" class="en-bdi">I'm ...</bdi>). دقت کن <bdi dir="ltr" class="en-bdi">first name</bdi> نام کوچک (مثل <bdi dir="ltr" class="en-bdi">Mina</bdi>) و <bdi dir="ltr" class="en-bdi">last name</bdi> نام خانوادگی (مثل <bdi dir="ltr" class="en-bdi">Karimi</bdi>) است.</div>
+          <div class="gram-item"><strong>۴. مخفف‌سازی‌ها (Contractions):</strong> <bdi dir="ltr" class="en-bdi">What is → What's</bdi> &nbsp;|&nbsp; <bdi dir="ltr" class="en-bdi">My name is → My name's</bdi> &nbsp;|&nbsp; <bdi dir="ltr" class="en-bdi">I am → I'm</bdi>.</div>
+          <div class="gram-item"><strong>۵. قانون حروف بزرگ (Capitalization):</strong> همیشه حرف اول اسم‌ها (<bdi dir="ltr" class="en-bdi">Ali, Karimi</bdi>)، القاب (<bdi dir="ltr" class="en-bdi">Mr., Mrs., Miss</bdi>) و ضمیر <bdi dir="ltr" class="en-bdi">I</bdi> (من) در هر جای جمله بزرگ نوشته می‌شود.</div>
+        </div>
+      </div>
+
+      <div class="drill-box">
+        <div class="card-title" style="font-size:15px;">✏️ Lesson 1 Book Drill <span class="badge rtl">تمرین تعاملی درس ۱</span></div>
+        <div id="drill-l1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 2 — LESSON 2: MY CLASSMATES (صفحات ۱۱ و ۱۲ کتاب)
+  ========================================================= -->
+  <section id="tab-l2" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">Lesson 2: My Classmates <span class="badge badge-emerald rtl">صفحات ۱۱ و ۱۲ کتاب درسی</span></h2>
+      <div id="l2-boxes"></div>
+
+      <div class="gram-section" dir="rtl">
+        <div class="gram-title">💡 نکات گرامری درس ۲ (My Classmates)</div>
+        <div class="gram-list">
+          <div class="gram-item"><strong>۱. معرفی دیگران با <bdi dir="ltr" class="en-bdi">This is my ...</bdi>:</strong> برای معرفی یک نفر که کنار ماست (نزدیک) از <bdi dir="ltr" class="en-bdi">This is my ...</bdi> استفاده می‌کنیم. کلمه <bdi dir="ltr" class="en-bdi">This</bdi> یعنی «این» (نزدیک) و <bdi dir="ltr" class="en-bdi">That</bdi> یعنی «آن» (دور، مثل <bdi dir="ltr" class="en-bdi">Who is that boy?</bdi>).</div>
+          <div class="gram-item"><strong>۲. پرسش با <bdi dir="ltr" class="en-bdi">Who</bdi> در برابر <bdi dir="ltr" class="en-bdi">What</bdi>:</strong> کلمه پرسشی <bdi dir="ltr" class="en-bdi">Who</bdi> (چه کسی) برای انسان است و <bdi dir="ltr" class="en-bdi">What</bdi> (چه چیزی) برای اسم یا اشیا (✅ <bdi dir="ltr" class="en-bdi">Who is that boy?</bdi> / ❌ <bdi dir="ltr" class="en-bdi">What is that boy?</bdi>).</div>
+          <div class="gram-item"><strong>۳. انتخاب درست ضمیر <bdi dir="ltr" class="en-bdi">He's</bdi> در برابر <bdi dir="ltr" class="en-bdi">She's</bdi>:</strong> برای پسر و مرد (<bdi dir="ltr" class="en-bdi">boy, man, Mr.</bdi>) از <bdi dir="ltr" class="en-bdi">He's</bdi> و برای دختر و زن (<bdi dir="ltr" class="en-bdi">girl, woman, Miss/Mrs.</bdi>) از <bdi dir="ltr" class="en-bdi">She's</bdi> استفاده می‌کنیم.</div>
+          <div class="gram-item"><strong>۴. تله امتحانی <bdi dir="ltr" class="en-bdi">He's</bdi> در برابر <bdi dir="ltr" class="en-bdi">His</bdi>:</strong> <bdi dir="ltr" class="en-bdi">He's</bdi> مخفف <bdi dir="ltr" class="en-bdi">He is</bdi> (او هست) می‌باشد (<bdi dir="ltr" class="en-bdi">He's Erfan.</bdi>)، اما <bdi dir="ltr" class="en-bdi">His</bdi> صفت ملکی به معنی «مال او» است و قبل از اسم می‌آید (<bdi dir="ltr" class="en-bdi">His name is Erfan.</bdi>).</div>
+          <div class="gram-item"><strong>۵. کاربرد <bdi dir="ltr" class="en-bdi">, too</bdi> (هم / نیز):</strong> در انتهای جمله مثبت می‌آید و حتماً قبل از آن ویرگول می‌گذاریم: <bdi dir="ltr" class="en-bdi">Nice to meet you, too.</bdi></div>
+        </div>
+      </div>
+
+      <div class="drill-box">
+        <div class="card-title" style="font-size:15px;">✏️ Lesson 2 Book Drill <span class="badge badge-emerald rtl">تمرین تعاملی درس ۲</span></div>
+        <div id="drill-l2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 3 — LESSON 3: MY AGE (صفحات ۱۷ و ۱۸ کتاب)
+  ========================================================= -->
+  <section id="tab-l3" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">Lesson 3: My Age <span class="badge badge-amber rtl">صفحات ۱۷ و ۱۸ کتاب درسی</span></h2>
+      <div id="l3-boxes"></div>
+
+      <div class="gram-section" dir="rtl">
+        <div class="gram-title">💡 نکات گرامری درس ۳ (My Age)</div>
+        <div class="gram-list">
+          <div class="gram-item"><strong>۱. تله بزرگ فارسی‌زبان‌ها در گفتن سن!</strong> در انگلیسی برای بیان سن از فعل <bdi dir="ltr" class="en-bdi">have</bdi> (داشتن) استفاده <strong>نمی‌کنیم</strong>؛ همیشه از <bdi dir="ltr" class="en-bdi">am / is / are</bdi> استفاده می‌کنیم: ✅ <bdi dir="ltr" class="en-bdi">I'm 12 years old.</bdi> / ❌ <bdi dir="ltr" class="en-bdi">I have 12 years old.</bdi> همچنین به <bdi dir="ltr" class="en-bdi">s</bdi> جمع در <bdi dir="ltr" class="en-bdi">years</bdi> دقت کنید (✅ <bdi dir="ltr" class="en-bdi">12 years old</bdi> / ❌ <bdi dir="ltr" class="en-bdi">12 year old</bdi>).</div>
+          <div class="gram-item"><strong>۲. پرسش سن برای افراد مختلف:</strong> <bdi dir="ltr" class="en-bdi">How old are you?</bdi> (تو) &nbsp;|&nbsp; <bdi dir="ltr" class="en-bdi">How old is he/she?</bdi> (او) &nbsp;|&nbsp; <bdi dir="ltr" class="en-bdi">How old is your brother?</bdi> (برادرت).</div>
+          <div class="gram-item"><strong>۳. پرسش زمان تولد با <bdi dir="ltr" class="en-bdi">When</bdi>:</strong> برای پرسیدن «تولدت کِی است؟» می‌گوییم <bdi dir="ltr" class="en-bdi">When is your birthday?</bdi> که شکل کوتاه آن <bdi dir="ltr" class="en-bdi">When's your birthday?</bdi> است.</div>
+          <div class="gram-item"><strong>۴. حرف اضافه <bdi dir="ltr" class="en-bdi">in</bdi> و حروف بزرگ برای ماه‌ها:</strong> قبل از تمام ماه‌های سال (ایرانی و انگلیسی) فقط حرف اضافه <bdi dir="ltr" class="en-bdi">in</bdi> می‌آید (<bdi dir="ltr" class="en-bdi">in Bahman, in Mehr, in January</bdi>) و حرف اول همه ماه‌ها همیشه بزرگ نوشته می‌شود.</div>
+          <div class="gram-item"><strong>۵. تفاوت تلفظ و املای اعداد <bdi dir="ltr" class="en-bdi">-teen</bdi> (۱۳ تا ۱۹) و <bdi dir="ltr" class="en-bdi">-ty</bdi> (۳۰ تا ۹۰):</strong> روی دکمه‌ها بزن و مقایسه کن! (نکته املایی: <bdi dir="ltr" class="en-bdi">forty</bdi> بدون <bdi dir="ltr" class="en-bdi">u</bdi> نوشته می‌شود!)
+            <div class="teen-row">
+              <button type="button" class="btn btn-sm" data-action="speak" data-text="thirteen, thirty">🔊 13 vs 30</button>
+              <button type="button" class="btn btn-sm" data-action="speak" data-text="fourteen, forty">🔊 14 vs 40</button>
+              <button type="button" class="btn btn-sm" data-action="speak" data-text="fifteen, fifty">🔊 15 vs 50</button>
+              <button type="button" class="btn btn-sm" data-action="speak" data-text="sixteen, sixty">🔊 16 vs 60</button>
+              <button type="button" class="btn btn-sm" data-action="speak" data-text="seventeen, seventy">🔊 17 vs 70</button>
+              <button type="button" class="btn btn-sm" data-action="speak" data-text="eighteen, eighty">🔊 18 vs 80</button>
+              <button type="button" class="btn btn-sm" data-action="speak" data-text="nineteen, ninety">🔊 19 vs 90</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drill-box">
+        <div class="card-title" style="font-size:15px;">✏️ Lesson 3 Book Drill <span class="badge badge-amber rtl">تمرین تعاملی درس ۳</span></div>
+        <div id="drill-l3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 4 — MASTER GRAMMAR HUB & SENTENCE LAB
+  ========================================================= -->
+  <section id="tab-hub" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">1. Master Question Words Table <span class="badge rtl">جدول کلمات پرسشی</span></h2>
+      <div class="table-wrap" dir="ltr">
+        <table class="styled-table">
+          <thead><tr><th>Word</th><th>Persian</th><th>Textbook Example</th><th>Audio</th></tr></thead>
+          <tbody>
+            <tr><td><strong>What</strong></td><td class="rtl">چه / چیست</td><td>What's your name? — My name's Ali.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="What's your name? My name's Ali.">🔊</button></td></tr>
+            <tr><td><strong>Who</strong></td><td class="rtl">چه کسی</td><td>Who is that boy? — He's my friend Erfan.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="Who is that boy? He's my friend Erfan.">🔊</button></td></tr>
+            <tr><td><strong>How</strong></td><td class="rtl">چطور</td><td>How are you today? — Great, thanks.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="How are you today? Great, thanks.">🔊</button></td></tr>
+            <tr><td><strong>How old</strong></td><td class="rtl">چند ساله</td><td>How old are you? — I'm 12 years old.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="How old are you? I'm twelve years old.">🔊</button></td></tr>
+            <tr><td><strong>When</strong></td><td class="rtl">کِی / چه زمانی</td><td>When's your birthday? — It's in Bahman.</td><td><button type="button" class="btn btn-sm" data-action="speak" data-text="When's your birthday? It's in Bahman.">🔊</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="card-title" style="font-size:16px;">2. Pronouns, Possessives, To Be &amp; Contractions</h2>
+      <div class="table-wrap" dir="ltr">
+        <table class="styled-table">
+          <thead><tr><th>Pronoun</th><th>Possessive</th><th>To Be</th><th>Contraction</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>I</strong></td><td>my</td><td>am</td><td>I'm</td><td>I'm Ali. My first name is Ali.</td></tr>
+            <tr><td><strong>You</strong></td><td>your</td><td>are</td><td>You're</td><td>How are you? What's your name?</td></tr>
+            <tr><td><strong>He</strong></td><td>his</td><td>is</td><td>He's</td><td>He's Erfan. His last name is Karimi.</td></tr>
+            <tr><td><strong>She</strong></td><td>her</td><td>is</td><td>She's</td><td>She's Parisa. Her birthday is in Mehr.</td></tr>
+            <tr><td><strong>It</strong></td><td>its</td><td>is</td><td>It's</td><td>It's in Bahman.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="card-title" style="font-size:16px;">3. Top 8 Classic Exam Traps <span class="badge badge-rose rtl">۸ تله پرتکرار امتحانی</span></h2>
+      <div class="grid-2" id="traps-grid"></div>
+    </div>
+
+    <!-- Interactive Sentence Lab -->
+    <div class="card">
+      <h2 class="card-title">4. Interactive Sentence Lab <span class="badge rtl">آزمایشگاه جمله‌سازی درس‌های ۱ تا ۳</span></h2>
+      <div class="pill-row" id="lab-pills">
+        <button type="button" class="pill active" data-action="switch-lab" data-lmode="l1">Lesson 1: Greeting &amp; Name</button>
+        <button type="button" class="pill" data-action="switch-lab" data-lmode="l2">Lesson 2: Introducing &amp; Who</button>
+        <button type="button" class="pill" data-action="switch-lab" data-lmode="l3">Lesson 3: Age &amp; Birthday</button>
+      </div>
+      <div id="lab-controls"></div>
+      <div class="lab-stage">
+        <div id="lab-dialogue" class="lab-dialogue" dir="ltr"></div>
+        <div id="lab-fa" class="lab-fa" dir="rtl"></div>
+        <div id="lab-note" class="gram-section" dir="rtl" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" dir="ltr">
+          <button type="button" class="btn btn-primary btn-sm" data-action="speak-lab">🔊 Listen</button>
+          <button type="button" class="btn btn-sm" data-action="speak-lab-slow">🐢 Slow</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 5 — 3-LEVEL GRAMMAR & PRACTICE QUIZ (30 QUESTIONS)
+  ========================================================= -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="grid-3" style="margin-bottom:14px;">
+      <button type="button" id="lvl-easy" class="lvl-card active-easy" data-action="select-level" data-level="easy">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge badge-emerald">🟢 Easy (+10 ⭐)</span><span id="best-easy" style="font-size:12px;font-weight:700;color:var(--emerald-dark);">Best: 0 / 10</span></div>
+        <div style="font-size:15px;font-weight:800;">Easy <span class="rtl" style="font-size:12.5px;color:var(--text-muted);">(۱۰ سوال چهارگزینه‌ای)</span></div>
+      </button>
+      <button type="button" id="lvl-normal" class="lvl-card" data-action="select-level" data-level="normal">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge badge-amber">🟡 Normal (+15 ⭐)</span><span id="best-normal" style="font-size:12px;font-weight:700;color:var(--amber-dark);">Best: 0 / 10</span></div>
+        <div style="font-size:15px;font-weight:800;">Normal <span class="rtl" style="font-size:12.5px;color:var(--text-muted);">(۱۰ سوال تستی و جای خالی)</span></div>
+      </button>
+      <button type="button" id="lvl-hard" class="lvl-card" data-action="select-level" data-level="hard">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge badge-rose">🔴 Hard (+20 ⭐)</span><span id="best-hard" style="font-size:12px;font-weight:700;color:var(--rose-dark);">Best: 0 / 10</span></div>
+        <div style="font-size:15px;font-weight:800;">Hard <span class="rtl" style="font-size:12.5px;color:var(--text-muted);">(۱۰ سوال تله‌دار و مرتب‌سازی)</span></div>
+      </button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div class="pill-row" id="quiz-filters" style="margin-bottom:0;">
+          <button type="button" class="pill active rtl" data-action="filter-quiz" data-qfilter="all">All (همه)</button>
+          <button type="button" class="pill" data-action="filter-quiz" data-qfilter="l1">Lesson 1</button>
+          <button type="button" class="pill" data-action="filter-quiz" data-qfilter="l2">Lesson 2</button>
+          <button type="button" class="pill" data-action="filter-quiz" data-qfilter="l3">Lesson 3</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="quiz-streak" class="badge badge-amber">🔥 0</span>
+          <span id="quiz-counter" style="font-size:13px;font-weight:800;color:var(--accent);">1 / 10</span>
+        </div>
+      </div>
+      <div class="progress-track"><div id="quiz-bar" class="progress-fill" style="width:10%;"></div></div>
+      <div id="quiz-body"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-layer" class="confetti-layer"></div>
+<div id="reportModal" class="modal-overlay"><div class="modal-box" id="report-modal-content"></div></div>
+
+<footer class="app-footer">
+  <span class="ltr">Amin Fallah</span> • Prospect 1 • Practices &amp; Grammar (Lessons 1–3)
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. SAFE STORAGE WRAPPER
+  ========================================================= */
+  const mem = {};
+  const Store = {
+    get(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch (e) { return k in mem ? mem[k] : fb; } },
+    set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  /* =========================================================
+     2. RESILIENT ENGLISH SpeechManager
+  ========================================================= */
+  window._utterances = [];
+  const SpeechManager = {
+    voice: null, tok: 0, timers: [], btn: null,
+    init() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => {
+          try {
+            const en = (speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!en.length) return;
+            const p = /(Natural|Online|Google US English|Samantha)/i;
+            this.voice = en.find(v => p.test(v.name) && v.lang === 'en-US') || en.find(v => p.test(v.name)) || en.find(v => v.lang === 'en-US') || en.find(v => v.lang === 'en-GB') || en[0];
+          } catch (e) {}
+        };
+        load();
+        if (typeof speechSynthesis.onvoiceschanged !== 'undefined') speechSynthesis.onvoiceschanged = load;
+      } catch (e) {}
+    },
+    setBtn(b) { if (this.btn) this.btn.classList.remove('speaking'); this.btn = b || null; if (this.btn) this.btn.classList.add('speaking'); },
+    stop() {
+      this.tok++; this.timers.forEach(t => clearTimeout(t)); this.timers = []; this.setBtn(null);
+      try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+      window._utterances = [];
+    },
+    speak(txt, slow, btn) {
+      try {
+        if (!('speechSynthesis' in window) || !txt) return;
+        this.stop(); const t = this.tok; this.setBtn(btn);
+        this.timers.push(setTimeout(() => {
+          if (t !== this.tok) return;
+          try {
+            if (speechSynthesis.paused) speechSynthesis.resume();
+            const u = new SpeechSynthesisUtterance(txt);
+            u.lang = this.voice ? this.voice.lang : 'en-US';
+            u.rate = slow ? 0.70 : 0.95;
+            if (this.voice) u.voice = this.voice;
+            window._utterances.push(u);
+            const done = () => { const i = window._utterances.indexOf(u); if (i > -1) window._utterances.splice(i, 1); if (t === this.tok) this.setBtn(null); };
+            u.onend = done; u.onerror = done; speechSynthesis.speak(u);
+          } catch (e) { this.setBtn(null); }
+        }, 60));
+      } catch (e) {}
+    }
+  };
+
+  /* =========================================================
+     3. GLOBAL STATE & HELPERS
+  ========================================================= */
+  let stars = Store.get('p1pg_stars', 0);
+  let bestQuiz = Store.get('p1pg_best_quiz', { easy: 0, normal: 0, hard: 0 });
+  let drillsDone = new Set(Store.get('p1pg_drills', []));
+  let studentName = Store.get('p1pg_name', '');
+  let studentClass = Store.get('p1pg_class', '');
+  let theme = Store.get('p1pg_theme', 'light');
+  let editingStudent = false, confirmReset = false;
+
+  const EN_WARN = '⚠️ لطفاً نام خود را فقط با حروف انگلیسی بنویسید (e.g., Ali Rezaei)';
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const toTitle = s => String(s || '').trim().replace(/\s+/g, ' ').split(' ').map(w => w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : '').join(' ');
+  const getFaDate = () => { try { return new Intl.DateTimeFormat('fa-IR', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }).format(new Date()); } catch (e) { return new Date().toLocaleString(); } };
+  const getPerfBadge = p => p >= 90 ? 'عالی! 🌟' : p >= 75 ? 'خیلی خوب 🏆' : p >= 55 ? 'خوب 👍' : 'نیاز به تمرین 💪';
+  const addStars = n => { stars += n; Store.set('p1pg_stars', stars); document.getElementById('star-val').textContent = stars; const p = document.getElementById('star-pill'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); };
+  const launchConfetti = () => {
+    const l = document.getElementById('confetti-layer'); l.innerHTML = '';
+    const cols = ['#4F46E5', '#10B981', '#F59E0B', '#F43F5E'];
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div'); p.className = 'confetti-piece';
+      p.style.left = (Math.random() * 100) + 'vw'; p.style.background = cols[i % cols.length];
+      p.style.animationDelay = (Math.random() * 0.45) + 's'; l.appendChild(p);
+    }
+    setTimeout(() => { l.innerHTML = ''; }, 2500);
+  };
+
+  /* =========================================================
+     4. ENGLISH-ONLY STUDENT BAR & SVG REPORT CARDS
+  ========================================================= */
+  function wireNameValidator(nInp, cInp, wEl, btn) {
+    nInp.addEventListener('input', () => {
+      if (nInp.value && !/^[A-Za-z\s\-'.]+$/.test(nInp.value)) {
+        nInp.value = nInp.value.replace(/[^A-Za-z\s\-'.]/g, '');
+        nInp.classList.add('invalid'); wEl.textContent = EN_WARN; wEl.classList.add('show');
+      } else { nInp.classList.remove('invalid'); wEl.classList.remove('show'); }
+    });
+    const save = () => {
+      const clean = nInp.value.replace(/[^A-Za-z\s\-'.]/g, '').trim();
+      nInp.value = clean;
+      if ((clean.match(/[A-Za-z]/g) || []).length < 2) { nInp.classList.add('invalid'); wEl.textContent = EN_WARN; wEl.classList.add('show'); return; }
+      studentName = toTitle(clean); studentClass = cInp ? cInp.value.trim() : ''; editingStudent = false;
+      Store.set('p1pg_name', studentName); Store.set('p1pg_class', studentClass);
+      renderStudentBar();
+      if (document.getElementById('reportModal').classList.contains('open')) renderFullReport();
+    };
+    nInp.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+    if (cInp) cInp.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+    btn.addEventListener('click', save);
+  }
+
+  function renderStudentBar() {
+    const box = document.getElementById('student-bar-inner');
+    if (studentName && !editingStudent) {
+      box.innerHTML = `<div class="student-pill-bar"><div class="ltr" style="font-size:13px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><span>👤 Student: <strong style="color:var(--accent);">${esc(studentName)}</strong></span>${studentClass ? `<span style="color:var(--text-muted);">| Class: <strong>${esc(studentClass)}</strong></span>` : ''}</div><button type="button" class="btn btn-sm rtl" id="btn-edit-stu" style="min-height:36px;padding:4px 10px;">✏️ ویرایش</button></div>`;
+      document.getElementById('btn-edit-stu').addEventListener('click', () => { editingStudent = true; renderStudentBar(); });
+    } else {
+      box.innerHTML = `<div class="student-form rtl"><input id="stu-name" class="student-input ltr" type="text" autocomplete="off" spellcheck="false" value="${esc(studentName)}" placeholder="e.g., Ali Rezaei"><input id="stu-class" class="student-input ltr" style="max-width:130px;" type="text" autocomplete="off" spellcheck="false" value="${esc(studentClass)}" placeholder="e.g., 701"><button type="button" class="btn btn-primary btn-sm rtl" id="btn-save-stu">ثبت نام انگلیسی</button><div id="stu-warn" class="name-warn rtl"></div></div>`;
+      wireNameValidator(document.getElementById('stu-name'), document.getElementById('stu-class'), document.getElementById('stu-warn'), document.getElementById('btn-save-stu'));
+    }
+    syncReportBanners();
+  }
+
+  function syncReportBanners() {
+    document.querySelectorAll('.live-rep-stu').forEach(el => {
+      const uid = el.getAttribute('data-uid') || 'r';
+      if (studentName) {
+        el.innerHTML = `<span class="ltr">👤 Student: <strong style="color:var(--accent);">${esc(studentName)}</strong></span><span class="ltr" style="color:var(--text-muted);">Class: <strong>${studentClass ? esc(studentClass) : '—'}</strong></span>`;
+      } else {
+        el.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;width:100%;align-items:center;"><input id="rn-${uid}" class="student-input ltr" autocomplete="off" spellcheck="false" style="min-width:145px;" placeholder="e.g., Ali Rezaei"><input id="rc-${uid}" class="student-input ltr" autocomplete="off" spellcheck="false" style="max-width:95px;" placeholder="701"><button type="button" class="btn btn-primary btn-sm rtl" id="rs-${uid}">ثبت نام</button><div id="rw-${uid}" class="name-warn rtl"></div></div>`;
+        wireNameValidator(document.getElementById(`rn-${uid}`), document.getElementById(`rc-${uid}`), document.getElementById(`rw-${uid}`), document.getElementById(`rs-${uid}`));
+      }
+    });
+  }
+
+  function buildReportCard({ uid, title, badge, scoreText, pct, starsGain }) {
+    const circ = 2 * Math.PI * 40, off = circ - (circ * pct) / 100;
+    const col = pct >= 75 ? 'var(--emerald)' : pct >= 50 ? 'var(--amber)' : 'var(--rose)';
+    return `<div class="report-card"><div class="report-top"><div><div style="font-size:11px;opacity:0.9;">کارنامه آزمون — آماده اسکرین‌شات 📸</div><div style="font-size:14px;font-weight:800;">${title}</div></div><span class="ltr" style="font-size:11px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;">Amin Fallah</span></div><div class="report-body"><div class="report-stu live-rep-stu" data-uid="${uid}"></div><div class="report-hero"><div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 96 96"><circle class="ring-bg" cx="48" cy="48" r="40"></circle><circle class="ring-fg" data-ring-target="${off}" cx="48" cy="48" r="40" style="stroke:${col};stroke-dasharray:${circ};stroke-dashoffset:${circ};"></circle></svg><div class="ring-pct">${pct}%</div></div><div class="report-stats"><div class="r-stat"><div class="r-stat-lbl">نمره</div><div class="r-stat-val" style="color:var(--accent);">${scoreText}</div></div><div class="r-stat"><div class="r-stat-lbl">ارزیابی</div><div class="r-stat-val">${getPerfBadge(pct)}</div></div><div class="r-stat"><div class="r-stat-lbl">سطح</div><div class="r-stat-val" style="font-size:12.5px;">${badge}</div></div><div class="r-stat"><div class="r-stat-lbl">ستاره</div><div class="r-stat-val" style="color:var(--amber-dark);">+${starsGain} ⭐</div></div></div></div><div class="report-foot"><span>🗓️ ${getFaDate()}</span><span>⭐ مجموع ستاره‌ها: ${stars}</span></div></div></div>`;
+  }
+  const animateRings = c => requestAnimationFrame(() => c.querySelectorAll('.ring-fg[data-ring-target]').forEach(el => { el.style.strokeDashoffset = el.getAttribute('data-ring-target'); }));
+  function openFullReport() { confirmReset = false; renderFullReport(); document.getElementById('reportModal').classList.add('open'); }
+  function closeFullReport() { document.getElementById('reportModal').classList.remove('open'); }
+
+  function renderFullReport() {
+    const row = (lbl, v, max, col) => {
+      const pct = Math.round((v / max) * 100);
+      return `<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;"><span>${lbl}</span><span style="color:${v>0?col:'var(--text-muted)'};">${v>0?`${v} / ${max} (${pct}%)`:'انجام نشده'}</span></div><div class="progress-track" style="height:6px;margin-bottom:0;"><div class="progress-fill" style="width:${pct}%;background:${col};"></div></div></div>`;
+    };
+    document.getElementById('report-modal-content').innerHTML = `<div class="report-card" style="margin-bottom:12px;"><div class="report-top"><div><div style="font-size:11px;opacity:0.9;">کارنامه کلی — آماده اسکرین‌شات 📸</div><div style="font-size:14px;font-weight:800;">Prospect 1 • Practices &amp; Grammar (L1–3)</div></div><span class="ltr" style="font-size:11px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;">Amin Fallah</span></div><div class="report-body"><div class="report-stu live-rep-stu" data-uid="full"></div><div style="display:flex;justify-content:space-between;background:var(--accent-soft);padding:8px 12px;border-radius:10px;margin-bottom:12px;font-size:12.5px;font-weight:800;"><span>⭐ مجموع ستاره‌ها: ${stars}</span><span>✏️ تمرین‌های کتاب: ${drillsDone.size} / 12</span></div>${row('🟢 آزمون سطح آسان (Easy)', bestQuiz.easy, 10, 'var(--emerald)')}${row('🟡 آزمون سطح متوسط (Normal)', bestQuiz.normal, 10, 'var(--amber)')}${row('🔴 آزمون سطح سخت (Hard)', bestQuiz.hard, 10, 'var(--rose)')}<div class="report-foot"><span>🗓️ ${getFaDate()}</span><span class="ltr">Amin Fallah</span></div></div></div><div class="rtl" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" id="btn-close-rep">بستن</button>${confirmReset?`<button type="button" class="btn btn-rose btn-sm" id="btn-do-reset">تأیید پاک کردن</button><button type="button" class="btn btn-sm" id="btn-no-reset">انصراف</button>`:`<button type="button" class="btn btn-sm" id="btn-ask-reset">🗑️ پاک کردن نتایج</button>`}</div>`;
+    syncReportBanners();
+    document.getElementById('btn-close-rep').addEventListener('click', closeFullReport);
+    const ask = document.getElementById('btn-ask-reset'); if (ask) ask.addEventListener('click', () => { confirmReset = true; renderFullReport(); });
+    const noR = document.getElementById('btn-no-reset'); if (noR) noR.addEventListener('click', () => { confirmReset = false; renderFullReport(); });
+    const doR = document.getElementById('btn-do-reset');
+    if (doR) doR.addEventListener('click', () => {
+      stars = 0; bestQuiz = { easy:0, normal:0, hard:0 }; drillsDone.clear();
+      Store.set('p1pg_stars', 0); Store.set('p1pg_best_quiz', bestQuiz); Store.set('p1pg_drills', []);
+      document.getElementById('star-val').textContent = '0'; updateBestQuiz(); confirmReset = false; renderFullReport();
+    });
+  }
+
+  /* =========================================================
+     5. EXACT TEXTBOOK PRACTICES (PAGES 7, 8, 11, 12, 17, 18)
+  ========================================================= */
+  const TEXTBOOK_BOXES = {
+    l1: [
+      {
+        title: 'Practice 1: Greeting (Page 7)',
+        sub: 'Listen to the examples. Then ask and answer with a classmate / your teacher.',
+        cols: ['Prompt', 'Response'],
+        rows: [
+          ['Hi, Ali.', 'سلام، علی.', 'Hi, Reza.', 'سلام، رضا.'],
+          ['Hello, Maryam.', 'سلام، مریم.', 'Hello, Kimia.', 'سلام، کیمیا.'],
+          ['How are you?', 'حالت چطوره؟ / حال شما چطور است؟', 'Fine, thanks / thank you.', 'خوبم، ممنون / متشکرم.'],
+          ['How are you today?', 'امروز حالت چطوره؟', 'Great, thanks.', 'عالی‌ام، ممنون.'],
+          ['Good morning.', 'صبح بخیر.', 'Good morning, Mrs. Azari.', 'صبح بخیر، خانم آذری.'],
+          ['Good afternoon.', 'بعدازظهر بخیر.', 'Good afternoon, Miss Moniri.', 'بعدازظهر بخیر، خانم منیری.'],
+          ['Good morning.', 'صبح بخیر.', 'Good morning, Mr. Ahmadi.', 'صبح بخیر، آقای احمدی.']
+        ]
+      },
+      {
+        title: 'Practice 2: Introducing Yourself (Page 7)',
+        sub: 'Listen to the examples. Then ask and answer with a classmate.',
+        cols: ['Question', 'Answer'],
+        rows: [
+          ["What's your name?", 'اسمت چیه؟ / نام شما چیست؟', "My name's Ali. / I'm Ali.", 'اسم من علی است. / من علی هستم.'],
+          ["What's your first name?", 'نام کوچک تو چیست؟', 'My first name is Mina.', 'نام کوچک من مینا است.'],
+          ["What's your last name?", 'نام خانوادگی تو چیست؟', 'My last name is Karimi.', 'نام خانوادگی من کریمی است.']
+        ]
+      },
+      {
+        title: 'Talk to Your Teacher (Page 8)',
+        sub: 'Asking how to spell a name in English.',
+        cols: ['Question', 'Example Answer'],
+        rows: [
+          ['How do you spell ................?', 'چطور ... را هجی می‌کنید؟', 'How do you spell Komijani? — K-O-M-I-J-A-N-I.', 'کمیجانی را چطور هجی می‌کنید؟ — K-O-M-I-J-A-N-I.']
+        ]
+      }
+    ],
+    l2: [
+      {
+        title: 'Practice 1: Introducing Others (Page 11)',
+        sub: 'Listen to the introductions and greetings.',
+        cols: ['Introduction / Greeting', 'Response'],
+        rows: [
+          ['This is my friend Parham.', 'این دوست من پرهام است.', '', ''],
+          ['This is my classmate Parisa.', 'این هم‌کلاسی من پریسا است.', '', ''],
+          ['This is my English teacher Mr. Kamali.', 'این معلم انگلیسی من آقای کمالی است.', '', ''],
+          ['Nice to meet you.', 'از آشنایی با شما خوشبختم.', 'Nice to meet you, too.', 'من هم از آشنایی با شما خوشبختم.']
+        ]
+      },
+      {
+        title: "Practice 2: Asking Someone's Name (Page 11)",
+        sub: 'In pairs, ask and answer about other students’ names.',
+        cols: ['Question', 'Answer'],
+        rows: [
+          ['Who is that boy?', 'آن پسر کیست؟', "He's my friend Erfan.", 'او دوست من عرفان است.'],
+          ['Who is that girl?', 'آن دختر کیست؟', "She's my classmate Parisa.", 'او هم‌کلاسی من پریسا است.'],
+          ['Who is that man?', 'آن مرد کیست؟', "He's my teacher Mr. Karimi.", 'او معلم من آقای کریمی است.'],
+          ['Who is that woman?', 'آن زن کیست؟', "She's my teacher Miss/Mrs. Bahrami.", 'او معلم من خانم بهرامی است.']
+        ]
+      },
+      {
+        title: 'Talk to Your Teacher (Page 12)',
+        sub: 'Useful expressions from Page 12.',
+        cols: ['Expression', 'Context'],
+        rows: [
+          ['Can you help me, please?', 'لطفاً می‌توانید به من کمک کنید؟', "I can't spell ................ .", 'من نمی‌توانم ... را هجی کنم.'],
+          ["Sorry, what's your last name again?", 'ببخشید، نام خانوادگی شما دوباره چیست؟', 'Behparvar. B-E-H-P-A-R-V-A-R.', 'به‌پرور. B-E-H-P-A-R-V-A-R.']
+        ]
+      }
+    ],
+    l3: [
+      {
+        title: 'Practice 1: Talking about Your Age (Pages 17 & 18)',
+        sub: 'Listen to the examples. Then ask and answer with a friend.',
+        cols: ['Question', 'Answer'],
+        rows: [
+          ['How old are you?', 'چند سالته؟ / چند سال دارید؟', "I'm 12.", 'من ۱۲ ساله‌ام.'],
+          ['How old are you?', 'چند سالته؟', "I'm 12 years old.", 'من ۱۲ سال دارم.'],
+          ['How old is your brother, Iman?', 'برادرت چند ساله است، ایمان؟', "He's thirteen.", 'او ۱۳ ساله است.']
+        ]
+      },
+      {
+        title: 'Practice 2: Talking about Date (Page 17)',
+        sub: 'Listen to the examples. Then ask and answer with a friend.',
+        cols: ['Question', 'Answer'],
+        rows: [
+          ['When is your birthday?', 'تولدت کِی است؟', "It's in Bahman.", 'در بهمن است.'],
+          ["When's your birthday?", 'تولدت کِی است؟', 'In Bahman.', 'در بهمن.']
+        ]
+      },
+      {
+        title: 'Talk to Your Teacher & Birthday Expressions (Page 18)',
+        sub: 'Useful classroom & birthday expressions from Lesson 3.',
+        cols: ['Expression', 'Response / Phrase'],
+        rows: [
+          ['How do you say this in English?', 'این را به انگلیسی چطور می‌گویید؟', 'Really?', 'واقعاً؟'],
+          ["It's my birthday today.", 'امروز تولد من است.', 'Happy birthday!', 'تولدت مبارک!']
+        ]
+      }
+    ]
+  };
+
+  const DRILLS = {
+    l1: [
+      ['Good morning,', '.', ['Mr. Ahmadi','Mr. Ali'], 'Mr. Ahmadi', 'Good morning, Mr. Ahmadi.', 'لقب Mr. فقط قبل از نام خانوادگی (Ahmadi) می‌آید!'],
+      ['', 'your last name? — Karimi.', ["What's","Who's"], "What's", "What's your last name? Karimi.", 'برای پرسیدن اسم یا فامیل از What\'s استفاده می‌کنیم.'],
+      ['How are you today? —', ', thanks.', ['Great','Mina'], 'Great', 'How are you today? Great, thanks.', 'پاسخ احوال‌پرسی Great, thanks است.'],
+      ['My', 'name is Mina.', ['first','last'], 'first', 'My first name is Mina.', 'مینا نام کوچک (first name) است.']
+    ],
+    l2: [
+      ['Who is that girl? —', 'my classmate Parisa.', ["She's","He's"], "She's", "Who is that girl? She's my classmate Parisa.", 'برای دختر (girl) از She\'s استفاده می‌کنیم.'],
+      ['', 'is my friend Parham.', ['This','What'], 'This', 'This is my friend Parham.', 'برای معرفی فرد کنار خودمان از This is استفاده می‌کنیم.'],
+      ['Nice to meet you. — Nice to meet you,', '.', ['too','to'], 'too', 'Nice to meet you, too.', 'کلمه too با دو o به معنی «هم» است.'],
+      ['', 'is that man? — He\'s Mr. Karimi.', ['Who','What'], 'Who', 'Who is that man? He\'s Mr. Karimi.', 'برای پرسیدن «آن مرد کیست؟» از Who استفاده می‌کنیم.']
+    ],
+    l3: [
+      ['How old are you? — I', '12 years old.', ['am','have'], 'am', 'I am twelve years old.', 'برای بیان سن از فعل بودن (am) استفاده می‌کنیم، نه have!'],
+      ['When\'s your birthday? — It\'s', 'Bahman.', ['in','on'], 'in', "It's in Bahman.", 'قبل از تمام ماه‌ها فقط حرف اضافه in می‌آید.'],
+      ['', 'is your birthday? — In Mehr.', ['When','Who'], 'When', 'When is your birthday?', 'برای پرسیدن زمان تولد از When استفاده می‌کنیم.'],
+      ['How old is your brother? —', 'thirteen.', ["He's","She's"], "He's", "He's thirteen.", 'برادر مذکر است، پس از He\'s استفاده می‌کنیم.']
+    ]
+  };
+
+  const TRAPS_8 = [
+    ['Mr. Ali / Mrs. Mina', 'Mr. Ahmadi / Mrs. Azari', 'القاب Mr. / Mrs. / Miss فقط قبل از نام خانوادگی می‌آیند.', 'Good morning, Mr. Ahmadi.'],
+    ['Nice to meet you, to.', 'Nice to meet you, too.', 'کلمه too (با دو o) به معنی «هم» است و قبل از آن ویرگول می‌آید.', 'Nice to meet you, too.'],
+    ['What is that boy?', 'Who is that boy?', 'برای پرسیدن هویت انسان از Who استفاده می‌کنیم نه What.', 'Who is that boy?'],
+    ["He's name is Erfan.", 'His name is Erfan.', "He's یعنی «او هست» اما His صفت ملکی قبل از اسم است.", 'His name is Erfan.'],
+    ["Who is that girl? He's...", "Who is that girl? She's...", "برای دختر و زن همیشه از She's استفاده می‌کنیم.", "Who is that girl? She's Parisa."],
+    ['I have 12 years old.', "I'm 12 years old.", 'برای بیان سن هرگز از have استفاده نمی‌کنیم.', "I'm twelve years old."],
+    ["It's on Bahman.", "It's in Bahman.", 'قبل از نام تمام ماه‌ها فقط حرف اضافه in می‌آید.', "It's in Bahman."],
+    ['fourty / 12 year old', 'forty / 12 years old', 'عدد ۴۰ (forty) بدون u است و کلمه years جمع می‌بندد.', 'forty. I am twelve years old.']
+  ];
+
+  function renderTextbookLessons() {
+    ['l1','l2','l3'].forEach(les => {
+      document.getElementById(`${les}-boxes`).innerHTML = TEXTBOOK_BOXES[les].map(b => {
+        const allText = b.rows.map(r => r[2] ? `${r[0]} ${r[2]}` : r[0]).join(' ');
+        return `<div class="tb-box" dir="ltr"><div class="tb-head"><div><div class="tb-title">${esc(b.title)}</div><div class="tb-sub">${esc(b.sub)}</div></div><div class="tb-head-actions"><button type="button" class="btn btn-sm rtl" data-action="toggle-box-fa">👁️ مخفی کردن ترجمه</button><button type="button" class="btn btn-primary btn-sm" data-action="speak" data-text="${esc(allText)}">🔊 Play All</button></div></div><div class="tb-cols"><span>${esc(b.cols[0])}</span><span>${esc(b.cols[1])}</span><span>Audio</span></div><div>${b.rows.map(([qE,qF,aE,aF]) => {
+          const isSingle = !aE;
+          const pair = isSingle ? qE : `${qE} ${aE}`;
+          return isSingle
+            ? `<div class="tb-row single" dir="ltr"><div><div>${esc(qE)}</div><div class="tb-fa" dir="rtl">${esc(qF)}</div></div><div class="tb-btns"><button type="button" class="btn btn-sm" data-action="speak" data-text="${esc(pair)}">🔊</button><button type="button" class="btn btn-sm" data-action="speak-slow" data-text="${esc(pair)}">🐢</button></div></div>`
+            : `<div class="tb-row" dir="ltr"><div><div>${esc(qE)}</div><div class="tb-fa" dir="rtl">${esc(qF)}</div></div><div class="tb-ans"><div>${esc(aE)}</div><div class="tb-fa" dir="rtl">${esc(aF)}</div></div><div class="tb-btns"><button type="button" class="btn btn-sm" data-action="speak" data-text="${esc(pair)}">🔊</button><button type="button" class="btn btn-sm" data-action="speak-slow" data-text="${esc(pair)}">🐢</button></div></div>`;
+        }).join('')}</div></div>`;
+      }).join('');
+
+      document.getElementById(`drill-${les}`).innerHTML = DRILLS[les].map(([pre,post,opts,ans,full,fa], idx) => `
+        <div class="drill-item"><div class="drill-sent">${esc(pre)} <span class="drill-blank" id="db-${les}-${idx}">___</span> ${esc(post)}</div><div class="drill-opts">${opts.map(o => `<button type="button" class="btn btn-sm" data-action="drill-opt" data-les="${les}" data-idx="${idx}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}<button type="button" class="btn btn-sm" data-action="speak" data-text="${esc(full)}">🔊</button></div><div class="drill-fb rtl" id="df-${les}-${idx}"></div></div>
+      `).join('');
+    });
+
+    document.getElementById('traps-grid').innerHTML = TRAPS_8.map(([w,r,fa,au]) => `
+      <div class="trap-card ltr"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><div>❌ <s style="color:var(--rose);">${esc(w)}</s><br>✅ <strong style="color:var(--emerald-dark);">${esc(r)}</strong></div><button type="button" class="btn btn-sm" data-action="speak" data-text="${esc(au)}">🔊</button></div><div class="rtl" style="font-size:12px;color:var(--text-muted);">${esc(fa)}</div></div>
+    `).join('');
+  }
+
+  /* =========================================================
+     6. TAB 4: INTERACTIVE SENTENCE LAB
+  ========================================================= */
+  let labMode = 'l1', labPlain = '';
+  const labSt = { l1: { gr:'Good morning', tc:'Mr. Ahmadi', fn:'Mina', ln:'Karimi' }, l2: { per:'boy', rel:'friend', nm:'Erfan' }, l3: { sub:'I', age:'12', mon:'Bahman' } };
+  const IRAN_MONTHS = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Day','Bahman','Esfand'];
+
+  function renderLabControls() {
+    const box = document.getElementById('lab-controls');
+    const row = (lbl, key, arr, cur) => `<div class="chip-group"><div class="chip-lbl rtl">${lbl}</div><div class="chips-wrap">${arr.map(v => `<button type="button" class="chip ${v===cur?'selected':''}" data-action="lab-pick" data-lk="${key}" data-lv="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`;
+    if (labMode === 'l1') {
+      const s = labSt.l1;
+      box.innerHTML = row('سلام (Greeting)', 'gr', ['Hi','Hello','Good morning','Good afternoon'], s.gr) + row('معلم (Teacher)', 'tc', ['Mr. Ahmadi','Mrs. Azari','Miss Moniri'], s.tc) + row('نام کوچک (First Name)', 'fn', ['Ali','Mina','Kimia','Reza'], s.fn) + row('نام خانوادگی (Last Name)', 'ln', ['Karimi','Ahmadi','Komijani'], s.ln);
+    } else if (labMode === 'l2') {
+      const s = labSt.l2;
+      const nms = s.per==='boy'?['Erfan','Parham','Ali']:s.per==='girl'?['Parisa','Mina','Nargess']:s.per==='man'?['Mr. Karimi','Mr. Kamali']:['Mrs. Bahrami','Miss Moniri'];
+      if (!nms.includes(s.nm)) s.nm = nms[0];
+      box.innerHTML = row('شخص (Person)', 'per', ['boy','girl','man','woman'], s.per) + row('نسبت (Relation)', 'rel', ['friend','classmate','English teacher'], s.rel) + row('نام (Name)', 'nm', nms, s.nm);
+    } else {
+      const s = labSt.l3;
+      box.innerHTML = row('شخص (Subject)', 'sub', ['I','My brother','My sister'], s.sub) + row('سن (Age)', 'age', ['11','12','13','14','15'], s.age) + row('ماه تولد (Month)', 'mon', IRAN_MONTHS, s.mon);
+    }
+    updateLab();
+  }
+
+  function updateLab() {
+    let dlg = '', fa = '', note = '', plain = '';
+    if (labMode === 'l1') {
+      const s = labSt.l1;
+      dlg = `<div>A: ${s.gr}, ${s.tc}! What's your name?</div><div>B: My first name is ${s.fn}. My last name is ${s.ln}.</div>`;
+      plain = `${s.gr}, ${s.tc}! What's your name? My first name is ${s.fn}. My last name is ${s.ln}.`;
+      fa = `${s.gr==='Good morning'?'صبح بخیر':s.gr==='Good afternoon'?'بعدازظهر بخیر':'سلام'} <bdi dir="ltr" class="en-bdi">${s.tc}</bdi>! اسمت چیست؟ نام کوچک من <bdi dir="ltr" class="en-bdi">${s.fn}</bdi> و نام خانوادگی من <bdi dir="ltr" class="en-bdi">${s.ln}</bdi> است.`;
+      note = `💡 <strong>نکته گرامری این جمله:</strong> لقب <bdi dir="ltr" class="en-bdi">${s.tc.split(' ')[0]}</bdi> قبل از نام خانوادگی آمده است و تفاوت <bdi dir="ltr" class="en-bdi">first name</bdi> و <bdi dir="ltr" class="en-bdi">last name</bdi> رعایت شده است.`;
+    } else if (labMode === 'l2') {
+      const s = labSt.l2, p = (s.per==='boy'||s.per==='man') ? "He's" : "She's";
+      dlg = `<div>A: Who is that ${s.per}?</div><div>B: ${p} my ${s.rel} ${s.nm}.</div>`;
+      plain = `Who is that ${s.per}? ${p} my ${s.rel} ${s.nm}.`;
+      fa = `آن ${s.per==='boy'?'پسر':s.per==='girl'?'دختر':s.per==='man'?'مرد':'زن'} کیست؟ او <bdi dir="ltr" class="en-bdi">${s.nm}</bdi> است.`;
+      note = `💡 <strong>نکته گرامری این جمله:</strong> چون شخص <bdi dir="ltr" class="en-bdi">${s.per}</bdi> است، سوال با <bdi dir="ltr" class="en-bdi">Who</bdi> پرسیده شد و ضمیر مناسب <bdi dir="ltr" class="en-bdi">${p}</bdi> انتخاب گردید.`;
+    } else {
+      const s = labSt.l3;
+      const qA = s.sub==='I' ? "How old are you? When's your birthday?" : `How old is ${s.sub.toLowerCase()}? When's ${s.sub==='My brother'?'his':'her'} birthday?`;
+      const aA = s.sub==='I' ? `I'm ${s.age} years old. It's in ${s.mon}.` : `${s.sub==='My brother'?"He's":"She's"} ${s.age} years old. It's in ${s.mon}.`;
+      dlg = `<div>A: ${qA}</div><div>B: ${aA}</div>`;
+      plain = `${qA} ${aA}`;
+      fa = `${s.sub==='I'?'من':s.sub==='My brother'?'برادرم':'خواهرم'} ${s.age} ساله است و تولد در ماه <bdi dir="ltr" class="en-bdi">${s.mon}</bdi> است.`;
+      note = `💡 <strong>نکته گرامری این جمله:</strong> برای سن از فعل بودن (<bdi dir="ltr" class="en-bdi">I'm / He's / She's</bdi>) استفاده کردیم (نه <bdi dir="ltr" class="en-bdi">have</bdi>) و قبل از ماه <bdi dir="ltr" class="en-bdi">${s.mon}</bdi> حرف اضافه <bdi dir="ltr" class="en-bdi">in</bdi> آوردیم.`;
+    }
+    labPlain = plain;
+    document.getElementById('lab-dialogue').innerHTML = dlg;
+    document.getElementById('lab-fa').innerHTML = fa;
+    document.getElementById('lab-note').innerHTML = note;
+  }
+
+  /* =========================================================
+     7. TAB 5: 3-LEVEL GRAMMAR & PRACTICE QUIZ (30 QUESTIONS)
+  ========================================================= */
+  const QUIZ_Q = {
+    easy: [
+      ['l1','mcq',"A: Good morning.  B: _____, Mr. Ahmadi.",["Fine, thanks","Good morning","My name's Ali","In Bahman"],1,"Good morning, Mr. Ahmadi.","در جواب Good morning می‌گوییم Good morning."],
+      ['l1','mcq',"A: How are you today?  B: _____.",["I'm 12","Great, thanks","My last name is Karimi","In Mehr"],1,"How are you today? Great, thanks.","پاسخ احوال‌پرسی How are you today? برابر با Great, thanks است."],
+      ['l1','mcq',"A: What's your name?  B: _____ Ali.",["I'm","He's","She's","It's"],0,"What's your name? I'm Ali.","برای معرفی خود از I'm یا My name's استفاده می‌کنیم."],
+      ['l2','mcq',"A: Who is that boy?  B: _____ my friend Erfan.",["She's","He's","I'm","It's"],1,"Who is that boy? He's my friend Erfan.","برای پسر (boy) از ضمیر He's استفاده می‌کنیم."],
+      ['l2','mcq',"A: Who is that woman?  B: _____ my teacher Mrs. Bahrami.",["He's","She's","Who's","You're"],1,"Who is that woman? She's my teacher Mrs. Bahrami.","برای زن (woman) از ضمیر She's استفاده می‌کنیم."],
+      ['l2','mcq',"_____ is my classmate Parisa.",["Who","What","This","When"],2,"This is my classmate Parisa.","برای معرفی دوستان کنار خودمان از This is استفاده می‌کنیم."],
+      ['l2','mcq',"A: Nice to meet you.  B: Nice to meet you, _____.",["to","two","too","the"],2,"Nice to meet you, too.","کلمه too با دو o به معنی «هم» است."],
+      ['l3','mcq',"A: How old are you?  B: _____ 12 years old.",["I have","I'm","He's","It's"],1,"How old are you? I'm twelve years old.","برای گفتن سن خود می‌گوییم I'm 12 years old."],
+      ['l3','mcq',"A: _____ is your birthday?  B: It's in Bahman.",["Who","How","When","What"],2,"When is your birthday? It's in Bahman.","برای پرسیدن زمان تولد از When استفاده می‌کنیم."],
+      ['l3','mcq',"A: It's my birthday today.  B: _____!",["Happy birthday","Good afternoon","Thank you","How are you"],0,"Happy birthday!","برای تبریک تولد می‌گوییم Happy birthday!"]
+    ],
+    normal: [
+      ['l1','mcq',"Which greeting is 100% CORRECT?",["Good morning, Mr. Ali.","Good morning, Mrs. Azari.","Good afternoon, Miss. Moniri.","Good morning, Mrs. Kimia."],1,"Good morning, Mrs. Azari.","لقب Mrs. قبل از نام خانوادگی (Azari) می‌آید و Miss نقطه ندارد."],
+      ['l1','fill',"Type the missing word: _____ do you spell Komijani?",["how"],"How do you spell Komijani?","برای پرسیدن املای اسم همیشه می‌گوییم How do you spell...?"],
+      ['l1','mcq',"My name is Mina Karimi. 'Karimi' is my _____ name.",["first","last","new","old"],1,"Karimi is my last name.","نام خانوادگی در انگلیسی last name است."],
+      ['l2','fill',"Type the question word: _____ is that girl? — She's Parisa.",["who"],"Who is that girl? She's Parisa.","برای پرسیدن «آن دختر کیست؟» از Who استفاده می‌کنیم."],
+      ['l2','mcq',"A: Sorry, what's your _____ name again?  B: Behparvar.",["first","last","friend","classmate"],1,"Sorry, what's your last name again?","Behparvar نام خانوادگی (last name) است."],
+      ['l2','fill',"Type the missing word: Can you _____ me, please?",["help"],"Can you help me, please?","جمله صفحه ۱۲ کتاب: Can you help me, please?"],
+      ['l3','fill',"Type the preposition: It's _____ Bahman.",["in"],"It's in Bahman.","قبل از تمام ماه‌ها فقط حرف اضافه in می‌آید."],
+      ['l3','mcq',"A: How old is your brother, Iman?  B: _____ thirteen.",["I'm","She's","He's","It's"],2,"How old is your brother? He's thirteen.","برادر مذکر است، پس با He's پاسخ می‌دهیم."],
+      ['l3','fill',"Spell the number 40 in English: _____",["forty"],"forty","عدد ۴۰ (forty) حرف u ندارد!"],
+      ['l3','fill',"Type the missing word: How do you _____ this in English?",["say"],"How do you say this in English?","جمله صفحه ۱۸ کتاب: How do you say this in English?"]
+    ],
+    hard: [
+      ['l1','mcq',"Spot the WRONG sentence:",["Good morning, Mr. Ahmadi.","Good afternoon, Miss Moniri.","Good morning, Mr. Reza.","Hello, Kimia."],2,"Good morning, Mr. Ahmadi.","لقب Mr. هرگز با نام کوچک تنها (Reza) نمی‌آید!"],
+      ['l1','scr',"Unscramble this Lesson 1 question:",["What's","your","last","name?"],"What's your last name?","ترتیب صحیح: What's your last name?"],
+      ['l1','fill',"Write the contraction of 'My name is': _____",["my name's"],"My name's Ali.","شکل کوتاه My name is برابر با My name's است."],
+      ['l2','mcq',"Which sentence is 100% CORRECT?",["He's name is Erfan.","His name is Erfan.","What is that boy?","Nice to meet you, to."],1,"His name is Erfan.","قبل از اسم (name) باید صفت ملکی His بیاید نه He's!"],
+      ['l2','scr',"Unscramble this Lesson 2 sentence:",["This","is","my","English","teacher","Mr.","Kamali."],"This is my English teacher Mr. Kamali.","معرفی معلم انگلیسی در صفحه ۱۱ کتاب."],
+      ['l2','scr',"Unscramble this Lesson 2 reply:",["Nice","to","meet","you,","too."],"Nice to meet you, too.","پاسخ مودبانه با ویرگول و too در انتها."],
+      ['l3','mcq',"Which sentence about age is 100% CORRECT?",["I have 12 years old.","I'm 12 year old.","I'm 12 years old.","He have thirteen."],2,"I'm twelve years old.","برای سن از am/is/are و years (جمع) استفاده می‌کنیم."],
+      ['l3','scr',"Unscramble this Lesson 3 question:",["How","old","is","your","brother?"],"How old is your brother?","سوال سن برادر از صفحه ۱۸ کتاب."],
+      ['l3','scr',"Unscramble this Lesson 3 sentence:",["When's","your","birthday?"],"When's your birthday?","پرسش تاریخ تولد از صفحه ۱۷ کتاب."],
+      ['l3','mcq',"Nader: Thirty?  Iman: No, thirteen! Which spelling is 13?",["thirty","thirten","thirteen","therteen"],2,"No, thirteen.","املای صحیح عدد ۱۳ برابر با thirteen است."]
+    ]
+  };
+
+  let qLvl = 'easy', qFilt = 'all', qList = [], qIdx = 0, qRight = 0, qStreak = 0, qMissed = [], scrPicked = [], scrBank = [];
+  const updateBestQuiz = () => { ['easy','normal','hard'].forEach(l => { document.getElementById(`best-${l}`).textContent = `Best: ${bestQuiz[l]} / 10`; }); };
+  function startQuiz(custom) { qList = custom ? custom.slice() : QUIZ_Q[qLvl].filter(q => qFilt === 'all' || q[0] === qFilt); qIdx = 0; qRight = 0; qStreak = 0; qMissed = []; renderQuizQ(); }
+
+  function renderQuizQ() {
+    document.getElementById('quiz-streak').textContent = `🔥 ${qStreak}`;
+    if (qIdx >= qList.length) { renderQuizDone(); return; }
+    const [les, type, qTxt, data, ansOrAu, auOrFa, faMaybe] = qList[qIdx];
+    const tot = qList.length;
+    document.getElementById('quiz-counter').textContent = `${qIdx + 1} / ${tot}`;
+    document.getElementById('quiz-bar').style.width = `${((qIdx + 1) / tot) * 100}%`;
+    const audio = type === 'mcq' ? auOrFa : ansOrAu;
+    const fa = type === 'mcq' ? faMaybe : auOrFa;
+
+    let body = '';
+    if (type === 'mcq') body = `<div class="grid-2" style="margin-bottom:12px;">${data.map((o, i) => `<button type="button" class="opt-btn pq-o" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+    else if (type === 'fill') body = `<div style="display:flex;gap:8px;max-width:440px;margin-bottom:12px;"><input id="pq-in" class="input-field ltr" type="text" autocomplete="off" spellcheck="false" placeholder="Type answer..."><button type="button" id="pq-chk" class="btn btn-primary">Check ✓</button></div>`;
+    else { scrPicked = []; scrBank = shuffle(data.map((w, i) => ({ id: i, text: w }))); body = `<div id="pq-sa" class="scramble-zone"></div><div id="pq-sb" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" dir="ltr"></div><div style="display:flex;gap:8px;margin-bottom:12px;"><button type="button" id="pq-sr" class="btn btn-sm">Reset</button><button type="button" id="pq-sc" class="btn btn-emerald btn-sm">Check ✓</button></div>`; }
+
+    document.getElementById('quiz-body').innerHTML = `<div class="q-box" dir="ltr">${qIdx + 1}. ${esc(qTxt)}</div>${body}<div id="pq-fb" style="display:none;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:700;margin-bottom:12px;"></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;"><button type="button" id="pq-hear" class="btn btn-sm rtl" style="display:none;">🔊 شنیدن جمله صحیح</button><button type="button" id="pq-next" class="btn btn-primary" style="display:none;">${qIdx < tot - 1 ? 'Next →' : 'مشاهده کارنامه'}</button></div>`;
+    document.getElementById('pq-hear').addEventListener('click', function () { SpeechManager.speak(audio, false, this); });
+    document.getElementById('pq-next').addEventListener('click', () => { qIdx++; renderQuizQ(); });
+
+    const finish = (ok, rightTxt) => {
+      const pts = qLvl === 'easy' ? 10 : qLvl === 'normal' ? 15 : 20;
+      const fb = document.getElementById('pq-fb'); fb.style.display = 'block';
+      if (ok) { qRight++; qStreak++; addStars(pts); fb.style.background = 'var(--emerald-soft)'; fb.style.color = 'var(--emerald-dark)'; fb.innerHTML = `<div class="ltr">✅ Correct! (+${pts} ⭐)</div><div class="rtl" style="margin-top:4px;color:var(--text);">💡 توضیح: ${esc(fa)}</div>`; }
+      else { qStreak = 0; qMissed.push(qList[qIdx]); fb.style.background = 'var(--rose-soft)'; fb.style.color = 'var(--rose-dark)'; fb.innerHTML = `<div class="ltr">❌ Correct: <strong>${esc(rightTxt)}</strong></div><div class="rtl" style="margin-top:4px;color:var(--text);">💡 توضیح: ${esc(fa)}</div>`; }
+      document.getElementById('quiz-streak').textContent = `🔥 ${qStreak}`;
+      document.getElementById('pq-hear').style.display = 'inline-flex';
+      document.getElementById('pq-next').style.display = 'inline-flex';
+    };
+
+    if (type === 'mcq') {
+      document.querySelectorAll('#quiz-body .pq-o').forEach(b => b.addEventListener('click', () => {
+        const i = parseInt(b.getAttribute('data-i'), 10), all = document.querySelectorAll('#quiz-body .pq-o');
+        all.forEach(x => { x.disabled = true; });
+        if (i === ansOrAu) { all[i].classList.add('correct', 'glow-ok'); finish(true, data[ansOrAu]); }
+        else { all[i].classList.add('wrong', 'shake'); all[ansOrAu].classList.add('correct'); finish(false, data[ansOrAu]); }
+      }));
+    } else if (type === 'fill') {
+      const go = () => { const inp = document.getElementById('pq-in'); if (inp.disabled) return; const v = inp.value.trim().toLowerCase(); if (!v) return; inp.disabled = true; document.getElementById('pq-chk').disabled = true; finish(data.includes(v), data[0]); };
+      document.getElementById('pq-chk').addEventListener('click', go);
+      document.getElementById('pq-in').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    } else {
+      renderScr();
+      document.getElementById('pq-sr').addEventListener('click', () => { scrPicked = []; scrBank = shuffle(data.map((w, i) => ({ id: i, text: w }))); renderScr(); });
+      document.getElementById('pq-sc').addEventListener('click', () => { document.getElementById('pq-sc').disabled = true; finish(scrPicked.map(x => x.text).join(' ') === data.join(' '), data.join(' ')); });
+    }
+  }
+
+  function renderScr() {
+    const ans = document.getElementById('pq-sa'), bnk = document.getElementById('pq-sb');
+    ans.innerHTML = scrPicked.length ? scrPicked.map((w, i) => `<button type="button" class="w-chip picked" data-u="${i}">${esc(w.text)}</button>`).join('') : `<span style="font-size:12px;color:var(--text-muted);">Tap words below in order...</span>`;
+    bnk.innerHTML = scrBank.map((w, i) => `<button type="button" class="w-chip" data-p="${i}">${esc(w.text)}</button>`).join('');
+    ans.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { scrBank.push(scrPicked.splice(parseInt(b.getAttribute('data-u'), 10), 1)[0]); renderScr(); }));
+    bnk.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { scrPicked.push(scrBank.splice(parseInt(b.getAttribute('data-p'), 10), 1)[0]); renderScr(); }));
+  }
+
+  function renderQuizDone() {
+    const tot = qList.length, pct = tot ? Math.round((qRight / tot) * 100) : 0;
+    if (qFilt === 'all' && tot === 10 && qRight > bestQuiz[qLvl]) { bestQuiz[qLvl] = qRight; Store.set('p1pg_best_quiz', bestQuiz); updateBestQuiz(); }
+    if (pct >= 80) launchConfetti();
+    const pts = qLvl === 'easy' ? 10 : qLvl === 'normal' ? 15 : 20, box = document.getElementById('quiz-body');
+    box.innerHTML = `${buildReportCard({ uid:'quiz', title:'آزمون گرامر و تمرین‌های دروس ۱ تا ۳', badge:qLvl.toUpperCase(), scoreText:`${qRight} از ${tot}`, pct, starsGain:qRight * pts })}<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">${qMissed.length ? `<button type="button" class="btn btn-sm rtl" id="btn-q-miss">🔄 مرور اشتباهات (${qMissed.length})</button>` : ''}<button type="button" class="btn btn-sm rtl" id="btn-q-re">تکرار آزمون</button><button type="button" class="btn btn-primary btn-sm rtl" id="btn-q-full">📸 کارنامه کلی</button></div>`;
+    syncReportBanners(); animateRings(box);
+    const m = document.getElementById('btn-q-miss'); if (m) m.addEventListener('click', () => startQuiz(qMissed));
+    document.getElementById('btn-q-re').addEventListener('click', () => startQuiz());
+    document.getElementById('btn-q-full').addEventListener('click', openFullReport);
+  }
+
+  /* =========================================================
+     8. EVENT DELEGATION & INITIALIZATION
+  ========================================================= */
+  function wireDelegation() {
+    document.body.addEventListener('click', e => {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const a = el.getAttribute('data-action');
+      if (a === 'open-report') return openFullReport();
+      if (a === 'toggle-theme') {
+        const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', n); Store.set('p1pg_theme', n);
+        document.getElementById('theme-btn').textContent = n === 'dark' ? '☀️' : '🌙';
+        return;
+      }
+      if (a === 'switch-tab') {
+        SpeechManager.stop();
+        const t = el.getAttribute('data-tab');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`tab-${t}`).classList.add('active');
+        document.querySelectorAll('[data-action="switch-tab"]').forEach(x => x.classList.remove('active'));
+        el.classList.add('active');
+        try { scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { scrollTo(0, 0); }
+        return;
+      }
+      if (a === 'speak') return SpeechManager.speak(el.getAttribute('data-text'), false, el);
+      if (a === 'speak-slow') return SpeechManager.speak(el.getAttribute('data-text'), true, el);
+      if (a === 'toggle-box-fa') {
+        const b = el.closest('.tb-box');
+        if (b) { const h = b.classList.toggle('hide-fa'); el.textContent = h ? '👁️ نمایش ترجمه' : '👁️ مخفی کردن ترجمه'; }
+        return;
+      }
+      if (a === 'drill-opt') {
+        const les = el.getAttribute('data-les'), idx = parseInt(el.getAttribute('data-idx'), 10), val = el.getAttribute('data-val'), item = DRILLS[les][idx];
+        const blank = document.getElementById(`db-${les}-${idx}`), fb = document.getElementById(`df-${les}-${idx}`);
+        if (val === item[3]) {
+          blank.textContent = val; blank.classList.add('ok');
+          fb.style.color = 'var(--emerald-dark)'; fb.textContent = `✅ آفرین! (+5 ⭐) ${item[5]}`; fb.classList.add('show');
+          const key = `${les}-${idx}`;
+          if (!drillsDone.has(key)) { drillsDone.add(key); Store.set('p1pg_drills', [...drillsDone]); addStars(5); }
+          SpeechManager.speak(item[4], false, el);
+        } else {
+          el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 380);
+          fb.style.color = 'var(--rose-dark)'; fb.textContent = `❌ دوباره تلاش کن! ${item[5]}`; fb.classList.add('show');
+        }
+        return;
+      }
+      if (a === 'switch-lab') {
+        labMode = el.getAttribute('data-lmode');
+        document.querySelectorAll('#lab-pills .pill').forEach(x => x.classList.remove('active'));
+        el.classList.add('active'); renderLabControls();
+        return;
+      }
+      if (a === 'lab-pick') { labSt[labMode][el.getAttribute('data-lk')] = el.getAttribute('data-lv'); renderLabControls(); return; }
+      if (a === 'speak-lab' || a === 'speak-lab-slow') return SpeechManager.speak(labPlain, a === 'speak-lab-slow', el);
+      if (a === 'select-level') {
+        qLvl = el.getAttribute('data-level');
+        ['easy','normal','hard'].forEach(l => { document.getElementById(`lvl-${l}`).className = 'lvl-card' + (l === qLvl ? ` active-${l}` : ''); });
+        startQuiz();
+        return;
+      }
+      if (a === 'filter-quiz') {
+        qFilt = el.getAttribute('data-qfilter');
+        document.querySelectorAll('#quiz-filters .pill').forEach(x => x.classList.remove('active'));
+        el.classList.add('active'); startQuiz();
+      }
+    });
+
+    document.getElementById('reportModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('reportModal')) closeFullReport();
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-btn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('star-val').textContent = stars;
+    SpeechManager.init();
+    renderTextbookLessons();
+    renderStudentBar();
+    renderLabControls();
+    updateBestQuiz();
+    startQuiz();
+    wireDelegation();
+  });
+})();
+</script>
+
+<!-- prospect-sync-bar -->
+<div id="prospect-sync-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  <a href="https://aminfallah801-a11y.github.io/prospect1/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);">📚 Grade 7</a>
+  <a href="https://aminfallah801-a11y.github.io/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0D9488;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);">🏠 Hub</a>
+</div>
+<div style="text-align:center;padding:10px 12px 64px;font-size:11.5px;color:#64748B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  Prospect 1 • Practices & Grammar (L1–3) • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan
+</div>
+</body>
+</html>

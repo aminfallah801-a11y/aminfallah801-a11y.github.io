@@ -90,6 +90,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 footer{background:var(--surface);border-top:1px solid var(--border);color:var(--text-muted);text-align:center;padding:14px;font-size:12px;font-weight:600;margin-top:auto}
 footer a{color:var(--accent);font-weight:700}
 </style>
+<script src="https://aminfallah801-a11y.github.io/assets/audio-player.js"></script>
 </head>
 <body>
 <header class="topbar"><div class="top-in">
@@ -123,7 +124,7 @@ footer a{color:var(--accent);font-weight:700}
   let stars=0;try{stars=JSON.parse(localStorage.getItem(KEY+'stars')||'0');}catch(e){}
   const addS=n=>{stars+=n;document.getElementById('star-val').textContent=stars;try{localStorage.setItem(KEY+'stars',JSON.stringify(stars));}catch(e){}};
   document.getElementById('star-val').textContent=stars;
-  const speak=t=>{try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u);}}catch(e){}};
+  const speak=t=>{try{if(window.StudioAudio){window.StudioAudio.play(t);return;}if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u);}}catch(e){}};
   const confetti=()=>{const c=document.getElementById('cf');c.innerHTML='';const cols=['#2563EB','#10B981','#F59E0B','#F43F5E','#8B5CF6'];for(let i=0;i<26;i++){const d=document.createElement('div');d.className='cp';d.style.left=(Math.random()*100)+'vw';d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.4)+'s';c.appendChild(d);}setTimeout(()=>c.innerHTML='',2300);};
 
   document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{

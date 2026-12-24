@@ -1,0 +1,19 @@
+{
+  "name": "Prospect English Hub (Grades 7–9)",
+  "short_name": "Prospect EN",
+  "description": "Complete bilingual (EN/FA) interactive web apps for Iran's Prospect 1, 2, and 3 English textbooks. Made by Mohammad Amin Fallah — EFL Teacher, Ardakan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0D9488",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

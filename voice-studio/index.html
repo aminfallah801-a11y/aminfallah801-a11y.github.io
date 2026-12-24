@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Natural Voice Studio (TTS) | Mohammad Amin Fallah</title>
+<style>
+:root {
+  --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
+  --text: #0F172A; --text-muted: #475569; --border: #E2E8F0;
+  --accent: #0D9488; --accent-hover: #0F766E; --accent-soft: #F0FDFA;
+  --indigo: #4F46E5; --indigo-soft: #EEF2FF;
+  --emerald: #10B981; --emerald-soft: #ECFDF5; --emerald-dark: #059669;
+  --amber: #D97706; --amber-soft: #FFFBEB;
+  --rose: #E11D48; --rose-soft: #FFF1F2;
+  --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  --bg: #0B1120; --surface: #111827; --surface-2: #1E293B;
+  --text: #F8FAFC; --text-muted: #94A3B8; --border: #1E293B;
+  --accent: #2DD4BF; --accent-hover: #14B8A6; --accent-soft: rgba(45, 212, 191, 0.14);
+  --indigo: #818CF8; --indigo-soft: rgba(129, 140, 248, 0.15);
+  --emerald-soft: rgba(16, 185, 129, 0.16); --amber-soft: rgba(245, 158, 11, 0.16); --rose-soft: rgba(244, 63, 94, 0.16);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Tahoma, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; }
+.rtl { direction: rtl; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, select, input, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+.topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+[data-theme="dark"] .topbar { background: rgba(17,24,39,.88); }
+.top-in { max-width: 1000px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.bmark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--indigo)); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+.hpill { min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; }
+.hpill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+.wrap { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 16px 40px; flex: 1; }
+.hero { background: linear-gradient(135deg, rgba(13,148,136,.12), rgba(79,70,229,.09)); border: 1px solid var(--border); border-radius: 22px; padding: 22px; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(22px, 3.6vw, 29px); font-weight: 900; margin-bottom: 6px; }
+.hero p { color: var(--text-muted); font-size: 14px; max-width: 720px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.card-title { font-size: 17px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.badge { font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+.badge-amber { background: var(--amber-soft); color: var(--amber); }
+
+.btn { min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: all .16s var(--ease); }
+.btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-p { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+.btn-i { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+.inp, .sel, textarea { width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: 14.5px; font-weight: 600; outline: none; }
+.inp:focus, .sel:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.pbar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+.pfill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--indigo)); transition: width .2s linear; }
+.status { font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 11px; background: var(--bg); border: 1px solid var(--border); margin-top: 10px; }
+.status.ok { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); }
+.status.err { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+.samples { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.s-chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); font-size: 12.5px; font-weight: 700; }
+.s-chip:hover { border-color: var(--accent); color: var(--accent); }
+footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 14px; font-size: 12px; font-weight: 600; margin-top: auto; }
+footer a { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-in">
+  <div class="brand">
+    <div class="bmark">🎙️</div>
+    <div>
+      <div style="font-size:15px;font-weight:800;line-height:1.2;">Natural Voice Studio</div>
+      <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;">3 Free Natural TTS Engines</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:7px;">
+    <a class="hpill" href="../">🏠 Hub</a>
+    <button type="button" class="hpill" id="theme-btn">🌙</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>🎙️ Natural Text-to-Speech <span style="color:var(--accent);">Studio</span></h1>
+    <p>Choose the most natural English voice for your Prospect apps — with <strong>zero API keys</strong>. Save your preferred voice here and every Game Arcade automatically uses it. You can also generate &amp; download studio-quality <strong>.wav</strong> audio clips with <strong>Kokoro-82M AI</strong> for classroom sharing!</p>
+  </section>
+
+  <!-- ENGINE 1 & 2: SAVED PREFERENCES FOR ALL APPS -->
+  <section class="card">
+    <h2 class="card-title">⚡ Instant Natural Voices <span class="badge">Used by Game Arcades</span></h2>
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div>
+        <label style="font-size:12.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Voice Engine Mode</label>
+        <select id="pref-mode" class="sel">
+          <option value="auto">Auto (Real Human MP3 for words + Best Neural Voice)</option>
+          <option value="human">Prefer Real Human Dictionary Audio (MP3)</option>
+          <option value="neural">Browser Neural Voice Only (Offline Ready)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Best Ranked English Voice on This Device</label>
+        <select id="pref-voice" class="sel"></select>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:12px;align-items:end;">
+      <div>
+        <label style="font-size:12.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Speech Speed: <span id="rate-lbl">0.92x</span></label>
+        <input id="pref-rate" type="range" min="0.65" max="1.15" step="0.02" value="0.92" style="width:100%;">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-p" id="btn-save-prefs">💾 Save for All Apps</button>
+        <button type="button" class="btn" id="btn-test-word">👤 Test Word MP3</button>
+        <button type="button" class="btn" id="btn-test-sent">✨ Test Sentence</button>
+      </div>
+    </div>
+    <div id="pref-status" class="status rtl">نکته: مرورگر <strong>Microsoft Edge</strong> روی ویندوز و موبایل معمولاً طبیعی‌ترین صداهای آنلاین (<em>Microsoft Ava / Andrew / Aria Online Natural</em>) را به‌صورت رایگان دارد!</div>
+  </section>
+
+  <!-- ENGINE 3: KOKORO-82M IN-BROWSER AI STUDIO -->
+  <section class="card">
+    <h2 class="card-title">🤖 Kokoro-82M AI Studio <span class="badge badge-indigo">Studio Neural • Client-Side</span> <span class="badge badge-amber">~85 MB First Load</span></h2>
+    <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:12px;">Runs a real 82-million-parameter open-weight neural TTS model <strong>100% inside your browser</strong> (no server, no API key). Once downloaded, your browser caches it locally. Great for teachers who want studio-grade dialogue audio to play in class or download as <code>.wav</code> files!</p>
+
+    <div class="samples">
+      <button type="button" class="s-chip" data-sample="Nice picture! Is that your father? Yes, he is. He is thirty-eight and he is a mechanic.">P1 L4: Family</button>
+      <button type="button" class="s-chip" data-sample="Well, Isfahan is an old city in the center of Iran. It is very famous for its mosques and palaces.">P2 L5: My City</button>
+      <button type="button" class="s-chip" data-sample="Did you enjoy your weekend? Yes, it was wonderful! I attended the Fajr International Film Festival.">P3 L5: Media</button>
+    </div>
+
+    <textarea id="k-text" rows="3" placeholder="Type any English sentence or lesson dialogue...">Welcome to our English class! Let's practice listening and speaking together.</textarea>
+
+    <div class="grid-2" style="margin:12px 0;">
+      <div>
+        <label style="font-size:12.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">AI Voice Actor</label>
+        <select id="k-voice" class="sel">
+          <option value="af_heart">🇺🇸 Heart (Female — Warm & Natural)</option>
+          <option value="af_bella">🇺🇸 Bella (Female — Clear Teacher)</option>
+          <option value="af_nicole">🇺🇸 Nicole (Female — Soft)</option>
+          <option value="am_michael">🇺🇸 Michael (Male — Clear Natural)</option>
+          <option value="am_adam">🇺🇸 Adam (Male — Deep)</option>
+          <option value="bf_emma">🇬🇧 Emma (British Female)</option>
+          <option value="bm_george">🇬🇧 George (British Male)</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:end;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-i" id="k-load">⬇️ Load AI Model (~85 MB)</button>
+        <button type="button" class="btn btn-p" id="k-gen" disabled>🔊 Generate &amp; Play</button>
+        <a class="btn" id="k-dl" style="display:none;" download="prospect-audio.wav">💾 Download .wav</a>
+      </div>
+    </div>
+
+    <div class="pbar" id="k-pwrap" style="display:none;"><div class="pfill" id="k-pfill"></div></div>
+    <audio id="k-player" controls style="width:100%;margin-top:8px;display:none;"></audio>
+    <div id="k-status" class="status">Status: Ready. Click <strong>Load AI Model</strong> when you want studio-grade AI speech (uses WebGPU if available, otherwise WASM).</div>
+  </section>
+</main>
+
+<footer>Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan • <a href="../">← Back to Hub</a></footer>
+
+<script src="../assets/voice-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  const thBtn = document.getElementById('theme-btn');
+  let th = 'light'; try { th = localStorage.getItem('prospect_hub_theme') || 'light'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', th); thBtn.textContent = th === 'dark' ? '☀️' : '🌙';
+  thBtn.addEventListener('click', () => {
+    const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n); thBtn.textContent = n === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('prospect_hub_theme', n); } catch (e) {}
+  });
+
+  const modeEl = document.getElementById('pref-mode');
+  const voiceEl = document.getElementById('pref-voice');
+  const rateEl = document.getElementById('pref-rate');
+  const rateLbl = document.getElementById('rate-lbl');
+  const stEl = document.getElementById('pref-status');
+
+  const prefs = NaturalTTS.getPrefs();
+  modeEl.value = prefs.mode || 'auto';
+  rateEl.value = prefs.rate || 0.92;
+  rateLbl.textContent = Number(rateEl.value).toFixed(2) + 'x';
+  rateEl.addEventListener('input', () => { rateLbl.textContent = Number(rateEl.value).toFixed(2) + 'x'; });
+
+  function fillVoices() {
+    const list = NaturalTTS.getRankedVoices();
+    const cur = NaturalTTS.getPrefs().voiceName;
+    if (!list.length) {
+      voiceEl.innerHTML = '<option value="">Default browser voice</option>';
+      return;
+    }
+    voiceEl.innerHTML = '<option value="">★ Auto-best (' + list[0].name + ')</option>' +
+      list.map(v => '<option value="' + v.name.replace(/"/g, '&quot;') + '"' + (v.name === cur ? ' selected' : '') + '>' + v.name + ' [' + v.lang + ']</option>').join('');
+  }
+  fillVoices();
+  if ('speechSynthesis' in window && typeof speechSynthesis.onvoiceschanged !== 'undefined') {
+    const prev = speechSynthesis.onvoiceschanged;
+    speechSynthesis.onvoiceschanged = () => { if (prev) prev(); fillVoices(); };
+  }
+
+  document.getElementById('btn-save-prefs').addEventListener('click', () => {
+    NaturalTTS.savePrefs({ mode: modeEl.value, voiceName: voiceEl.value, rate: parseFloat(rateEl.value) });
+    stEl.className = 'status ok rtl';
+    stEl.textContent = '✅ تنظیمات صدا ذخیره شد! همه بازی‌ها از این صدا استفاده خواهند کرد.';
+  });
+  document.getElementById('btn-test-word').addEventListener('click', async () => {
+    stEl.className = 'status';
+    stEl.textContent = 'Playing real human dictionary audio for "hello"...';
+    const used = await NaturalTTS.speak('hello', { mode: 'human' });
+    stEl.textContent = used === 'human' ? '✅ Played real human studio MP3 from Free Dictionary API!' : 'Played using best local neural voice (dictionary MP3 unavailable).';
+  });
+  document.getElementById('btn-test-sent').addEventListener('click', () => {
+    NaturalTTS.speak('Good morning, class! Today we are practicing natural English pronunciation.', {
+      mode: 'neural', voiceName: voiceEl.value, rate: parseFloat(rateEl.value)
+    });
+    const best = NaturalTTS.pickBestVoice(voiceEl.value);
+    stEl.className = 'status ok';
+    stEl.textContent = 'Speaking with: ' + (best ? best.name + ' (' + best.lang + ')' : 'Default voice');
+  });
+
+  document.querySelectorAll('.s-chip').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('k-text').value = b.dataset.sample;
+  }));
+})();
+</script>
+
+<script type="module">
+  const loadBtn = document.getElementById('k-load');
+  const genBtn = document.getElementById('k-gen');
+  const dlLink = document.getElementById('k-dl');
+  const player = document.getElementById('k-player');
+  const pWrap = document.getElementById('k-pwrap');
+  const pFill = document.getElementById('k-pfill');
+  const st = document.getElementById('k-status');
+  let tts = null, lastUrl = null;
+
+  loadBtn.addEventListener('click', async () => {
+    loadBtn.disabled = true;
+    pWrap.style.display = 'block';
+    pFill.style.width = '5%';
+    st.className = 'status';
+    st.textContent = 'Importing kokoro-js & downloading Kokoro-82M (q8)... Please wait.';
+    try {
+      const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1/+esm');
+      const hasGpu = !!navigator.gpu;
+      tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', {
+        dtype: 'q8',
+        device: hasGpu ? 'webgpu' : 'wasm',
+        progress_callback: (info) => {
+          if (info && typeof info.progress === 'number') {
+            pFill.style.width = Math.min(100, Math.round(info.progress)) + '%';
+            st.textContent = 'Downloading ' + (info.file || 'model') + ': ' + Math.round(info.progress) + '%';
+          }
+        }
+      });
+      pFill.style.width = '100%';
+      st.className = 'status ok';
+      st.textContent = '✅ Kokoro-82M AI loaded (' + (hasGpu ? 'WebGPU' : 'WASM') + ')! Type any text and click Generate & Play.';
+      genBtn.disabled = false;
+      loadBtn.textContent = '✅ Model Ready';
+    } catch (err) {
+      console.error(err);
+      st.className = 'status err';
+      st.textContent = '❌ Could not load Kokoro-82M: ' + (err.message || err) + '. Use the Instant Natural Voices above instead.';
+      loadBtn.disabled = false;
+    }
+  });
+
+  genBtn.addEventListener('click', async () => {
+    const text = document.getElementById('k-text').value.trim();
+    if (!tts || !text) return;
+    genBtn.disabled = true;
+    st.className = 'status';
+    st.textContent = 'Synthesizing natural AI speech...';
+    try {
+      const voice = document.getElementById('k-voice').value;
+      const audio = await tts.generate(text, { voice });
+      const blob = audio.toBlob();
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(blob);
+      player.src = lastUrl;
+      player.style.display = 'block';
+      dlLink.href = lastUrl;
+      dlLink.style.display = 'inline-flex';
+      await player.play();
+      st.className = 'status ok';
+      st.textContent = '✅ Playing studio AI audio (' + voice + '). Click Download .wav to save it!';
+    } catch (err) {
+      st.className = 'status err';
+      st.textContent = '❌ Generation error: ' + (err.message || err);
+    } finally {
+      genBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prospect 2 • Grammar Review (L1–3) | تهیه کننده: محمد امین فلاح</title>
+<style>
+/* =========================================================
+   1. DESIGN TOKENS & THEME (100% OFFLINE INLINE CSS)
+========================================================= */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+
+  --l1: #0d9488;
+  --l1-soft: #f0fdfa;
+  --l2: #d97706;
+  --l2-soft: #fffbeb;
+  --l3: #7c3aed;
+  --l3-soft: #f5f3ff;
+
+  --easy: #16a34a;
+  --easy-soft: #f0fdf4;
+  --normal: #d97706;
+  --normal-soft: #fffbeb;
+  --hard: #e11d48;
+  --hard-soft: #fff1f2;
+
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #162033;
+  --surface-2: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #2a3952;
+
+  --primary: #818cf8;
+  --primary-hover: #6366f1;
+  --primary-soft: rgba(99, 102, 241, 0.16);
+
+  --l1: #2dd4bf;
+  --l1-soft: rgba(20, 184, 166, 0.15);
+  --l2: #fbbf24;
+  --l2-soft: rgba(245, 158, 11, 0.16);
+  --l3: #a78bfa;
+  --l3-soft: rgba(139, 92, 246, 0.18);
+
+  --easy: #4ade80;
+  --easy-soft: rgba(34, 197, 94, 0.15);
+  --normal: #fbbf24;
+  --normal-soft: rgba(245, 158, 11, 0.16);
+  --hard: #fb7185;
+  --hard-soft: rgba(244, 63, 94, 0.16);
+
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.2s, color 0.2s;
+}
+
+.fa {
+  font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: isolate;
+}
+.fa-inline {
+  font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+.en-inline {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-weight: 800;
+}
+
+button, select, input { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+/* =========================================================
+   2. COMPACT STICKY HEADER
+========================================================= */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 7px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #0d9488);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.brand-titles { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-title { font-size: 13.5px; font-weight: 800; }
+.brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+.credit-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--l2-soft);
+  color: var(--l2);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.header-right { display: flex; align-items: center; gap: 7px; }
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--easy-soft);
+  color: var(--easy);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  padding: 4px 11px;
+  border-radius: 999px;
+  transition: transform 0.2s;
+}
+.score-pill.pop { transform: scale(1.16); }
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.icon-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+/* =========================================================
+   3. STUDENT IDENTITY STRIP
+========================================================= */
+.student-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+}
+.student-strip-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.student-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.student-form.needs-name {
+  background: var(--l2-soft);
+  border: 1.5px dashed var(--l2);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.student-input {
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  flex: 1;
+  min-width: 165px;
+}
+.student-input:focus { border-color: var(--primary); }
+.student-saved-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  background: var(--l1-soft);
+  border: 1.5px solid rgba(13, 148, 136, 0.35);
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+/* =========================================================
+   4. 4-TAB MAIN NAVIGATION BAR
+========================================================= */
+.main-nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+
+.nav-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 9px 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 720px) { .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.nav-tab {
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+.nav-tab:hover { background: var(--primary-soft); border-color: rgba(79, 70, 229, 0.3); }
+.nav-tab.active {
+  background: linear-gradient(135deg, #4f46e5, #0d9488);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.26);
+}
+.nav-en { font-size: 13px; font-weight: 800; }
+.nav-fa { font-size: 11px; font-weight: 600; opacity: 0.9; }
+
+/* =========================================================
+   5. LAYOUT, CARDS, BUTTONS & BADGES
+========================================================= */
+.container {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 14px 36px;
+  flex: 1;
+}
+
+.tab-panel { display: none; animation: fadeIn 0.2s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.badge-l1 { background: var(--l1-soft); color: var(--l1); }
+.badge-l2 { background: var(--l2-soft); color: var(--l2); }
+.badge-l3 { background: var(--l3-soft); color: var(--l3); }
+.badge-easy { background: var(--easy-soft); color: var(--easy); }
+.badge-normal { background: var(--normal-soft); color: var(--normal); }
+.badge-hard { background: var(--hard-soft); color: var(--hard); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pill {
+  padding: 7px 12px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  transition: all 0.14s;
+}
+.pill:hover { border-color: var(--primary); color: var(--primary); }
+.pill.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+.pill.active-l1 { background: #0d9488; color: #fff; border-color: #0d9488; }
+.pill.active-l2 { background: #d97706; color: #fff; border-color: #d97706; }
+.pill.active-l3 { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.14s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: #4f46e5; color: #fff; }
+.btn-primary:hover { background: #4338ca; }
+.btn-teal { background: #0d9488; color: #fff; }
+.btn-teal:hover { background: #0f766e; }
+.btn-amber { background: #f59e0b; color: #0f172a; }
+.btn-amber:hover { background: #fbbf24; }
+.btn-soft { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); }
+.btn-soft:hover { border-color: var(--primary); background: var(--primary-soft); }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+
+.input-field {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+}
+.input-field:focus { border-color: var(--primary); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.72); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.speaking { animation: pulseRing 0.85s infinite; outline: 2px solid #f59e0b; }
+
+@keyframes shakeAnim {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+.shake { animation: shakeAnim 0.35s ease; }
+
+/* =========================================================
+   6. TAB 1: GRAMMAR GUIDE
+========================================================= */
+.fa-explain {
+  direction: rtl;
+  text-align: right;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--text);
+  background: var(--surface-2);
+  border-right: 4px solid var(--primary);
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.fa-explain.l1 { border-right-color: var(--l1); }
+.fa-explain.l2 { border-right-color: var(--l2); }
+.fa-explain.l3 { border-right-color: var(--l3); }
+
+.formula-box {
+  direction: ltr;
+  text-align: left;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  padding: 11px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.formula-box.l1 { border-left-color: var(--l1); background: var(--l1-soft); }
+.formula-box.l2 { border-left-color: var(--l2); background: var(--l2-soft); }
+.formula-box.l3 { border-left-color: var(--l3); background: var(--l3-soft); }
+
+.trap-box {
+  direction: rtl;
+  text-align: right;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  background: var(--hard-soft);
+  border: 1.5px solid rgba(225, 29, 72, 0.35);
+  border-right: 5px solid var(--hard);
+  border-radius: 13px;
+  padding: 13px 15px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.trap-title { font-weight: 900; color: var(--hard); margin-bottom: 4px; font-size: 14px; }
+
+.ex-row {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.ex-fa { font-size: 12px; color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px; }
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 8px 0 12px;
+}
+.styled-table th, .styled-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.styled-table th { background: var(--surface-2); font-weight: 800; }
+
+.mini-card {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.country-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   7. TAB 2: SENTENCE LAB
+========================================================= */
+.lab-stage {
+  background: linear-gradient(135deg, #1e1b4b, #0f766e);
+  color: #fff;
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  margin-top: 14px;
+}
+.lab-sentence { direction: ltr; font-size: 22px; font-weight: 900; line-height: 1.45; margin-bottom: 8px; }
+.tok-s { color: #93c5fd; }
+.tok-aux { color: #c4b5fd; }
+.tok-v { color: #5eead4; }
+.tok-p { color: #fde047; text-decoration: underline; }
+
+.lab-fa-trans {
+  direction: rtl;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 10px;
+}
+.lab-fa-note {
+  direction: rtl;
+  text-align: right;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  background: rgba(0, 0, 0, 0.28);
+  border-right: 4px solid #f59e0b;
+  padding: 10px 14px;
+  border-radius: 11px;
+  margin: 0 auto 14px;
+  max-width: 740px;
+  color: #f1f5f9;
+}
+
+/* =========================================================
+   8. TAB 3 & 4: PRACTICE ARENA, GAMES & REPORT CARDS
+========================================================= */
+.level-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: left;
+  transition: all 0.16s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.level-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.level-card.active-easy { border-color: var(--easy); background: var(--easy-soft); }
+.level-card.active-normal { border-color: var(--normal); background: var(--normal-soft); }
+.level-card.active-hard { border-color: var(--hard); background: var(--hard-soft); }
+
+.game-tile {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: left;
+  transition: all 0.16s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.game-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
+.game-tile.active { border-color: var(--primary); background: var(--primary-soft); }
+
+.progress-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #4f46e5, #0d9488); transition: width 0.3s ease; }
+
+.q-prompt {
+  direction: ltr;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 15px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.opt-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.14s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.correct { border-color: var(--easy); background: var(--easy-soft); color: var(--easy); }
+.opt-btn.wrong { border-color: var(--hard); background: var(--hard-soft); color: var(--hard); }
+
+.scramble-box {
+  direction: ltr;
+  min-height: 58px;
+  padding: 12px;
+  border-radius: 13px;
+  border: 2px dashed var(--primary);
+  background: var(--surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.word-chip {
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  transition: all 0.13s;
+}
+.word-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+.word-chip.picked { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+
+.err-chunk {
+  display: inline-block;
+  padding: 7px 12px;
+  margin: 4px 3px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 800;
+  transition: all 0.14s;
+}
+.err-chunk:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.err-chunk.fixed { border-color: var(--easy); background: var(--easy-soft); color: var(--easy); }
+.err-chunk.wrong-tap { border-color: var(--hard); background: var(--hard-soft); color: var(--hard); }
+
+/* Screenshot Report Card */
+.report-frame {
+  max-width: 560px;
+  margin: 0 auto 14px;
+  background: var(--surface);
+  border: 3px solid var(--primary);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  text-align: right;
+  direction: rtl;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+}
+.report-ribbon {
+  background: linear-gradient(135deg, #4f46e5, #0d9488);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.report-body { padding: 14px 16px; }
+.report-student-banner {
+  background: var(--l2-soft);
+  border: 1.5px solid rgba(217, 119, 6, 0.4);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.report-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.report-stat-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.report-stat-label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+.report-stat-val { font-size: 16px; font-weight: 900; margin-top: 2px; }
+.report-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
+
+/* Modal: display:none when closed so it NEVER blocks clicks */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+.modal-box { width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto; }
+
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.confetti-piece { position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 2px; animation: confettiFall 2.3s linear forwards; }
+@keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0.2; } }
+
+.app-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 13px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: auto;
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     COMPACT STICKY HEADER
+========================================================= -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-group">
+      <div class="brand-icon">📘</div>
+      <div class="brand-titles">
+        <div class="brand-title">Prospect 2 • Grammar Review (L1–3)</div>
+        <div class="brand-sub fa-inline">مرور گرامر زبان هشتم (درس ۱ تا ۳)</div>
+      </div>
+      <span class="credit-pill fa-inline">تهیه کننده: محمد امین فلاح</span>
+    </div>
+    <div class="header-right">
+      <button type="button" class="btn btn-amber btn-sm fa-inline" id="btn-open-report">📸 کارنامه</button>
+      <div id="score-pill" class="score-pill">⭐ <span id="score-val">0</span></div>
+      <button type="button" id="sfx-btn" class="icon-btn" title="قطع/وصل صدای افکت">🔔</button>
+      <button type="button" id="theme-btn" class="icon-btn" title="حالت شب/روز">🌙</button>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     STUDENT NAME & CLASS BAR
+========================================================= -->
+<div class="student-strip" dir="rtl">
+  <div class="student-strip-inner" id="student-strip-inner"></div>
+</div>
+
+<!-- =========================================================
+     4 MAIN CLICKABLE NAVIGATION TABS
+========================================================= -->
+<nav class="main-nav">
+  <div class="nav-grid">
+    <button type="button" class="nav-tab active" id="nav-guide" data-main-tab="guide">
+      <span class="nav-en">📘 Grammar Guide</span>
+      <span class="nav-fa fa-inline">مرور گرامر</span>
+    </button>
+    <button type="button" class="nav-tab" id="nav-lab" data-main-tab="lab">
+      <span class="nav-en">🧪 Sentence Lab</span>
+      <span class="nav-fa fa-inline">آزمایشگاه جمله‌سازی</span>
+    </button>
+    <button type="button" class="nav-tab" id="nav-practice" data-main-tab="practice">
+      <span class="nav-en">🎯 3-Level Practice</span>
+      <span class="nav-fa fa-inline">آزمون ۳ سطحی</span>
+    </button>
+    <button type="button" class="nav-tab" id="nav-games" data-main-tab="games">
+      <span class="nav-en">🎮 Mini-Games</span>
+      <span class="nav-fa fa-inline">بازی‌های گرامری</span>
+    </button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- =========================================================
+       TAB 1: GRAMMAR GUIDE
+  ========================================================= -->
+  <section id="tab-guide" class="tab-panel active">
+    <div class="pill-row" id="guide-subtabs">
+      <button type="button" class="pill active-l1" data-gsub="l1">Lesson 1: Nationalities &amp; To Be <span class="fa-inline">(ملیت‌ها و افعال To Be)</span></button>
+      <button type="button" class="pill" data-gsub="l2">Lesson 2: My Week &amp; Prepositions <span class="fa-inline">(هفته من و حروف اضافه)</span></button>
+      <button type="button" class="pill" data-gsub="l3">Lesson 3: My Abilities <span class="fa-inline">(توانایی‌ها: can و good at)</span></button>
+      <button type="button" class="pill" data-gsub="compare">⚡ Compare All 3 <span class="fa-inline">(مقایسه جامع و ۶ تله طلایی)</span></button>
+    </div>
+
+    <!-- SUB-TAB 1: LESSON 1 -->
+    <div id="gsub-l1" class="guide-sub">
+      <div class="card">
+        <h2 class="card-title">Lesson 1: My Nationality &amp; To Be <span class="badge badge-l1 fa-inline">ملیت‌ها و افعال بودن</span></h2>
+
+        <div class="fa-explain l1" dir="rtl">
+          <strong>۱. افعال To Be (<span class="en-inline">am / is / are</span>):</strong><br>
+          برای بیان اینکه اهل کدام کشور هستیم یا چه ملیتی داریم، از افعال بودن استفاده می‌کنیم. برای منفی کردن فقط <span class="en-inline">not</span> اضافه می‌کنیم و برای سوالی کردن جای فعل بودن و فاعل را عوض می‌کنیم.
+        </div>
+
+        <table class="styled-table">
+          <thead><tr><th>Subject (فاعل)</th><th>Positive (+)</th><th>Negative (-)</th><th>Question (?)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>I</strong> (من)</td><td>am ('m)</td><td>am not ('m not)</td><td>Am I ...?</td></tr>
+            <tr><td><strong>He / She / It / Sam</strong> (مفرد)</td><td>is ('s)</td><td>is not (isn't)</td><td>Is he / she ...?</td></tr>
+            <tr><td><strong>You / We / They</strong> (جمع)</td><td>are ('re)</td><td>are not (aren't)</td><td>Are you / they ...?</td></tr>
+          </tbody>
+        </table>
+
+        <div class="fa-explain l1" dir="rtl">
+          <strong>۲. قانون طلایی «کشور با <span class="en-inline">from</span>» در برابر «ملیت بدون <span class="en-inline">from</span>»:</strong><br>
+          • قبل از <strong>نام کشور</strong> حتماً حرف اضافه <span class="en-inline">from</span> می‌آوریم.<br>
+          • قبل از <strong>صفت ملیت</strong> هرگز <span class="en-inline">from</span> نمی‌آوریم!
+        </div>
+
+        <div class="formula-box l1">
+          <strong>Country:</strong> Subject + am / is / are + <u>from</u> + Country &nbsp;→&nbsp; I am <b>from Iran</b>. / She is <b>from France</b>.<br>
+          <strong>Nationality:</strong> Subject + am / is / are + Nationality (NO from) &nbsp;→&nbsp; I am <b>Iranian</b>. / She is <b>French</b>.
+        </div>
+
+        <div class="ex-row"><div>I am from Iran. = I am Iranian.<span class="ex-fa fa">من اهل ایران هستم. = من ایرانی هستم.</span></div><button type="button" class="btn btn-sm btn-soft speak-btn" data-speak="I am from Iran. I am Iranian.">🔊</button></div>
+        <div class="ex-row"><div>They are from Spain. = They are Spanish.<span class="ex-fa fa">آن‌ها اهل اسپانیا هستند. = آن‌ها اسپانیایی هستند.</span></div><button type="button" class="btn btn-sm btn-soft speak-btn" data-speak="They are from Spain. They are Spanish.">🔊</button></div>
+
+        <div class="trap-box" dir="rtl">
+          <div class="trap-title">⚠️ تله امتحانی ۱: قاطی کردن from با ملیت و مخفف در پاسخ مثبت!</div>
+          ❌ <span class="en-inline" style="text-decoration:line-through;">I am from Iranian.</span> → ✅ <span class="en-inline">I am Iranian.</span> &nbsp;|&nbsp;
+          ❌ <span class="en-inline" style="text-decoration:line-through;">Yes, I'm.</span> → ✅ <span class="en-inline">Yes, I am.</span> (پاسخ کوتاه مثبت هرگز مخفف نمی‌شود!)
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="font-size:15.5px;">۳. سوال با <span class="en-inline">Where ... from?</span> و ۱۳ کشور و ملیت کتاب</h3>
+        <div class="formula-box l1">Where + am / is / are + Subject + <b>from</b>? &nbsp;→&nbsp; Where are you from? / Where is Mark from?</div>
+        <div class="fa-explain l1" dir="rtl" style="font-size:12.5px;">
+          نام همه کشورها و ملیت‌ها در انگلیسی همیشه با <strong>حرف بزرگ (Capital Letter)</strong> شروع می‌شود. روی دکمه 🔊 بزنید و تلفظ هر کشور و ملیت را بشنوید:
+        </div>
+        <div id="countries-table-grid" class="country-grid"></div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 2: LESSON 2 -->
+    <div id="gsub-l2" class="guide-sub" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">Lesson 2: My Week &amp; Time Prepositions <span class="badge badge-l2 fa-inline">هفته من و حروف اضافه زمان</span></h2>
+
+        <div class="fa-explain l2" dir="rtl">
+          <strong>۱. تفاوت دو سوال مهم درس دوم:</strong><br>
+          • به سوال <span class="en-inline">What do you do ...?</span> (چه کار می‌کنی؟) با یک <strong>کار (فعل)</strong> پاسخ می‌دهیم.<br>
+          • به سوال <span class="en-inline">When / What days do you ...?</span> (کی / چه روزهایی؟) با یک <strong>زمان یا روز هفته</strong> پاسخ می‌دهیم.
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="ex-row"><div>What do you do in the mornings? — I go to school.<span class="ex-fa fa">صبح‌ها چه کار می‌کنی؟ — به مدرسه می‌روم.</span></div><button type="button" class="btn btn-sm btn-soft speak-btn" data-speak="What do you do in the mornings? I go to school.">🔊</button></div>
+          <div class="ex-row"><div>What days do you go to the gym? — On Sundays.<span class="ex-fa fa">چه روزهایی به باشگاه می‌روی؟ — یکشنبه‌ها.</span></div><button type="button" class="btn btn-sm btn-soft speak-btn" data-speak="What days do you go to the gym? On Sundays.">🔊</button></div>
+        </div>
+
+        <h3 class="card-title" style="font-size:15.5px;margin-top:8px;">۲. قانون طلایی حروف اضافه زمان (<span class="en-inline">in / on / at / ∅</span>)</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <span class="badge badge-l1">in (بخش‌های شبانه‌روز)</span>
+            <div style="font-weight:800;">in the morning(s) / afternoon(s) / evening(s)</div>
+            <div class="fa" style="font-size:12.5px;">وقتی فقط بخش شبانه‌روز باشد (بدون نام روز هفته)، از <span class="en-inline">in</span> استفاده می‌کنیم.</div>
+          </div>
+          <div class="mini-card">
+            <span class="badge badge-l2">on (روزها، weekdays، weekend، روز+زمان)</span>
+            <div style="font-weight:800;">on Saturdays / on weekdays / on the weekend / on Friday mornings</div>
+            <div class="fa" style="font-size:12.5px;">برای روزهای هفته، آخر هفته و ترکیب «روز + بخش شبانه‌روز» همیشه <span class="en-inline">on</span> می‌آید.</div>
+          </div>
+          <div class="mini-card">
+            <span class="badge badge-l3">at (ظهر و شب)</span>
+            <div style="font-weight:800;">at noon / at night</div>
+            <div class="fa" style="font-size:12.5px;">برای ظهر و شب از <span class="en-inline">at</span> استفاده می‌کنیم.</div>
+          </div>
+          <div class="mini-card">
+            <span class="badge badge-hard">🚫 بدون حرف اضافه (∅) قبل از every</span>
+            <div style="font-weight:800;">every weekday / every Wednesday afternoon</div>
+            <div class="fa" style="font-size:12.5px;">قبل از <span class="en-inline">every</span> هرگز <span class="en-inline">in</span> یا <span class="en-inline">on</span> نمی‌گذاریم!</div>
+          </div>
+        </div>
+
+        <div class="trap-box" dir="rtl">
+          <div class="trap-title">⚠️ تله‌های طلایی درس ۲:</div>
+          ۱. <span class="en-inline">in the mornings</span> با <span class="en-inline">in</span> است، اما <strong><span class="en-inline">on Friday mornings</span></strong> با <span class="en-inline">on</span>!<br>
+          ۲. عبارات مهم: <span class="en-inline">go to school / go to the gym / go to the library</span> (با <span class="en-inline">to</span>)، اما <strong><span class="en-inline">go shopping</span></strong> بدون <span class="en-inline">to</span>!
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 3: LESSON 3 -->
+    <div id="gsub-l3" class="guide-sub" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">Lesson 3: My Abilities <span class="badge badge-l3 fa-inline">توانایی‌ها: can و be good at</span></h2>
+
+        <div class="grid-2">
+          <div>
+            <div class="fa-explain l3" dir="rtl">
+              <strong>۱. ساختار <span class="en-inline">can / can't</span> + فعل ساده:</strong><br>
+              فعل <span class="en-inline">can</span> برای همه فاعل‌ها یکسان است و فعل بعد از آن <strong>همیشه ساده</strong> می‌آید (بدون <span class="en-inline">s</span>، بدون <span class="en-inline">ing</span> و بدون <span class="en-inline">to</span>).
+            </div>
+            <div class="formula-box l3">Subject + <b>can / can't</b> + Base Verb<br><b>Can</b> + Subject + Base Verb? → Yes, ... can. / No, ... can't.</div>
+            <div class="ex-row"><div>I can take good photos. / Can you ride a bicycle?<span class="ex-fa fa">می‌توانم عکس‌های خوبی بگیرم. / می‌توانی دوچرخه‌سواری کنی؟</span></div><button type="button" class="btn btn-sm btn-soft speak-btn" data-speak="I can take good photos. Can you ride a bicycle?">🔊</button></div>
+          </div>
+
+          <div>
+            <div class="fa-explain l3" dir="rtl">
+              <strong>۲. ساختار <span class="en-inline">be good at</span> + <span class="en-inline">V-ing</span> / اسم:</strong><br>
+              بعد از حرف اضافه <span class="en-inline">at</span> فعل حتماً باید <strong><span class="en-inline">-ing</span></strong> بگیرد و قبل از <span class="en-inline">good at</span> باید <span class="en-inline">am / is / are</span> مناسب فاعل را بیاوریم.
+            </div>
+            <div class="formula-box l3">Subject + <b>am / is / are</b> + good at + <b>Verb-ing</b><br><b>Who can</b> + Base Verb? &nbsp;|&nbsp; <b>Who is</b> good at + <b>Verb-ing</b>?</div>
+            <div class="ex-row"><div>She is good at swimming. / Who is good at drawing?<span class="ex-fa fa">او در شنا خوب است. / چه کسی در نقاشی خوب است؟</span></div><button type="button" class="btn btn-sm btn-soft speak-btn" data-speak="She is good at swimming. Who is good at drawing?">🔊</button></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="mini-card">
+            <span class="badge badge-l3">✏️ قوانین املای -ing</span>
+            <div class="fa" style="font-size:12.5px;">
+              • حذف <span class="en-inline">e</span> ساکن: <span class="en-inline">ride → riding</span>، <span class="en-inline">make → making</span>، <span class="en-inline">take → taking</span>.<br>
+              • تکرار حرف آخر (CVC): <span class="en-inline">swim → swimming</span>، <span class="en-inline">run → running</span>.
+            </div>
+          </div>
+          <div class="mini-card">
+            <span class="badge badge-l1">🧩 ترکیب‌های مهم (Collocations)</span>
+            <div class="fa" style="font-size:12.5px;">
+              <span class="en-inline">ride a bicycle</span>، <span class="en-inline">play football</span>، <span class="en-inline">do a puzzle</span>، <span class="en-inline">search the Web</span>، <span class="en-inline">take photos</span>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 4: COMPARE ALL 3 -->
+    <div id="gsub-compare" class="guide-sub" style="display:none;">
+      <div class="card" style="overflow-x:auto;">
+        <h2 class="card-title">⚡ مقایسه جامع هر ۳ درس در یک نگاه</h2>
+        <table class="styled-table">
+          <thead><tr><th>درس</th><th>موضوع</th><th>ساختار</th><th>شروع سوال</th><th>نکته کلیدی</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-l1">Lesson 1</span></td><td class="fa">ملیت‌ها</td><td>am/is/are + from + Country<br>am/is/are + Nationality</td><td>Are/Is ...?<br>Where ... from?</td><td class="fa">کشور با from، ملیت بدون from</td></tr>
+            <tr><td><span class="badge badge-l2">Lesson 2</span></td><td class="fa">هفته من</td><td>I/We + Base Verb + Time</td><td>What do you do...?<br>When/What days...?</td><td class="fa">in برای بخش روز، on برای روزها، ∅ قبل از every</td></tr>
+            <tr><td><span class="badge badge-l3">Lesson 3</span></td><td class="fa">توانایی‌ها</td><td>can/can't + Base Verb<br>am/is/are + good at + V-ing</td><td>Can ...?<br>Who can / Who is...?</td><td class="fa">بعد از can فعل ساده، بعد از good at فعل ingدار</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🚨 ۶ تله طلایی امتحانی نوبت اول (Top 6 Midterm Traps)</h3>
+        <div class="grid-3">
+          <div class="mini-card"><div>❌ <s style="color:var(--hard);">I am from Iranian.</s></div><div>✅ <strong style="color:var(--easy);">I am Iranian.</strong></div><div class="fa" style="font-size:12px;">قبل از ملیت هرگز from نمی‌آید.</div></div>
+          <div class="mini-card"><div>❌ <s style="color:var(--hard);">Yes, I'm. / Yes, he's.</s></div><div>✅ <strong style="color:var(--easy);">Yes, I am. / Yes, he is.</strong></div><div class="fa" style="font-size:12px;">پاسخ کوتاه مثبت هرگز مخفف نمی‌شود.</div></div>
+          <div class="mini-card"><div>❌ <s style="color:var(--hard);">in Friday mornings</s></div><div>✅ <strong style="color:var(--easy);">on Friday mornings</strong></div><div class="fa" style="font-size:12px;">نام روز قبل از morning حرف اضافه را on می‌کند.</div></div>
+          <div class="mini-card"><div>❌ <s style="color:var(--hard);">on every weekday</s></div><div>✅ <strong style="color:var(--easy);">every weekday</strong></div><div class="fa" style="font-size:12px;">قبل از every هیچ حرف اضافه‌ای نمی‌آید.</div></div>
+          <div class="mini-card"><div>❌ <s style="color:var(--hard);">good at swim / can swimming</s></div><div>✅ <strong style="color:var(--easy);">good at swimming / can swim</strong></div><div class="fa" style="font-size:12px;">good at + V-ing اما can + فعل ساده.</div></div>
+          <div class="mini-card"><div>❌ <s style="color:var(--hard);">go to shopping / Who are good at</s></div><div>✅ <strong style="color:var(--easy);">go shopping / Who is good at</strong></div><div class="fa" style="font-size:12px;">go shopping بدون to و Who همیشه با is مفرد.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 2: SENTENCE LAB
+  ========================================================= -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">🧪 Sentence Lab <span class="badge fa-inline">آزمایشگاه جمله‌سازی هوشمند</span></h2>
+      <p class="fa" style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">درس و اجزای جمله را انتخاب کن تا ساختار رنگ‌بندی‌شده، ترجمه فارسی و توضیح گرامری آن را به‌صورت زنده ببینی!</p>
+
+      <div class="pill-row" id="lab-lesson-pills">
+        <button type="button" class="pill active-l1" data-lab-les="l1">Lesson 1: Nationalities <span class="fa-inline">(ملیت‌ها)</span></button>
+        <button type="button" class="pill" data-lab-les="l2">Lesson 2: My Week <span class="fa-inline">(هفته من)</span></button>
+        <button type="button" class="pill" data-lab-les="l3">Lesson 3: Abilities <span class="fa-inline">(توانایی‌ها)</span></button>
+      </div>
+
+      <div id="lab-controls" class="grid-2"></div>
+
+      <div class="lab-stage">
+        <div id="lab-output" class="lab-sentence"></div>
+        <div id="lab-fa-trans" class="lab-fa-trans"></div>
+        <div id="lab-fa-note" class="lab-fa-note"></div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-amber" id="btn-lab-listen">🔊 Listen</button>
+          <button type="button" class="btn btn-soft" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);" id="btn-lab-slow">🐢 Slow</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 3: 3-LEVEL PRACTICE (45 QUESTIONS)
+  ========================================================= -->
+  <section id="tab-practice" class="tab-panel">
+    <div class="grid-3" style="margin-bottom:14px;">
+      <button type="button" id="lvl-card-easy" class="level-card active-easy" data-level="easy">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge badge-easy">🟢 Easy (+10 ⭐)</span>
+          <span id="best-easy" style="font-size:12px;font-weight:800;color:var(--easy);">Best: 0 / 15</span>
+        </div>
+        <div style="font-size:15px;font-weight:900;">Easy <span class="fa-inline" style="font-size:12.5px;">(آسان — ۱۵ سوال)</span></div>
+        <div class="fa" style="font-size:12px;color:var(--text-muted);">۱۵ سوال چهارگزینه‌ای پایه از درس‌های ۱، ۲ و ۳.</div>
+      </button>
+
+      <button type="button" id="lvl-card-normal" class="level-card" data-level="normal">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge badge-normal">🟡 Normal (+15 ⭐)</span>
+          <span id="best-normal" style="font-size:12px;font-weight:800;color:var(--normal);">Best: 0 / 15</span>
+        </div>
+        <div style="font-size:15px;font-weight:900;">Normal <span class="fa-inline" style="font-size:12.5px;">(متوسط — ۱۵ سوال)</span></div>
+        <div class="fa" style="font-size:12px;color:var(--text-muted);">ترکیب چهارگزینه‌ای و جای خالی (ملیت، حرف اضافه و V-ing).</div>
+      </button>
+
+      <button type="button" id="lvl-card-hard" class="level-card" data-level="hard">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge badge-hard">🔴 Hard (+20 ⭐)</span>
+          <span id="best-hard" style="font-size:12px;font-weight:800;color:var(--hard);">Best: 0 / 15</span>
+        </div>
+        <div style="font-size:15px;font-weight:900;">Hard <span class="fa-inline" style="font-size:12.5px;">(سخت — ۱۵ سوال)</span></div>
+        <div class="fa" style="font-size:12px;color:var(--text-muted);">سوالات تله‌دار، پیدا کردن غلط و مرتب‌سازی جمله.</div>
+      </button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div class="pill-row" id="prac-lesson-filters" style="margin-bottom:0;">
+          <button type="button" class="pill active" data-pfilter="all">All <span class="fa-inline">(همه)</span></button>
+          <button type="button" class="pill" data-pfilter="l1">L1</button>
+          <button type="button" class="pill" data-pfilter="l2">L2</button>
+          <button type="button" class="pill" data-pfilter="l3">L3</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="prac-streak" class="badge badge-l2">🔥 0</span>
+          <span id="prac-counter" style="font-size:13px;font-weight:800;color:var(--primary);">1 / 15</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div id="prac-bar" class="progress-fill" style="width:7%;"></div></div>
+      <div id="prac-body"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 4: MINI-GAMES
+  ========================================================= -->
+  <section id="tab-games" class="tab-panel">
+    <div class="grid-3" style="margin-bottom:14px;">
+      <button type="button" class="game-tile active" id="gnav-blitz" data-mgame="blitz">
+        <strong style="font-size:14.5px;">⚡ Preposition &amp; Pattern Blitz</strong>
+        <span class="fa" style="font-size:12px;color:var(--text-muted);">۱۰ دور تصادفی از ۲۰ سوال (from/∅، in/on/at/∅، can/good at)</span>
+      </button>
+      <button type="button" class="game-tile" id="gnav-trans" data-mgame="trans">
+        <strong style="font-size:14.5px;">🛠️ Word Transformer</strong>
+        <span class="fa" style="font-size:12px;color:var(--text-muted);">۱۰ دور از ۱۸ کلمه (تبدیل کشور→ملیت و فعل→V-ing)</span>
+      </button>
+      <button type="button" class="game-tile" id="gnav-hunter" data-mgame="hunter">
+        <strong style="font-size:14.5px;">🔍 Error Hunter</strong>
+        <span class="fa" style="font-size:12px;color:var(--text-muted);">۱۰ جمله با کلمات قابل کلیک برای شکار غلط‌های امتحانی</span>
+      </button>
+    </div>
+
+    <!-- Game 1: Preposition & Pattern Blitz -->
+    <div id="mg-blitz" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 class="card-title" style="margin-bottom:0;">⚡ Preposition &amp; Pattern Blitz</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="bl-streak" class="badge badge-l2">🔥 0</span>
+          <span id="bl-counter" class="badge">1 / 10</span>
+        </div>
+      </div>
+      <div id="bl-body"></div>
+    </div>
+
+    <!-- Game 2: Word Transformer -->
+    <div id="mg-trans" class="card" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 class="card-title" style="margin-bottom:0;">🛠️ Word Transformer</h2>
+        <span id="tr-counter" class="badge badge-l1">1 / 10</span>
+      </div>
+      <div id="tr-body" style="max-width:520px;margin:0 auto;text-align:center;"></div>
+    </div>
+
+    <!-- Game 3: Error Hunter -->
+    <div id="mg-hunter" class="card" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 class="card-title" style="margin-bottom:0;">🔍 Error Hunter</h2>
+        <span id="hunt-counter" class="badge badge-hard">1 / 10</span>
+      </div>
+      <p class="fa" style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">روی کلمه غلط در جمله کلیک کن تا آن را اصلاح کنی!</p>
+      <div id="hunt-body" style="text-align:center;"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-layer" class="confetti-layer"></div>
+
+<!-- =========================================================
+     FULL PROGRESS REPORT CARD MODAL
+========================================================= -->
+<div id="report-modal" class="modal-overlay">
+  <div class="modal-box" id="report-modal-content"></div>
+</div>
+
+<footer class="app-footer">
+  <span class="fa-inline" style="color:#fbbf24;">تهیه کننده: محمد امین فلاح</span> | Prospect 2 Grammar Review (Lessons 1–3)
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. SAFE STORAGE WRAPPER (IN-MEMORY FALLBACK)
+  ========================================================= */
+  const memStore = {};
+  const Store = {
+    get(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw !== null ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+      }
+    },
+    set(key, val) {
+      memStore[key] = val;
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    },
+    remove(key) {
+      delete memStore[key];
+      try { window.localStorage.removeItem(key); } catch (e) {}
+    }
+  };
+
+  /* =========================================================
+     2. SAFE AUDIO (SFX) & TTS ENGINE
+  ========================================================= */
+  const SFX = {
+    ctx: null,
+    muted: false,
+    _get() {
+      if (this.muted) return null;
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        return this.ctx;
+      } catch (e) { return null; }
+    },
+    _tone(freq, dur, type, offset, vol) {
+      try {
+        const c = this._get();
+        if (!c) return;
+        const now = c.currentTime + (offset || 0);
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol || 0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      } catch (e) {}
+    },
+    correct() { this._tone(523.25, 0.11, 'triangle', 0, 0.13); this._tone(659.25, 0.16, 'triangle', 0.08, 0.13); },
+    wrong() { this._tone(235, 0.14, 'sawtooth', 0, 0.07); this._tone(185, 0.16, 'sawtooth', 0.1, 0.07); },
+    win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this._tone(f, 0.2, 'triangle', i * 0.09, 0.13)); }
+  };
+
+  window._activeUtterances = [];
+  const SpeechManager = {
+    voice: null,
+    token: 0,
+    timers: [],
+    activeBtn: null,
+    init() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => {
+          try {
+            const list = window.speechSynthesis.getVoices() || [];
+            const en = list.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!en.length) return;
+            const prio = /(Natural|Online|Google US English|Samantha)/i;
+            this.voice = en.find(v => prio.test(v.name) && v.lang === 'en-US') || en.find(v => prio.test(v.name)) || en.find(v => v.lang === 'en-US') || en[0];
+          } catch (e) {}
+        };
+        load();
+        if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+          window.speechSynthesis.onvoiceschanged = load;
+        }
+      } catch (e) {}
+    },
+    setBtn(btn) {
+      if (this.activeBtn) this.activeBtn.classList.remove('speaking');
+      this.activeBtn = btn || null;
+      if (this.activeBtn) this.activeBtn.classList.add('speaking');
+    },
+    stop() {
+      this.token++;
+      this.timers.forEach(t => clearTimeout(t));
+      this.timers = [];
+      this.setBtn(null);
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      window._activeUtterances = [];
+    },
+    speak(text, slow, btn) {
+      try {
+        if (!('speechSynthesis' in window) || !text) return;
+        this.stop();
+        const tok = this.token;
+        this.setBtn(btn);
+        this.timers.push(setTimeout(() => {
+          if (tok !== this.token) return;
+          try {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = this.voice ? this.voice.lang : 'en-US';
+            u.rate = slow ? 0.70 : 0.94;
+            if (this.voice) u.voice = this.voice;
+            window._activeUtterances.push(u);
+            const done = () => {
+              const i = window._activeUtterances.indexOf(u);
+              if (i > -1) window._activeUtterances.splice(i, 1);
+              if (tok === this.token) this.setBtn(null);
+            };
+            u.onend = done;
+            u.onerror = done;
+            window.speechSynthesis.speak(u);
+          } catch (e) { this.setBtn(null); }
+        }, 55));
+      } catch (e) {}
+    }
+  };
+
+  /* =========================================================
+     3. GLOBAL STATE & HELPERS
+  ========================================================= */
+  let totalScore = Store.get('p2_gram_stars', 0);
+  let bestScores = Store.get('p2_gram_best', { easy: 0, normal: 0, hard: 0 });
+  let mgBestScores = Store.get('p2_gram_mg_best', { blitz: 0, trans: 0, hunter: 0 });
+  let studentName = Store.get('p2_gram_student_name', '');
+  let studentClass = Store.get('p2_gram_student_class', '');
+  let isEditingStudent = false;
+  let confirmResetState = false;
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function getPersianDateTime() {
+    try {
+      return new Date().toLocaleString('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      return new Date().toLocaleString();
+    }
+  }
+
+  function getPerformanceTitle(pct) {
+    if (pct >= 90) return 'عالی! 🏆';
+    if (pct >= 75) return 'خیلی خوب! 🌟';
+    if (pct >= 55) return 'خوب 👍';
+    return 'نیاز به تمرین بیشتر 💪';
+  }
+
+  function addScore(pts) {
+    totalScore += pts;
+    Store.set('p2_gram_stars', totalScore);
+    document.getElementById('score-val').textContent = totalScore;
+    const pill = document.getElementById('score-pill');
+    pill.classList.remove('pop');
+    void pill.offsetWidth;
+    pill.classList.add('pop');
+  }
+
+  function launchConfetti() {
+    const layer = document.getElementById('confetti-layer');
+    layer.innerHTML = '';
+    const cols = ['#4f46e5', '#0d9488', '#d97706', '#7c3aed', '#16a34a', '#e11d48'];
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.background = cols[i % cols.length];
+      p.style.animationDelay = (Math.random() * 0.5) + 's';
+      layer.appendChild(p);
+    }
+    setTimeout(() => { layer.innerHTML = ''; }, 2800);
+  }
+
+  /* =========================================================
+     4. STUDENT PROFILE & REPORT CARDS
+  ========================================================= */
+  function renderStudentStrip() {
+    const box = document.getElementById('student-strip-inner');
+    if (studentName && !isEditingStudent) {
+      box.innerHTML = `
+        <div class="student-saved-bar fa">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;font-weight:800;">
+            <span>👤 دانش‌آموز: <strong style="color:var(--l1);">${escapeHtml(studentName)}</strong></span>
+            ${studentClass ? `<span>| 🏫 کلاس: <strong>${escapeHtml(studentClass)}</strong></span>` : ''}
+          </div>
+          <button type="button" class="btn btn-soft btn-sm fa-inline" id="btn-edit-student">✏️ ویرایش</button>
+        </div>
+      `;
+      document.getElementById('btn-edit-student').addEventListener('click', () => {
+        isEditingStudent = true;
+        renderStudentStrip();
+      });
+    } else {
+      box.innerHTML = `
+        <div class="student-form fa ${!studentName ? 'needs-name' : ''}">
+          <span style="font-size:12px;font-weight:800;color:var(--l2);width:100%;">
+            📸 قبل از شروع آزمون نام و کلاس خود را وارد کنید تا روی کارنامه برای اسکرین‌شات ثبت شود.
+          </span>
+          <input id="inp-student-name" class="student-input fa" type="text" value="${escapeHtml(studentName)}" placeholder="نام و نام خانوادگی (مثلاً: علی محمدی)">
+          <input id="inp-student-class" class="student-input fa" style="max-width:180px;" type="text" value="${escapeHtml(studentClass)}" placeholder="کلاس (مثلاً: ۸۰۱)">
+          <button type="button" class="btn btn-teal btn-sm fa-inline" id="btn-save-student">✅ ثبت مشخصات</button>
+        </div>
+      `;
+      const saveFn = () => {
+        const n = document.getElementById('inp-student-name').value.trim();
+        const c = document.getElementById('inp-student-class').value.trim();
+        if (!n) return;
+        saveStudentProfile(n, c);
+      };
+      document.getElementById('btn-save-student').addEventListener('click', saveFn);
+      document.getElementById('inp-student-name').addEventListener('keydown', e => { if (e.key === 'Enter') saveFn(); });
+      document.getElementById('inp-student-class').addEventListener('keydown', e => { if (e.key === 'Enter') saveFn(); });
+    }
+    syncVisibleStudentBadges();
+  }
+
+  function saveStudentProfile(name, cls) {
+    studentName = name;
+    studentClass = cls || '';
+    isEditingStudent = false;
+    Store.set('p2_gram_student_name', studentName);
+    Store.set('p2_gram_student_class', studentClass);
+    SFX.correct();
+    renderStudentStrip();
+    if (document.getElementById('report-modal').classList.contains('open')) renderFullReportModal();
+  }
+
+  function syncVisibleStudentBadges() {
+    document.querySelectorAll('.live-student-banner').forEach(el => {
+      const uid = el.getAttribute('data-uid') || 'card';
+      if (studentName) {
+        el.innerHTML = `
+          <span>👤 نام دانش‌آموز: <strong style="color:var(--primary);">${escapeHtml(studentName)}</strong></span>
+          <span>🏫 کلاس: <strong>${studentClass ? escapeHtml(studentClass) : 'ثبت نشده'}</strong></span>
+        `;
+      } else {
+        el.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:6px;width:100%;align-items:center;">
+            <input id="qname-${uid}" class="student-input fa" style="min-width:140px;padding:6px 9px;" placeholder="نام و نام خانوادگی خود را بنویسید...">
+            <input id="qclass-${uid}" class="student-input fa" style="max-width:110px;padding:6px 9px;" placeholder="کلاس (اختیاری)">
+            <button type="button" class="btn btn-teal btn-sm fa-inline qsave-btn" data-uid="${uid}">ثبت روی کارنامه</button>
+          </div>
+        `;
+        const b = el.querySelector('.qsave-btn');
+        if (b) {
+          b.addEventListener('click', () => {
+            const nEl = document.getElementById(`qname-${uid}`);
+            const cEl = document.getElementById(`qclass-${uid}`);
+            if (nEl && nEl.value.trim()) saveStudentProfile(nEl.value.trim(), cEl ? cEl.value.trim() : '');
+          });
+        }
+      }
+    });
+  }
+
+  function buildReportCardHtml({ uid, title, badgeText, scoreVal, totalVal, starsEarned }) {
+    const pct = totalVal > 0 ? Math.round((scoreVal / totalVal) * 100) : 0;
+    const perf = getPerformanceTitle(pct);
+    const dt = getPersianDateTime();
+    return `
+      <div class="report-frame">
+        <div class="report-ribbon">
+          <div>
+            <div style="font-size:11px;opacity:0.9;">کارنامه آزمون — آماده اسکرین‌شات 📸</div>
+            <div style="font-size:14.5px;font-weight:900;">Prospect 2 • Grammar Review (Lessons 1–3)</div>
+          </div>
+          <span style="font-size:11.5px;font-weight:800;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;">تهیه کننده: محمد امین فلاح</span>
+        </div>
+        <div class="report-body">
+          <div class="report-student-banner live-student-banner" data-uid="${uid}"></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
+            <strong style="font-size:14px;">${title}</strong>
+            <span class="badge">${badgeText}</span>
+          </div>
+          <div class="report-stats-grid">
+            <div class="report-stat-box"><div class="report-stat-label">نمره کسب‌شده</div><div class="report-stat-val" style="color:var(--primary);">${scoreVal} از ${totalVal}</div></div>
+            <div class="report-stat-box"><div class="report-stat-label">درصد پاسخ صحیح</div><div class="report-stat-val" style="color:var(--easy);">${pct}%</div></div>
+            <div class="report-stat-box"><div class="report-stat-label">ارزیابی عملکرد</div><div class="report-stat-val">${perf}</div></div>
+            <div class="report-stat-box"><div class="report-stat-label">ستاره کسب‌شده</div><div class="report-stat-val" style="color:var(--l2);">+${starsEarned} ⭐</div></div>
+          </div>
+          <div class="report-footer-meta">
+            <span>🗓️ تاریخ و ساعت: ${dt}</span>
+            <span>⭐ مجموع ستاره‌ها: ${totalScore}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function openFullReportModal() {
+    confirmResetState = false;
+    renderFullReportModal();
+    document.getElementById('report-modal').classList.add('open');
+  }
+
+  function closeFullReportModal() {
+    document.getElementById('report-modal').classList.remove('open');
+  }
+
+  function renderFullReportModal() {
+    const dt = getPersianDateTime();
+    const row = (label, val, max, color) => {
+      const pct = Math.round((val / max) * 100);
+      return `
+        <div style="margin-bottom:9px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:3px;">
+            <span>${label}</span>
+            <span style="color:${val > 0 ? color : 'var(--text-muted)'};">${val > 0 ? `${val} / ${max} (${pct}%)` : 'انجام نشده'}</span>
+          </div>
+          <div class="progress-track" style="height:8px;margin-bottom:0;"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div>
+        </div>
+      `;
+    };
+    const sum = bestScores.easy + bestScores.normal + bestScores.hard + mgBestScores.blitz + mgBestScores.trans + mgBestScores.hunter;
+    const avgPct = Math.round((sum / 75) * 100);
+
+    document.getElementById('report-modal-content').innerHTML = `
+      <div class="report-frame" style="margin-bottom:12px;">
+        <div class="report-ribbon">
+          <div>
+            <div style="font-size:11px;opacity:0.9;">کارنامه کلی — آماده اسکرین‌شات 📸</div>
+            <div style="font-size:14.5px;font-weight:900;">کارنامه جامع مرور گرامر زبان هشتم (درس ۱ تا ۳)</div>
+          </div>
+          <span style="font-size:11.5px;font-weight:800;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;">تهیه کننده: محمد امین فلاح</span>
+        </div>
+        <div class="report-body">
+          <div class="report-student-banner live-student-banner" data-uid="fullmodal"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--primary-soft);padding:8px 12px;border-radius:11px;margin-bottom:12px;font-size:13px;font-weight:900;">
+            <span>⭐ مجموع ستاره‌ها: <span style="color:var(--l2);">${totalScore}</span></span>
+            <span>📊 پیشرفت کل: <span style="color:var(--primary);">${avgPct}%</span></span>
+          </div>
+          <div style="font-size:13px;font-weight:900;margin-bottom:6px;color:var(--primary);">🎯 بهترین نتایج آزمون ۳ سطحی:</div>
+          ${row('🟢 سطح آسان (Easy)', bestScores.easy, 15, 'var(--easy)')}
+          ${row('🟡 سطح متوسط (Normal)', bestScores.normal, 15, 'var(--normal)')}
+          ${row('🔴 سطح سخت (Hard)', bestScores.hard, 15, 'var(--hard)')}
+          <div style="font-size:13px;font-weight:900;margin:12px 0 6px;color:var(--l1);">🎮 بهترین نتایج بازی‌های گرامری:</div>
+          <div class="report-stats-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <div class="report-stat-box"><div class="report-stat-label">⚡ تله‌گیر ساختار</div><div class="report-stat-val" style="font-size:14px;">${mgBestScores.blitz > 0 ? `${mgBestScores.blitz} / 10` : '—'}</div></div>
+            <div class="report-stat-box"><div class="report-stat-label">🛠️ تبدیل کلمات</div><div class="report-stat-val" style="font-size:14px;">${mgBestScores.trans > 0 ? `${mgBestScores.trans} / 10` : '—'}</div></div>
+            <div class="report-stat-box"><div class="report-stat-label">🔍 شکارچی غلط</div><div class="report-stat-val" style="font-size:14px;">${mgBestScores.hunter > 0 ? `${mgBestScores.hunter} / 10` : '—'}</div></div>
+          </div>
+          <div class="report-footer-meta"><span>🗓️ تاریخ و ساعت: ${dt}</span><span>Prospect 2 • Lessons 1–3</span></div>
+        </div>
+      </div>
+      <div class="fa" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-close-modal">✖ بستن</button>
+        ${confirmResetState
+          ? `<button type="button" class="btn btn-amber btn-sm" id="btn-confirm-reset">⚠️ مطمئنم، پاک کن!</button><button type="button" class="btn btn-soft btn-sm" id="btn-cancel-reset">انصراف</button>`
+          : `<button type="button" class="btn btn-soft btn-sm" id="btn-ask-reset">🗑️ پاک کردن نتایج</button>`}
+      </div>
+    `;
+    syncVisibleStudentBadges();
+    document.getElementById('btn-close-modal').addEventListener('click', closeFullReportModal);
+    const askBtn = document.getElementById('btn-ask-reset');
+    if (askBtn) askBtn.addEventListener('click', () => { confirmResetState = true; renderFullReportModal(); });
+    const cnfBtn = document.getElementById('btn-confirm-reset');
+    if (cnfBtn) cnfBtn.addEventListener('click', () => {
+      totalScore = 0;
+      bestScores = { easy: 0, normal: 0, hard: 0 };
+      mgBestScores = { blitz: 0, trans: 0, hunter: 0 };
+      Store.set('p2_gram_stars', 0);
+      Store.set('p2_gram_best', bestScores);
+      Store.set('p2_gram_mg_best', mgBestScores);
+      document.getElementById('score-val').textContent = '0';
+      updateBestBadges();
+      confirmResetState = false;
+      renderFullReportModal();
+    });
+    const canBtn = document.getElementById('btn-cancel-reset');
+    if (canBtn) canBtn.addEventListener('click', () => { confirmResetState = false; renderFullReportModal(); });
+  }
+
+  /* =========================================================
+     5. GRAMMAR GUIDE DATA (13 COUNTRIES)
+  ========================================================= */
+  const COUNTRIES_LIST = [
+    ['Iran','Iranian','ایران / ایرانی'], ['France','French','فرانسه / فرانسوی'],
+    ['England','British','انگلیس / بریتانیایی'], ['China','Chinese','چین / چینی'],
+    ['Spain','Spanish','اسپانیا / اسپانیایی'], ['Brazil','Brazilian','برزیل / برزیلی'],
+    ['Italy','Italian','ایتالیا / ایتالیایی'], ['Iraq','Iraqi','عراق / عراقی'],
+    ['India','Indian','هند / هندی'], ['Egypt','Egyptian','مصر / مصری'],
+    ['Japan','Japanese','ژاپن / ژاپنی'], ['Indonesia','Indonesian','اندونزی / اندونزیایی'],
+    ['Australia','Australian','استرالیا / استرالیایی']
+  ];
+
+  function renderCountriesTable() {
+    const grid = document.getElementById('countries-table-grid');
+    grid.innerHTML = COUNTRIES_LIST.map((c, idx) => `
+      <div class="country-item">
+        <div><div>${c[0]} → <span style="color:var(--l1);">${c[1]}</span></div><div class="fa" style="font-size:11px;color:var(--text-muted);">${c[2]}</div></div>
+        <button type="button" class="btn btn-sm btn-soft country-speak-btn" data-cidx="${idx}">🔊</button>
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================
+     6. TAB 2: SENTENCE LAB
+  ========================================================= */
+  let labLesson = 'l1', labPlainText = '';
+
+  const L2_ACTS = [
+    { base:'go to school', fa:'به مدرسه می‌روم/می‌رویم', note:'برای مدرسه از go to school استفاده می‌کنیم.' },
+    { base:'play sports', fa:'ورزش می‌کنم/می‌کنیم', note:'فعل play sports به معنی ورزش کردن است.' },
+    { base:'study {poss} lessons', fa:'درس‌هایم/درس‌هایمان را می‌خوانم', note:'صفت ملکی با فاعل هماهنگ می‌شود (my / our / your).' },
+    { base:'watch TV', fa:'تلویزیون تماشا می‌کنم/می‌کنیم', note:'برای تماشای تلویزیون از watch TV استفاده می‌کنیم.' },
+    { base:'visit {poss} relatives', fa:'به دیدن اقوامم/اقواممان می‌روم', note:'visit relatives به معنی دید و بازدید از اقوام است.' },
+    { base:'go to the gym', fa:'به باشگاه می‌روم/می‌رویم', note:'برای باشگاه از go to the gym استفاده می‌کنیم.' },
+    { base:'go shopping', fa:'به خرید می‌روم/می‌رویم', note:'تله مهم: go shopping هرگز حرف اضافه to ندارد!' },
+    { base:'go to the library', fa:'به کتابخانه می‌روم/می‌رویم', note:'برای کتابخانه از go to the library استفاده می‌کنیم.' }
+  ];
+
+  const L2_TIMES = [
+    { en:'in the mornings', fa:'صبح‌ها', note:'چون نام روز هفته قبل از mornings نیامده، از حرف اضافه in استفاده شد.' },
+    { en:'in the afternoons', fa:'بعدازظهرها', note:'برای بخش‌های شبانه‌روز (بدون نام روز) از in استفاده می‌کنیم.' },
+    { en:'on Friday mornings', fa:'جمعه‌ها صبح', note:'تله طلایی: چون نام روز (Friday) قبل از mornings آمده، حرف اضافه on شد!' },
+    { en:'on weekdays', fa:'در روزهای کاری هفته', note:'برای weekdays همیشه از حرف اضافه on استفاده می‌کنیم.' },
+    { en:'on the weekend', fa:'در آخر هفته', note:'برای عبارت the weekend از حرف اضافه on استفاده می‌شود.' },
+    { en:'every weekday', fa:'هر روز کاری هفته', note:'تله مهم: قبل از کلمه every هرگز حرف اضافه on یا in نمی‌گذاریم!' }
+  ];
+
+  const L3_ABS = [
+    { base:'draw', ing:'drawing', fa:'نقاشی کشیدن', ingNote:'فعل draw به صورت معمولی +ing می‌گیرد (drawing).' },
+    { base:'swim', ing:'swimming', fa:'شنا کردن', ingNote:'فعل تک‌سیلابی swim الگوی CVC دارد، پس حرف m تکرار می‌شود (swimming)!' },
+    { base:'ride a bicycle', ing:'riding a bicycle', fa:'دوچرخه‌سواری کردن', ingNote:'حرف e ساکن آخر ride حذف شده و ing اضافه شده است (riding)!' },
+    { base:'make a cake', ing:'making a cake', fa:'کیک درست کردن', ingNote:'حرف e ساکن آخر make حذف شده و ing اضافه شده است (making)!' },
+    { base:'take photos', ing:'taking photos', fa:'عکس گرفتن', ingNote:'حرف e ساکن آخر take حذف شده و ing اضافه شده است (taking)!' },
+    { base:'play football', ing:'playing football', fa:'فوتبال بازی کردن', ingNote:'فعل play به y ختم شده و بدون تغییر ing می‌گیرد (playing).' },
+    { base:'search the Web', ing:'searching the Web', fa:'جستجو در اینترنت', ingNote:'فعل search به صورت معمولی ing می‌گیرد (searching).' },
+    { base:'do a puzzle', ing:'doing a puzzle', fa:'حل کردن پازل', ingNote:'برای پازل از فعل do استفاده می‌کنیم (doing a puzzle).' }
+  ];
+
+  function renderLabControls() {
+    const box = document.getElementById('lab-controls');
+    if (labLesson === 'l1') {
+      box.innerHTML = `
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">1. Subject (فاعل)</label>
+          <select id="l1-subj" class="input-field lab-sel"><option value="I">I (من)</option><option value="You">You (تو/شما)</option><option value="He" selected>He (او)</option><option value="She">She (او)</option><option value="We">We (ما)</option><option value="They">They (آن‌ها)</option></select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">2. Structure (ساختار)</label>
+          <select id="l1-struct" class="input-field lab-sel"><option value="country">from + Country (با from)</option><option value="nat">Nationality (بدون from)</option></select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">3. Country / Nationality</label>
+          <select id="l1-country" class="input-field lab-sel">${COUNTRIES_LIST.map((c, i) => `<option value="${i}">${c[0]} / ${c[1]} (${c[2]})</option>`).join('')}</select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">4. Form (نوع جمله)</label>
+          <select id="l1-form" class="input-field lab-sel"><option value="pos">Affirmative (مثبت ✅)</option><option value="neg">Negative (منفی ❌)</option><option value="yn">Question (سوالی ❓)</option><option value="wh">Where ... from? (🔍)</option></select></div>
+      `;
+    } else if (labLesson === 'l2') {
+      box.innerHTML = `
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">1. Subject (فاعل)</label>
+          <select id="l2-subj" class="input-field lab-sel"><option value="I" selected>I (من)</option><option value="We">We (ما)</option><option value="You">You (تو/شما)</option></select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">2. Activity (فعالیت)</label>
+          <select id="l2-act" class="input-field lab-sel">${L2_ACTS.map((a, i) => `<option value="${i}">${a.base.replace('{poss}','my')} (${a.fa})</option>`).join('')}</select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">3. Time Expression (عبارت زمانی)</label>
+          <select id="l2-time" class="input-field lab-sel">${L2_TIMES.map((t, i) => `<option value="${i}">${t.en} (${t.fa})</option>`).join('')}</select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">4. Form (نوع جمله)</label>
+          <select id="l2-form" class="input-field lab-sel"><option value="pos">Affirmative (خبری ✅)</option><option value="what">What do you do...? (🔍)</option><option value="when">What days do you...? (📅)</option></select></div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">1. Subject (فاعل)</label>
+          <select id="l3-subj" class="input-field lab-sel"><option value="I">I (من)</option><option value="You">You (تو/شما)</option><option value="He" selected>He (او)</option><option value="She">She (او)</option><option value="We">We (ما)</option><option value="They">They (آن‌ها)</option></select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">2. Structure (ساختار)</label>
+          <select id="l3-struct" class="input-field lab-sel"><option value="can">can + فعل ساده</option><option value="good">be good at + V-ing</option></select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">3. Ability (توانایی)</label>
+          <select id="l3-ab" class="input-field lab-sel">${L3_ABS.map((a, i) => `<option value="${i}">${a.base} / ${a.ing} (${a.fa})</option>`).join('')}</select></div>
+        <div><label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">4. Form (نوع جمله)</label>
+          <select id="l3-form" class="input-field lab-sel"><option value="pos">Affirmative (مثبت ✅)</option><option value="neg">Negative (منفی ❌)</option><option value="yn">Question (سوالی ❓)</option><option value="wh">Who ...? (🔍)</option></select></div>
+      `;
+    }
+    box.querySelectorAll('.lab-sel').forEach(s => s.addEventListener('change', updateLab));
+    updateLab();
+  }
+
+  function updateLab() {
+    const beMap = {
+      I:{ be:'am', beN:'am not', qS:'I', faS:'من', faP:'هستم', faN:'نیستم' },
+      You:{ be:'are', beN:"aren't", qS:'you', faS:'تو/شما', faP:'هستی', faN:'نیستی' },
+      He:{ be:'is', beN:"isn't", qS:'he', faS:'او', faP:'است', faN:'نیست' },
+      She:{ be:'is', beN:"isn't", qS:'she', faS:'او', faP:'است', faN:'نیست' },
+      We:{ be:'are', beN:"aren't", qS:'we', faS:'ما', faP:'هستیم', faN:'نیستیم' },
+      They:{ be:'are', beN:"aren't", qS:'they', faS:'آن‌ها', faP:'هستند', faN:'نیستند' }
+    };
+    let html = '', plain = '', trans = '', note = '';
+
+    if (labLesson === 'l1') {
+      const subj = document.getElementById('l1-subj').value;
+      const struct = document.getElementById('l1-struct').value;
+      const [country, nat, faPair] = COUNTRIES_LIST[parseInt(document.getElementById('l1-country').value, 10) || 0];
+      const [faC, faN] = faPair.split(' / ');
+      const form = document.getElementById('l1-form').value;
+      const m = beMap[subj];
+      const capBe = m.be.charAt(0).toUpperCase() + m.be.slice(1);
+      if (form === 'wh') {
+        html = `<span class="tok-p">Where</span> <span class="tok-aux">${m.be}</span> <span class="tok-s">${m.qS}</span> <span class="tok-p">from</span>?`;
+        plain = `Where ${m.be} ${m.qS} from?`;
+        trans = `${m.faS} اهل کجا ${m.faP}؟`;
+        note = `در سوال Where ... from? کلمه from همیشه در انتهای سوال قرار می‌گیرد.`;
+      } else if (struct === 'country') {
+        if (form === 'pos') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">${m.be}</span> <span class="tok-p">from</span> <span class="tok-v">${country}</span>.`; plain = `${subj} ${m.be} from ${country}.`; trans = `${m.faS} اهل ${faC} ${m.faP}.`; note = `قبل از نام کشور (${country}) حتماً حرف اضافه from می‌آید.`; }
+        else if (form === 'neg') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">${m.beN}</span> <span class="tok-p">from</span> <span class="tok-v">${country}</span>.`; plain = `${subj} ${m.beN} from ${country}.`; trans = `${m.faS} اهل ${faC} ${m.faN}.`; note = `برای منفی کردن، not به فعل بودن اضافه شد (${m.beN}).`; }
+        else { html = `<span class="tok-aux">${capBe}</span> <span class="tok-s">${m.qS}</span> <span class="tok-p">from</span> <span class="tok-v">${country}</span>?`; plain = `${capBe} ${m.qS} from ${country}?`; trans = `آیا ${m.faS} اهل ${faC} ${m.faP}؟`; note = `فعل ${capBe} به ابتدای سوال آمد. پاسخ کوتاه مثبت هرگز مخفف نمی‌شود!`; }
+      } else {
+        if (form === 'pos') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">${m.be}</span> <span class="tok-v">${nat}</span>.`; plain = `${subj} ${m.be} ${nat}.`; trans = `${m.faS} ${faN} ${m.faP}.`; note = `چون از ملیت (${nat}) استفاده کردیم، دیگر from نیاوردیم!`; }
+        else if (form === 'neg') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">${m.beN}</span> <span class="tok-v">${nat}</span>.`; plain = `${subj} ${m.beN} ${nat}.`; trans = `${m.faS} ${faN} ${m.faN}.`; note = `در جمله منفی با ملیت (${nat}) نیازی به from نیست.`; }
+        else { html = `<span class="tok-aux">${capBe}</span> <span class="tok-s">${m.qS}</span> <span class="tok-v">${nat}</span>?`; plain = `${capBe} ${m.qS} ${nat}?`; trans = `آیا ${m.faS} ${faN} ${m.faP}؟`; note = `سوال بله/خیر با ملیت (${nat}) بدون from ساخته می‌شود.`; }
+      }
+    } else if (labLesson === 'l2') {
+      const subj = document.getElementById('l2-subj').value;
+      const act = L2_ACTS[parseInt(document.getElementById('l2-act').value, 10) || 0];
+      const time = L2_TIMES[parseInt(document.getElementById('l2-time').value, 10) || 0];
+      const form = document.getElementById('l2-form').value;
+      const poss = subj === 'I' ? 'my' : subj === 'We' ? 'our' : 'your';
+      const actText = act.base.replace('{poss}', poss);
+      const actQ = act.base.replace('{poss}', 'your');
+      if (form === 'pos') { html = `<span class="tok-s">${subj}</span> <span class="tok-v">${actText}</span> <span class="tok-p">${time.en}</span>.`; plain = `${subj} ${actText} ${time.en}.`; trans = `${subj==='I'?'من':subj==='We'?'ما':'تو/شما'} ${time.fa} ${act.fa}.`; note = `${act.note} ${time.note}`; }
+      else if (form === 'what') { html = `<span class="tok-p">What</span> <span class="tok-aux">do</span> <span class="tok-s">you</span> <span class="tok-v">do</span> <span class="tok-p">${time.en}</span>?`; plain = `What do you do ${time.en}?`; trans = `${time.fa} چه کار می‌کنی؟`; note = `سوال What do you do درباره نوع کار می‌پرسد. ${time.note}`; }
+      else { html = `<span class="tok-p">What days</span> <span class="tok-aux">do</span> <span class="tok-s">you</span> <span class="tok-v">${actQ}</span>?`; plain = `What days do you ${actQ}?`; trans = `چه روزهایی «${act.fa}»؟`; note = `سوال What days درباره روز و زمان انجام کار می‌پرسد.`; }
+    } else {
+      const subj = document.getElementById('l3-subj').value;
+      const struct = document.getElementById('l3-struct').value;
+      const ab = L3_ABS[parseInt(document.getElementById('l3-ab').value, 10) || 0];
+      const form = document.getElementById('l3-form').value;
+      const m = beMap[subj];
+      const capBe = m.be.charAt(0).toUpperCase() + m.be.slice(1);
+      if (struct === 'can') {
+        if (form === 'pos') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">can</span> <span class="tok-v">${ab.base}</span>.`; plain = `${subj} can ${ab.base}.`; trans = `${m.faS} می‌توانم/می‌تواند «${ab.fa}».`; note = `بعد از can فعل همیشه ساده (${ab.base}) می‌آید!`; }
+        else if (form === 'neg') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">can't</span> <span class="tok-v">${ab.base}</span>.`; plain = `${subj} can't ${ab.base}.`; trans = `${m.faS} نمی‌توانم/نمی‌تواند «${ab.fa}».`; note = `بعد از can't نیز فعل ساده (${ab.base}) می‌آید.`; }
+        else if (form === 'yn') { html = `<span class="tok-aux">Can</span> <span class="tok-s">${m.qS}</span> <span class="tok-v">${ab.base}</span>?`; plain = `Can ${m.qS} ${ab.base}?`; trans = `آیا ${m.faS} می‌توانی/می‌تواند «${ab.fa}»؟`; note = `برای سوالی کردن، Can به ابتدای جمله می‌آید.`; }
+        else { html = `<span class="tok-p">Who</span> <span class="tok-aux">can</span> <span class="tok-v">${ab.base}</span>?`; plain = `Who can ${ab.base}?`; trans = `چه کسی می‌تواند «${ab.fa}»؟`; note = `سوال Who can + فعل ساده درباره شخص توانمند می‌پرسد.`; }
+      } else {
+        if (form === 'pos') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">${m.be}</span> <span class="tok-p">good at</span> <span class="tok-v">${ab.ing}</span>.`; plain = `${subj} ${m.be} good at ${ab.ing}.`; trans = `${m.faS} در «${ab.fa}» خوب ${m.faP}.`; note = `بعد از good at فعل حتماً ing می‌گیرد! ${ab.ingNote}`; }
+        else if (form === 'neg') { html = `<span class="tok-s">${subj}</span> <span class="tok-aux">${m.beN}</span> <span class="tok-p">good at</span> <span class="tok-v">${ab.ing}</span>.`; plain = `${subj} ${m.beN} good at ${ab.ing}.`; trans = `${m.faS} در «${ab.fa}» خوب ${m.faN}.`; note = `فعل بودن منفی شد (${m.beN}) و بعد از good at فعل ingدار آمد.`; }
+        else if (form === 'yn') { html = `<span class="tok-aux">${capBe}</span> <span class="tok-s">${m.qS}</span> <span class="tok-p">good at</span> <span class="tok-v">${ab.ing}</span>?`; plain = `${capBe} ${m.qS} good at ${ab.ing}?`; trans = `آیا ${m.faS} در «${ab.fa}» خوب ${m.faP}؟`; note = `فعل ${capBe} اول سوال آمد و بعد از good at فعل ingدار (${ab.ing}) قرار گرفت.`; }
+        else { html = `<span class="tok-p">Who</span> <span class="tok-aux">is</span> <span class="tok-p">good at</span> <span class="tok-v">${ab.ing}</span>?`; plain = `Who is good at ${ab.ing}?`; trans = `چه کسی در «${ab.fa}» خوب است؟`; note = `بعد از Who در ساختار good at همیشه فعل مفرد is می‌آید!`; }
+      }
+    }
+
+    labPlainText = plain;
+    document.getElementById('lab-output').innerHTML = html;
+    document.getElementById('lab-fa-trans').textContent = trans;
+    document.getElementById('lab-fa-note').textContent = '💡 توضیح گرامری این جمله: ' + note;
+  }
+
+  /* =========================================================
+     7. TAB 3: 3-LEVEL PRACTICE (45 QUESTIONS)
+  ========================================================= */
+  const QUESTIONS = {
+    easy: [
+      { id:'e1', l:'l1', type:'mcq', q:"I _____ from Iran.", opts:["am","is","are","be"], ans:0, audio:"I am from Iran.", en:"I → am.", fa:"برای فاعل I همیشه از فعل بودن am استفاده می‌کنیم." },
+      { id:'e2', l:'l1', type:'mcq', q:"Are you from France? — Yes, I _____.", opts:["am","is","are","'m"], ans:0, audio:"Are you from France? Yes, I am.", en:"No contractions in positive short answers.", fa:"در پاسخ کوتاه مثبت هرگز مخفف نمی‌کنیم: Yes, I am." },
+      { id:'e3', l:'l1', type:'mcq', q:"She is from China. She is _____.", opts:["China","Chinese","French","Spanish"], ans:1, audio:"She is from China. She is Chinese.", en:"China → Chinese.", fa:"ملیت کشور چین، Chinese است و بدون from می‌آید." },
+      { id:'e4', l:'l1', type:'mcq', q:"_____ are you from? — I'm from Brazil.", opts:["What","When","Where","Who"], ans:2, audio:"Where are you from? I am from Brazil.", en:"Ask origin with Where.", fa:"برای پرسیدن اینکه کسی اهل کجاست از Where استفاده می‌کنیم." },
+      { id:'e5', l:'l1', type:'mcq', q:"Is he from England? — No, he _____.", opts:["isn't","aren't","am not","is"], ans:0, audio:"Is he from England? No, he isn't.", en:"Is he...? → No, he isn't.", fa:"پاسخ کوتاه منفی سوال Is he...? برابر با No, he isn't است." },
+      { id:'e6', l:'l2', type:'mcq', q:"I go to school _____ the mornings.", opts:["on","in","at","to"], ans:1, audio:"I go to school in the mornings.", en:"in the mornings.", fa:"برای بخش‌های شبانه‌روز (بدون نام روز) از in استفاده می‌کنیم." },
+      { id:'e7', l:'l2', type:'mcq', q:"We play sports _____ Tuesdays.", opts:["in","on","at","from"], ans:1, audio:"We play sports on Tuesdays.", en:"on + days of the week.", fa:"قبل از روزهای هفته همیشه حرف اضافه on می‌آید." },
+      { id:'e8', l:'l2', type:'mcq', q:"_____ do you do in the evenings? — I watch TV.", opts:["Where","When","What","Who"], ans:2, audio:"What do you do in the evenings? I watch TV.", en:"Ask activity with What.", fa:"چون در جواب یک کار (watch TV) آمده، سوال با What پرسیده می‌شود." },
+      { id:'e9', l:'l2', type:'mcq', q:"_____ do you study English? — On Mondays.", opts:["When","What","Where","Who"], ans:0, audio:"When do you study English? On Mondays.", en:"Ask time with When.", fa:"چون در جواب زمان آمده، سوال با When پرسیده می‌شود." },
+      { id:'e10', l:'l2', type:'mcq', q:"I visit my relatives _____ the weekend.", opts:["in","on","from","to"], ans:1, audio:"I visit my relatives on the weekend.", en:"on the weekend.", fa:"در کتاب درسی برای the weekend از حرف اضافه on استفاده می‌شود." },
+      { id:'e11', l:'l3', type:'mcq', q:"Can you _____ a bicycle?", opts:["riding","ride","rides","to ride"], ans:1, audio:"Can you ride a bicycle?", en:"can + base verb.", fa:"بعد از فعل کمکی Can، فعل اصلی به شکل ساده (ride) می‌آید." },
+      { id:'e12', l:'l3', type:'mcq', q:"Are you good at _____?", opts:["draw","drawing","draws","to draw"], ans:1, audio:"Are you good at drawing?", en:"good at + V-ing.", fa:"بعد از good at، فعل حتماً ing می‌گیرد (drawing)." },
+      { id:'e13', l:'l3', type:'mcq', q:"Can she cook? — Yes, she _____.", opts:["is","does","can","are"], ans:2, audio:"Can she cook? Yes, she can.", en:"Can she...? → Yes, she can.", fa:"سوال با Can با can پاسخ داده می‌شود." },
+      { id:'e14', l:'l3', type:'mcq', q:"_____ can play tennis? — Ali can.", opts:["What","Where","When","Who"], ans:3, audio:"Who can play tennis? Ali can.", en:"Ask person with Who.", fa:"چون در جواب نام شخص (Ali) آمده، سوال با Who پرسیده می‌شود." },
+      { id:'e15', l:'l3', type:'mcq', q:"He is good at _____ football.", opts:["play","playing","plays","played"], ans:1, audio:"He is good at playing football.", en:"good at + playing.", fa:"بعد از good at همیشه فعل ingدار (playing) قرار می‌گیرد." }
+    ],
+    normal: [
+      { id:'n1', l:'l1', type:'mcq', q:"Mark is from England. He is _____.", opts:["England","British","French","Italian"], ans:1, audio:"Mark is from England. He is British.", en:"England → British.", fa:"ملیت کشور انگلیس در کتاب درسی British است." },
+      { id:'n2', l:'l1', type:'fill', q:"They are from Spain. They are _____. (Type nationality)", ans:["spanish"], audio:"They are from Spain. They are Spanish.", en:"Spain → Spanish.", fa:"ملیت کشور اسپانیا، کلمه Spanish است." },
+      { id:'n3', l:'l1', type:'mcq', q:"Where _____ Mary and Sam from?", opts:["is","am","are","do"], ans:2, audio:"Where are Mary and Sam from?", en:"Plural subject → are.", fa:"مری و سام دو نفر (جمع) هستند، پس فعل جمع are صحیح است." },
+      { id:'n4', l:'l1', type:'fill', q:"Is Mina Iranian? — Yes, she _____.", ans:["is"], audio:"Is Mina Iranian? Yes, she is.", en:"Yes, she is.", fa:"پاسخ کوتاه مثبت به سوال Is Mina...? برابر است با Yes, she is." },
+      { id:'n5', l:'l1', type:'mcq', q:"I live in France, but I am originally _____.", opts:["Iran","Iranian","from Iranian","an Iran"], ans:1, audio:"I live in France, but I am originally Iranian.", en:"No 'from' before nationality.", fa:"چون from نداریم، صفت ملیت Iranian صحیح است." },
+      { id:'n6', l:'l2', type:'mcq', q:"What do you do _____ Friday mornings?", opts:["in","on","at","every"], ans:1, audio:"What do you do on Friday mornings?", en:"on + Day + morning.", fa:"چون نام روز (Friday) قبل از mornings آمده، حرف اضافه on صحیح است." },
+      { id:'n7', l:'l2', type:'fill', q:"I go to the gym _____ Sundays and Tuesdays. (Preposition)", ans:["on"], audio:"I go to the gym on Sundays and Tuesdays.", en:"on + days.", fa:"قبل از روزهای هفته همیشه حرف اضافه on قرار می‌گیرد." },
+      { id:'n8', l:'l2', type:'mcq', q:"What days do you _____ shopping?", opts:["go to","go","play","watch"], ans:1, audio:"What days do you go shopping?", en:"go shopping (no 'to').", fa:"برای خرید رفتن می‌گوییم go shopping (بدون to!)." },
+      { id:'n9', l:'l2', type:'mcq', q:"I study my lessons _____ weekday.", opts:["on every","in every","every","at every"], ans:2, audio:"I study my lessons every weekday.", en:"No preposition before 'every'.", fa:"قبل از کلمه every هرگز حرف اضافه on یا in نمی‌گذاریم." },
+      { id:'n10', l:'l2', type:'fill', q:"What _____ you do in the afternoons?", ans:["do"], audio:"What do you do in the afternoons?", en:"What do you do...?", fa:"در سوال حال ساده با فاعل you، فعل کمکی do می‌آید." },
+      { id:'n11', l:'l3', type:'mcq', q:"Elham is not good at _____.", opts:["draw","draws","drawing","to draw"], ans:2, audio:"Elham is not good at drawing.", en:"good at + drawing.", fa:"بعد از good at همیشه فعل ingدار (drawing) می‌آید." },
+      { id:'n12', l:'l3', type:'fill', q:"Are they good at _____ (swim)?", ans:["swimming"], audio:"Are they good at swimming?", en:"swim → swimming (double m).", fa:"فعل swim الگوی CVC دارد، پس قبل از ing حرف m تکرار می‌شود: swimming." },
+      { id:'n13', l:'l3', type:'mcq', q:"Can your brother _____ a puzzle?", opts:["do","doing","make","play"], ans:0, audio:"Can your brother do a puzzle?", en:"do a puzzle.", fa:"بعد از Can فعل ساده می‌آید و ترکیب درست do a puzzle است." },
+      { id:'n14', l:'l3', type:'fill', q:"She is good at _____ (make) a cake.", ans:["making"], audio:"She is good at making a cake.", en:"Drop silent -e → making.", fa:"حرف e ساکن آخر make حذف شده و ing اضافه می‌شود: making." },
+      { id:'n15', l:'l3', type:'mcq', q:"Who _____ good at telling stories? — Me.", opts:["are","am","is","can"], ans:2, audio:"Who is good at telling stories? Me.", en:"Who is good at...?", fa:"بعد از Who در ساختار good at همیشه فعل مفرد is می‌آید." }
+    ],
+    hard: [
+      { id:'h1', l:'l1', type:'mcq', q:"Which sentence is 100% CORRECT?", opts:["He is from Spanish.","He is Spain.","He is Spanish.","He from Spain."], ans:2, audio:"He is Spanish.", en:"He is Spanish.", fa:"فقط He is Spanish بدون from قبل از ملیت و با فعل is صحیح است." },
+      { id:'h2', l:'l1', type:'mcq', q:"Are you and Reza from Iran? — _____.", opts:["Yes, I am.","Yes, we're.","Yes, we are.","Yes, they are."], ans:2, audio:"Are you and Reza from Iran? Yes, we are.", en:"Yes, we are (no contraction).", fa:"پاسخ «تو و رضا» با we می‌آید و پاسخ کوتاه مثبت هرگز مخفف نمی‌شود." },
+      { id:'h3', l:'l1', type:'mcq', q:"Find the mistake: \"Is she from British or France?\"", opts:["Is","from","British","France"], ans:2, audio:"Is she from England or France?", en:"from + Country (England), not British.", fa:"بعد از from باید نام کشور (England) بیاید نه ملیت British!" },
+      { id:'h4', l:'l1', type:'scramble', q:"Unscramble this Lesson 1 question:", words:["Where","is","your","cousin","from?"], audio:"Where is your cousin from?", en:"Where + is + subject + from?", fa:"در سوال Where، فعل is قبل از فاعل و from در انتهای سوال می‌آید." },
+      { id:'h5', l:'l1', type:'mcq', q:"Sam is from _____. He speaks _____ very well.", opts:["French / France","France / French","France / France","French / French"], ans:1, audio:"Sam is from France. He speaks French very well.", en:"from France / speaks French.", fa:"بعد از from نام کشور (France) و بعد از speaks زبان (French) می‌آید." },
+      { id:'h6', l:'l2', type:'mcq', q:"Which sentence is 100% CORRECT?", opts:["I go shopping on every Wednesday.","I go to shopping every Wednesday.","I go shopping every Wednesday.","I go shopping in Wednesday afternoons."], ans:2, audio:"I go shopping every Wednesday.", en:"go shopping + every (no on/to).", fa:"go shopping بدون to است و قبل از every حرف اضافه نمی‌آید." },
+      { id:'h7', l:'l2', type:'mcq', q:"Reihaneh visits relatives _____ Thursday evenings, and relaxes _____ the afternoons.", opts:["in / on","on / in","at / in","on / at"], ans:1, audio:"Reihaneh visits relatives on Thursday evenings, and relaxes in the afternoons.", en:"on Thursday evenings / in the afternoons.", fa:"قبل از Thursday evenings حرف اضافه on و قبل از the afternoons حرف اضافه in می‌آید." },
+      { id:'h8', l:'l2', type:'mcq', q:"Find the mistake: \"What do you do in Sunday mornings?\"", opts:["What","do","in","mornings"], ans:2, audio:"What do you do on Sunday mornings?", en:"Use 'on' before Sunday mornings.", fa:"وقتی نام روز (Sunday) قبل از mornings بیاید، حتماً باید از on استفاده کنیم." },
+      { id:'h9', l:'l2', type:'scramble', q:"Unscramble this Lesson 2 question:", words:["What","days","do","you","go","to","the","library?"], audio:"What days do you go to the library?", en:"What days do you go to the library?", fa:"ساختار دقیق صفحه ۱۹ کتاب: What days do you go to the library?" },
+      { id:'h10', l:'l2', type:'mcq', q:"Teacher: When can you start? — Reihaneh: _____ Wednesday afternoon.", opts:["On this","In this","This","At this"], ans:2, audio:"This Wednesday afternoon.", en:"No preposition before 'this'.", fa:"قبل از کلمه this هرگز حرف اضافه on یا in نمی‌گذاریم." },
+      { id:'h11', l:'l3', type:'mcq', q:"Which sentence is 100% CORRECT?", opts:["Ali is can play tennis.","Ali can playing tennis.","Ali is good at play tennis.","Ali can play tennis well."], ans:3, audio:"Ali can play tennis well.", en:"can + base verb.", fa:"is با can نمی‌آید، بعد از can فعل ing نمی‌گیرد و بعد از good at فعل ing می‌گیرد." },
+      { id:'h12', l:'l3', type:'mcq', q:"Parham _____ take good photos, and he _____ good at riding a bicycle.", opts:["is / can","can / is","can / are","is / is"], ans:1, audio:"Parham can take good photos, and he is good at riding a bicycle.", en:"can + take / is + good at.", fa:"قبل از فعل ساده take فعل can و قبل از good at فعل مفرد is می‌آید." },
+      { id:'h13', l:'l3', type:'mcq', q:"Find the mistake: \"Who are good at searching the Web?\"", opts:["Who","are","at","searching"], ans:1, audio:"Who is good at searching the Web?", en:"Who is good at... (singular is).", fa:"بعد از Who در ساختار good at فعل همیشه مفرد (is) می‌آید." },
+      { id:'h14', l:'l3', type:'scramble', q:"Unscramble this Lesson 3 sentence:", words:["She","is","good","at","riding","a","bicycle."], audio:"She is good at riding a bicycle.", en:"She is good at riding a bicycle.", fa:"ساختار صحیح: فاعل + is + good at + فعل ingدار." },
+      { id:'h15', l:'l3', type:'mcq', q:"My friends _____ swimming, so they _____ swim very well.", opts:["are good at / can","can / are good at","is good at / can","are good at / can't"], ans:0, audio:"My friends are good at swimming, so they can swim very well.", en:"are good at + V-ing / can + base.", fa:"دوستانم (جمع) در swimming خوب هستند (are good at)، پس می‌توانند شنا کنند (can)." }
+    ]
+  };
+
+  let activeLevel = 'easy', pracLessonFilter = 'all', activeQuizList = [], pracIdx = 0, pracRight = 0, pracStreak = 0, pracMissed = [];
+  let pracScrPicked = [], pracScrBank = [];
+
+  function updateBestBadges() {
+    document.getElementById('best-easy').textContent = `Best: ${bestScores.easy} / 15`;
+    document.getElementById('best-normal').textContent = `Best: ${bestScores.normal} / 15`;
+    document.getElementById('best-hard').textContent = `Best: ${bestScores.hard} / 15`;
+  }
+
+  function selectLevel(lvl) {
+    activeLevel = lvl;
+    ['easy','normal','hard'].forEach(l => {
+      document.getElementById(`lvl-card-${l}`).className = 'level-card' + (l === lvl ? ` active-${l}` : '');
+    });
+    startPracticeSession();
+  }
+
+  function startPracticeSession(customList) {
+    const pool = customList || QUESTIONS[activeLevel].filter(q => pracLessonFilter === 'all' || q.l === pracLessonFilter);
+    activeQuizList = pool.slice();
+    pracIdx = 0; pracRight = 0; pracStreak = 0; pracMissed = [];
+    renderPracticeQuestion();
+  }
+
+  function renderPracticeQuestion() {
+    document.getElementById('prac-streak').textContent = `🔥 ${pracStreak}`;
+    if (pracIdx >= activeQuizList.length) { renderPracticeResults(); return; }
+
+    const q = activeQuizList[pracIdx];
+    const total = activeQuizList.length;
+    document.getElementById('prac-counter').textContent = `${pracIdx + 1} / ${total}`;
+    document.getElementById('prac-bar').style.width = `${((pracIdx + 1) / total) * 100}%`;
+
+    const lTag = q.l === 'l1' ? 'L1 • Nationalities' : q.l === 'l2' ? 'L2 • My Week' : 'L3 • Abilities';
+    const lCls = q.l === 'l1' ? 'badge-l1' : q.l === 'l2' ? 'badge-l2' : 'badge-l3';
+
+    let body = '';
+    if (q.type === 'mcq') {
+      body = `<div class="grid-2" style="margin-bottom:12px;">${q.opts.map((o, i) => `<button type="button" class="opt-btn pq-opt" data-opt="${i}">${escapeHtml(o)}</button>`).join('')}</div>`;
+    } else if (q.type === 'fill') {
+      body = `<div style="display:flex;gap:8px;max-width:460px;margin-bottom:12px;"><input id="prac-fill-in" class="input-field" type="text" placeholder="Type your answer..."><button type="button" id="prac-fill-btn" class="btn btn-primary">Check ✓</button></div>`;
+    } else if (q.type === 'scramble') {
+      pracScrPicked = [];
+      pracScrBank = shuffle(q.words.map((w, i) => ({ id: i, text: w })));
+      body = `<div id="prac-scr-ans" class="scramble-box"></div><div id="prac-scr-bank" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div><div style="display:flex;gap:8px;margin-bottom:12px;"><button type="button" id="prac-scr-reset" class="btn btn-soft btn-sm">Reset</button><button type="button" id="prac-scr-check" class="btn btn-teal btn-sm">Check ✓</button></div>`;
+    }
+
+    document.getElementById('prac-body').innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"><span class="badge ${lCls}">${lTag}</span><span class="badge badge-${activeLevel}">${activeLevel.toUpperCase()}</span></div>
+      <div class="q-prompt">${pracIdx + 1}. ${escapeHtml(q.q)}</div>
+      ${body}
+      <div id="prac-fb" style="display:none;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:700;margin-bottom:12px;"></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <button type="button" id="prac-hear" class="btn btn-amber btn-sm" style="display:none;">🔊 Hear Correct Sentence</button>
+        <button type="button" id="prac-next" class="btn btn-primary" style="display:none;">${pracIdx < total - 1 ? 'Next Question →' : 'See Results 🏆'}</button>
+      </div>
+    `;
+
+    document.getElementById('prac-hear').addEventListener('click', function () { SpeechManager.speak(q.audio, false, this); });
+    document.getElementById('prac-next').addEventListener('click', () => { pracIdx++; renderPracticeQuestion(); });
+
+    if (q.type === 'mcq') {
+      document.querySelectorAll('#prac-body .pq-opt').forEach(btn => {
+        btn.addEventListener('click', () => checkPracMcq(parseInt(btn.getAttribute('data-opt'), 10)));
+      });
+    } else if (q.type === 'fill') {
+      document.getElementById('prac-fill-btn').addEventListener('click', checkPracFill);
+      document.getElementById('prac-fill-in').addEventListener('keydown', e => { if (e.key === 'Enter') checkPracFill(); });
+    } else if (q.type === 'scramble') {
+      renderPracScrambleUI();
+      document.getElementById('prac-scr-reset').addEventListener('click', () => {
+        pracScrPicked = [];
+        pracScrBank = shuffle(q.words.map((w, i) => ({ id: i, text: w })));
+        renderPracScrambleUI();
+      });
+      document.getElementById('prac-scr-check').addEventListener('click', () => {
+        document.getElementById('prac-scr-check').disabled = true;
+        finishPracQuestion(pracScrPicked.map(w => w.text).join(' ') === q.words.join(' '));
+      });
+    }
+  }
+
+  function renderPracScrambleUI() {
+    const ans = document.getElementById('prac-scr-ans');
+    const bank = document.getElementById('prac-scr-bank');
+    ans.innerHTML = pracScrPicked.length
+      ? pracScrPicked.map((w, i) => `<button type="button" class="word-chip picked" data-unpick="${i}">${escapeHtml(w.text)}</button>`).join('')
+      : `<span style="font-size:12px;color:var(--text-muted);">Tap words below in order...</span>`;
+    bank.innerHTML = pracScrBank.map((w, i) => `<button type="button" class="word-chip" data-pick="${i}">${escapeHtml(w.text)}</button>`).join('');
+
+    ans.querySelectorAll('[data-unpick]').forEach(b => {
+      b.addEventListener('click', () => {
+        const i = parseInt(b.getAttribute('data-unpick'), 10);
+        pracScrBank.push(pracScrPicked.splice(i, 1)[0]);
+        renderPracScrambleUI();
+      });
+    });
+    bank.querySelectorAll('[data-pick]').forEach(b => {
+      b.addEventListener('click', () => {
+        const i = parseInt(b.getAttribute('data-pick'), 10);
+        pracScrPicked.push(pracScrBank.splice(i, 1)[0]);
+        renderPracScrambleUI();
+      });
+    });
+  }
+
+  function checkPracMcq(i) {
+    const q = activeQuizList[pracIdx];
+    const btns = document.querySelectorAll('#prac-body .pq-opt');
+    btns.forEach(b => { b.disabled = true; });
+    if (i === q.ans) {
+      btns[i].classList.add('correct');
+      finishPracQuestion(true);
+    } else {
+      btns[i].classList.add('wrong');
+      btns[q.ans].classList.add('correct');
+      finishPracQuestion(false);
+    }
+  }
+
+  function checkPracFill() {
+    const inp = document.getElementById('prac-fill-in');
+    if (inp.disabled) return;
+    const val = inp.value.trim().toLowerCase();
+    if (!val) return;
+    inp.disabled = true;
+    document.getElementById('prac-fill-btn').disabled = true;
+    finishPracQuestion(activeQuizList[pracIdx].ans.includes(val));
+  }
+
+  function finishPracQuestion(ok) {
+    const q = activeQuizList[pracIdx];
+    const pts = activeLevel === 'easy' ? 10 : activeLevel === 'normal' ? 15 : 20;
+    const fb = document.getElementById('prac-fb');
+    fb.style.display = 'block';
+    if (ok) {
+      pracRight++; pracStreak++; SFX.correct(); addScore(pts);
+      fb.style.background = 'var(--easy-soft)'; fb.style.color = 'var(--easy)';
+      fb.innerHTML = `✅ Correct! (+${pts} ⭐) <span style="opacity:0.85;">${escapeHtml(q.en)}</span><div class="fa" dir="rtl" style="margin-top:5px;color:var(--text);">💡 نکته گرامری: ${escapeHtml(q.fa)}</div>`;
+    } else {
+      pracStreak = 0; pracMissed.push(q); SFX.wrong();
+      fb.style.background = 'var(--hard-soft)'; fb.style.color = 'var(--hard)';
+      const ansLabel = q.type === 'mcq' ? q.opts[q.ans] : q.type === 'scramble' ? q.words.join(' ') : q.ans[0];
+      fb.innerHTML = `❌ Correct Answer: <strong>${escapeHtml(ansLabel)}</strong> — <span style="opacity:0.85;">${escapeHtml(q.en)}</span><div class="fa" dir="rtl" style="margin-top:5px;color:var(--text);">💡 نکته گرامری: ${escapeHtml(q.fa)}</div>`;
+    }
+    document.getElementById('prac-streak').textContent = `🔥 ${pracStreak}`;
+    document.getElementById('prac-hear').style.display = 'inline-flex';
+    document.getElementById('prac-next').style.display = 'inline-flex';
+  }
+
+  function renderPracticeResults() {
+    const total = activeQuizList.length;
+    const pct = total > 0 ? Math.round((pracRight / total) * 100) : 0;
+    if (pracLessonFilter === 'all' && total === 15 && pracRight > bestScores[activeLevel]) {
+      bestScores[activeLevel] = pracRight;
+      Store.set('p2_gram_best', bestScores);
+      updateBestBadges();
+    }
+    if (pct >= 80) { SFX.win(); launchConfetti(); }
+    const nextLvl = activeLevel === 'easy' ? 'normal' : activeLevel === 'normal' ? 'hard' : null;
+    const ptsPerQ = activeLevel === 'easy' ? 10 : activeLevel === 'normal' ? 15 : 20;
+    const lvlLabel = activeLevel === 'easy' ? '🟢 سطح آسان (Easy)' : activeLevel === 'normal' ? '🟡 سطح متوسط (Normal)' : '🔴 سطح سخت (Hard)';
+    const filterLabel = pracLessonFilter === 'all' ? 'همه درس‌ها (L1–3)' : pracLessonFilter.toUpperCase();
+
+    document.getElementById('prac-body').innerHTML = `
+      ${buildReportCardHtml({ uid:'prac', title:'آزمون ۳ سطحی گرامر', badgeText:`${lvlLabel} • ${filterLabel}`, scoreVal:pracRight, totalVal:total, starsEarned:pracRight * ptsPerQ })}
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        ${pracMissed.length ? `<button type="button" class="btn btn-amber" id="btn-retry-missed">🔄 Retry Mistakes (${pracMissed.length})</button>` : ''}
+        <button type="button" class="btn btn-soft" id="btn-restart-prac">🔁 آزمون مجدد</button>
+        <button type="button" class="btn btn-teal" id="btn-open-full-prac">📊 کارنامه کلی</button>
+        ${nextLvl ? `<button type="button" class="btn btn-primary" id="btn-next-lvl">مرحله بعدی ➡</button>` : ''}
+      </div>
+    `;
+    syncVisibleStudentBadges();
+    const rm = document.getElementById('btn-retry-missed');
+    if (rm) rm.addEventListener('click', () => startPracticeSession(pracMissed));
+    document.getElementById('btn-restart-prac').addEventListener('click', () => startPracticeSession());
+    document.getElementById('btn-open-full-prac').addEventListener('click', openFullReportModal);
+    const nl = document.getElementById('btn-next-lvl');
+    if (nl) nl.addEventListener('click', () => selectLevel(nextLvl));
+  }
+
+  /* =========================================================
+     8. TAB 4: 3 INTERACTIVE MINI-GAMES
+  ========================================================= */
+  // Game 1: Preposition & Pattern Blitz (20 items → 10 randomized rounds)
+  const BLITZ_BANK = [
+    { l:'L1', s:"I am ___ Iranian.", opts:["from","∅ (بدون from)"], ans:1, full:"I am Iranian.", fa:"قبل از ملیت (Iranian) هرگز from نمی‌آید." },
+    { l:'L1', s:"He is ___ Brazil.", opts:["from","∅ (بدون from)"], ans:0, full:"He is from Brazil.", fa:"قبل از نام کشور (Brazil) حتماً حرف اضافه from می‌آید." },
+    { l:'L1', s:"Are they ___ Spain?", opts:["from","∅ (بدون from)"], ans:0, full:"Are they from Spain?", fa:"Spain نام کشور است، پس نیاز به from دارد." },
+    { l:'L1', s:"She is ___ Japanese.", opts:["from","∅ (بدون from)"], ans:1, full:"She is Japanese.", fa:"Japanese ملیت است و بدون from به کار می‌رود." },
+    { l:'L1', s:"We are ___ Egypt.", opts:["from","∅ (بدون from)"], ans:0, full:"We are from Egypt.", fa:"Egypt نام کشور (مصر) است، پس با from می‌آید." },
+    { l:'L1', s:"Is he ___ British?", opts:["from","∅ (بدون from)"], ans:1, full:"Is he British?", fa:"British صفت ملیت است، پس نیازی به from ندارد." },
+    { l:'L2', s:"I watch TV ___ the evenings.", opts:["in","on","∅ (هیچی)"], ans:0, full:"I watch TV in the evenings.", fa:"برای بخش‌های شبانه‌روز (بدون نام روز) از in استفاده می‌کنیم." },
+    { l:'L2', s:"We play sports ___ Friday mornings.", opts:["in","on","∅ (هیچی)"], ans:1, full:"We play sports on Friday mornings.", fa:"چون نام روز (Friday) قبل از mornings آمده، حرف اضافه on است." },
+    { l:'L2', s:"She goes to school ___ every weekday.", opts:["in","on","∅ (هیچی)"], ans:2, full:"She goes to school every weekday.", fa:"قبل از کلمه every هرگز حرف اضافه in یا on نمی‌آید." },
+    { l:'L2', s:"I study English ___ Mondays.", opts:["in","on","∅ (هیچی)"], ans:1, full:"I study English on Mondays.", fa:"قبل از روزهای هفته همیشه حرف اضافه on می‌آید." },
+    { l:'L2', s:"They relax ___ the afternoons.", opts:["in","on","∅ (هیچی)"], ans:0, full:"They relax in the afternoons.", fa:"برای the afternoons (بدون نام روز) حرف اضافه in صحیح است." },
+    { l:'L2', s:"We visit relatives ___ the weekend.", opts:["in","on","∅ (هیچی)"], ans:1, full:"We visit relatives on the weekend.", fa:"در کتاب درسی برای the weekend از حرف اضافه on استفاده می‌کنیم." },
+    { l:'L2', s:"I sleep early ___ night.", opts:["in","on","at"], ans:2, full:"I sleep early at night.", fa:"برای night از حرف اضافه at استفاده می‌کنیم (at night)." },
+    { l:'L3', s:"Can you ___ ?", opts:["swim","swimming"], ans:0, full:"Can you swim?", fa:"بعد از فعل کمکی Can، فعل اصلی همیشه به شکل ساده (swim) می‌آید." },
+    { l:'L3', s:"She is good at ___ .", opts:["cook","cooking"], ans:1, full:"She is good at cooking.", fa:"بعد از good at، فعل حتماً باید ing بگیرد (cooking)." },
+    { l:'L3', s:"He can't ___ a horse.", opts:["ride","riding"], ans:0, full:"He can't ride a horse.", fa:"بعد از can't فعل ساده (ride) می‌آید." },
+    { l:'L3', s:"Are you good at ___ ?", opts:["draw","drawing"], ans:1, full:"Are you good at drawing?", fa:"بعد از good at فعل ingدار (drawing) قرار می‌گیرد." },
+    { l:'L3', s:"Who can ___ chess?", opts:["play","playing"], ans:0, full:"Who can play chess?", fa:"بعد از can فعل به شکل ساده (play) می‌آید." },
+    { l:'L3', s:"I'm good at ___ photos.", opts:["take","taking"], ans:1, full:"I am good at taking photos.", fa:"بعد از good at فعل ingدار می‌آید و e آخر take حذف می‌شود (taking)." },
+    { l:'L3', s:"They can ___ the Web.", opts:["search","searching"], ans:0, full:"They can search the Web.", fa:"بعد از can فعل ساده (search) می‌آید." }
+  ];
+
+  let blList = [], blIdx = 0, blRight = 0, blStreak = 0;
+
+  function startBlitz() {
+    blList = shuffle(BLITZ_BANK).slice(0, 10);
+    blIdx = 0; blRight = 0; blStreak = 0;
+    renderBlitz();
+  }
+
+  function renderBlitz() {
+    document.getElementById('bl-streak').textContent = `🔥 ${blStreak}`;
+    if (blIdx >= blList.length) {
+      document.getElementById('bl-counter').textContent = 'Done!';
+      if (blRight > mgBestScores.blitz) { mgBestScores.blitz = blRight; Store.set('p2_gram_mg_best', mgBestScores); }
+      if (blRight >= 8) { SFX.win(); launchConfetti(); }
+      document.getElementById('bl-body').innerHTML = `
+        ${buildReportCardHtml({ uid:'blitz', title:'بازی ⚡ Preposition & Pattern Blitz', badgeText:'تله‌گیر ساختار و حرف اضافه', scoreVal:blRight, totalVal:10, starsEarned:blRight * 10 })}
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-bl-again">🔁 بازی مجدد</button>
+          <button type="button" class="btn btn-teal" id="btn-bl-full">📊 کارنامه کلی</button>
+        </div>
+      `;
+      syncVisibleStudentBadges();
+      document.getElementById('btn-bl-again').addEventListener('click', startBlitz);
+      document.getElementById('btn-bl-full').addEventListener('click', openFullReportModal);
+      return;
+    }
+    const r = blList[blIdx];
+    document.getElementById('bl-counter').textContent = `${blIdx + 1} / 10`;
+    document.getElementById('bl-body').innerHTML = `
+      <div style="margin-bottom:8px;"><span class="badge ${r.l==='L1'?'badge-l1':r.l==='L2'?'badge-l2':'badge-l3'}">${r.l}</span></div>
+      <div class="q-prompt" style="text-align:center;font-size:18px;">${escapeHtml(r.s)}</div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        ${r.opts.map((o, i) => `<button type="button" class="opt-btn bl-opt" data-bopt="${i}" style="width:auto;min-width:140px;text-align:center;">${escapeHtml(o)}</button>`).join('')}
+      </div>
+      <div id="bl-fb" class="fa" style="text-align:center;font-size:13.5px;font-weight:800;min-height:24px;margin-bottom:10px;"></div>
+      <div style="text-align:center;"><button type="button" id="bl-next" class="btn btn-teal" style="display:none;">Next →</button></div>
+    `;
+    document.querySelectorAll('#bl-body .bl-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.getAttribute('data-bopt'), 10);
+        const all = document.querySelectorAll('#bl-body .bl-opt');
+        all.forEach(b => { b.disabled = true; });
+        const fb = document.getElementById('bl-fb');
+        if (i === r.ans) {
+          blRight++; blStreak++; all[i].classList.add('correct'); SFX.correct(); addScore(10);
+          fb.style.color = 'var(--easy)'; fb.textContent = `✅ عالی! (+10 ⭐) ${r.fa}`;
+        } else {
+          blStreak = 0; all[i].classList.add('wrong'); all[r.ans].classList.add('correct'); SFX.wrong();
+          fb.style.color = 'var(--hard)'; fb.textContent = `❌ پاسخ درست: ${r.opts[r.ans]} — ${r.fa}`;
+        }
+        document.getElementById('bl-streak').textContent = `🔥 ${blStreak}`;
+        SpeechManager.speak(r.full, false, null);
+        document.getElementById('bl-next').style.display = 'inline-flex';
+      });
+    });
+    document.getElementById('bl-next').addEventListener('click', () => { blIdx++; renderBlitz(); });
+  }
+
+  // Game 2: Word Transformer (18 items → 10 randomized rounds)
+  const TRANS_BANK = [
+    { cat:'l1', base:'Iran', task:'Country → Nationality (L1)', ans:'Iranian', fa:'ایران → ایرانی (افزودن -ian)' },
+    { cat:'l1', base:'France', task:'Country → Nationality (L1)', ans:'French', fa:'فرانسه → فرانسوی (تغییر بی‌قاعده)' },
+    { cat:'l1', base:'England', task:'Country → Nationality (L1)', ans:'British', fa:'انگلیس → بریتانیایی' },
+    { cat:'l1', base:'China', task:'Country → Nationality (L1)', ans:'Chinese', fa:'چین → چینی (پسوند -ese)' },
+    { cat:'l1', base:'Spain', task:'Country → Nationality (L1)', ans:'Spanish', fa:'اسپانیا → اسپانیایی (پسوند -ish)' },
+    { cat:'l1', base:'Brazil', task:'Country → Nationality (L1)', ans:'Brazilian', fa:'برزیل → برزیلی (پسوند -ian)' },
+    { cat:'l1', base:'Italy', task:'Country → Nationality (L1)', ans:'Italian', fa:'ایتالیا → ایتالیایی (تبدیل y به ian)' },
+    { cat:'l1', base:'Japan', task:'Country → Nationality (L1)', ans:'Japanese', fa:'ژاپن → ژاپنی (پسوند -ese)' },
+    { cat:'l1', base:'Egypt', task:'Country → Nationality (L1)', ans:'Egyptian', fa:'مصر → مصری (پسوند -ian)' },
+    { cat:'l3', base:'swim', task:'Verb → V-ing (L3)', ans:'swimming', fa:'الگوی CVC → تکرار حرف m (swimming)' },
+    { cat:'l3', base:'run', task:'Verb → V-ing (L3)', ans:'running', fa:'الگوی CVC → تکرار حرف n (running)' },
+    { cat:'l3', base:'ride', task:'Verb → V-ing (L3)', ans:'riding', fa:'حذف e ساکن آخر (riding)' },
+    { cat:'l3', base:'make', task:'Verb → V-ing (L3)', ans:'making', fa:'حذف e ساکن آخر (making)' },
+    { cat:'l3', base:'take', task:'Verb → V-ing (L3)', ans:'taking', fa:'حذف e ساکن آخر (taking)' },
+    { cat:'l3', base:'draw', task:'Verb → V-ing (L3)', ans:'drawing', fa:'حرف w آخر هرگز تکرار نمی‌شود (drawing)' },
+    { cat:'l3', base:'cook', task:'Verb → V-ing (L3)', ans:'cooking', fa:'معمولی +ing (cooking)' },
+    { cat:'l3', base:'search', task:'Verb → V-ing (L3)', ans:'searching', fa:'معمولی +ing (searching)' },
+    { cat:'l3', base:'play', task:'Verb → V-ing (L3)', ans:'playing', fa:'حرف y آخر هرگز حذف نمی‌شود (playing)' }
+  ];
+
+  let trList = [], trIdx = 0, trRight = 0;
+
+  function startTrans() {
+    trList = shuffle(TRANS_BANK).slice(0, 10);
+    trIdx = 0; trRight = 0;
+    renderTrans();
+  }
+
+  function renderTrans() {
+    if (trIdx >= trList.length) {
+      document.getElementById('tr-counter').textContent = 'Done!';
+      if (trRight > mgBestScores.trans) { mgBestScores.trans = trRight; Store.set('p2_gram_mg_best', mgBestScores); }
+      if (trRight >= 8) { SFX.win(); launchConfetti(); }
+      document.getElementById('tr-body').innerHTML = `
+        ${buildReportCardHtml({ uid:'trans', title:'بازی 🛠️ Word Transformer', badgeText:'کارگاه تبدیل کلمات', scoreVal:trRight, totalVal:10, starsEarned:trRight * 10 })}
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-tr-again">🔁 بازی مجدد</button>
+          <button type="button" class="btn btn-teal" id="btn-tr-full">📊 کارنامه کلی</button>
+        </div>
+      `;
+      syncVisibleStudentBadges();
+      document.getElementById('btn-tr-again').addEventListener('click', startTrans);
+      document.getElementById('btn-tr-full').addEventListener('click', openFullReportModal);
+      return;
+    }
+    const item = trList[trIdx];
+    document.getElementById('tr-counter').textContent = `${trIdx + 1} / 10`;
+    document.getElementById('tr-body').innerHTML = `
+      <span class="badge ${item.cat==='l1'?'badge-l1':'badge-l3'}" style="margin-bottom:8px;">${item.task}</span>
+      <div style="font-size:34px;font-weight:900;color:var(--primary);margin-bottom:14px;">${item.base}</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input id="tr-in" class="input-field" type="text" placeholder="Type transformed word...">
+        <button type="button" id="tr-btn" class="btn btn-primary">Check ✓</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px;">
+        <button type="button" id="tr-hint" class="btn btn-soft btn-sm">💡 Hint</button>
+        <button type="button" id="tr-spk" class="btn btn-soft btn-sm">🔊 Listen</button>
+      </div>
+      <div id="tr-fb" class="fa" style="font-size:13.5px;font-weight:800;min-height:24px;margin-bottom:12px;text-align:center;"></div>
+      <button type="button" id="tr-next" class="btn btn-teal" style="display:none;">${trIdx < 9 ? 'Next Word →' : 'مشاهده کارنامه 🏆'}</button>
+    `;
+    const checkFn = () => {
+      const inp = document.getElementById('tr-in');
+      if (inp.disabled) return;
+      const val = inp.value.trim().toLowerCase();
+      if (!val) return;
+      inp.disabled = true;
+      document.getElementById('tr-btn').disabled = true;
+      const fb = document.getElementById('tr-fb');
+      if (val === item.ans.toLowerCase()) {
+        trRight++; SFX.correct(); addScore(10);
+        fb.style.color = 'var(--easy)'; fb.textContent = `✅ آفرین! (${item.ans}) — ${item.fa} (+10 ⭐)`;
+      } else {
+        SFX.wrong();
+        fb.style.color = 'var(--hard)'; fb.textContent = `❌ شکل درست: ${item.ans} — ${item.fa}`;
+      }
+      SpeechManager.speak(item.ans, false, null);
+      document.getElementById('tr-next').style.display = 'inline-flex';
+    };
+    document.getElementById('tr-btn').addEventListener('click', checkFn);
+    document.getElementById('tr-in').addEventListener('keydown', e => { if (e.key === 'Enter') checkFn(); });
+    document.getElementById('tr-hint').addEventListener('click', () => {
+      const fb = document.getElementById('tr-fb');
+      fb.style.color = 'var(--l2)';
+      fb.textContent = `💡 راهنما: با «${item.ans.slice(0, 2)}...» شروع می‌شود و ${item.ans.length} حرف دارد.`;
+    });
+    document.getElementById('tr-spk').addEventListener('click', function () { SpeechManager.speak(item.base, false, this); });
+    document.getElementById('tr-next').addEventListener('click', () => { trIdx++; renderTrans(); });
+  }
+
+  // Game 3: Error Hunter (10 sentences with clickable word tiles)
+  const HUNTER_ITEMS = [
+    { words:["I","am","from","Iranian."], wrong:3, fix:"Iran.", full:"I am from Iran.", fa:"بعد از from باید نام کشور (Iran) بیاید نه ملیت Iranian." },
+    { words:["Are","you","French?","Yes,","I'm."], wrong:4, fix:"I am.", full:"Are you French? Yes, I am.", fa:"در پاسخ کوتاه مثبت هرگز مخفف نمی‌کنیم: Yes, I am." },
+    { words:["We","go","to","shopping","on","Wednesdays."], wrong:2, fix:"(remove to)", full:"We go shopping on Wednesdays.", fa:"عبارت go shopping هرگز حرف اضافه to ندارد." },
+    { words:["What","do","you","do","in","Friday","mornings?"], wrong:4, fix:"on", full:"What do you do on Friday mornings?", fa:"وقتی نام روز هفته (Friday) قبل از mornings بیاید، حرف اضافه on است." },
+    { words:["I","go","to","school","on","every","weekday."], wrong:4, fix:"(remove on)", full:"I go to school every weekday.", fa:"قبل از کلمه every هیچ حرف اضافه‌ای نمی‌آید." },
+    { words:["She","is","good","at","swim."], wrong:4, fix:"swimming.", full:"She is good at swimming.", fa:"بعد از good at فعل حتماً ing می‌گیرد و m تکرار می‌شود (swimming)." },
+    { words:["Ali","can","playing","tennis","very","well."], wrong:2, fix:"play", full:"Ali can play tennis very well.", fa:"بعد از فعل کمکی can فعل اصلی باید ساده (play) باشد." },
+    { words:["Who","are","good","at","telling","stories?"], wrong:1, fix:"is", full:"Who is good at telling stories?", fa:"بعد از Who در ساختار good at همیشه فعل مفرد is می‌آید." },
+    { words:["He","is","can","ride","a","bicycle."], wrong:1, fix:"(remove is)", full:"He can ride a bicycle.", fa:"فعل بودن is هرگز در کنار can نمی‌آید." },
+    { words:["They","are","from","Spanish."], wrong:3, fix:"Spain.", full:"They are from Spain.", fa:"بعد از from نام کشور (Spain) می‌آید نه ملیت Spanish." }
+  ];
+
+  let huntIdx = 0, huntSolved = false, huntPerfect = 0, huntHadMistake = false;
+
+  function startHunter() { huntIdx = 0; huntPerfect = 0; renderHunter(); }
+
+  function renderHunter() {
+    if (huntIdx >= HUNTER_ITEMS.length) {
+      document.getElementById('hunt-counter').textContent = 'Done!';
+      if (huntPerfect > mgBestScores.hunter) { mgBestScores.hunter = huntPerfect; Store.set('p2_gram_mg_best', mgBestScores); }
+      if (huntPerfect >= 8) { SFX.win(); launchConfetti(); }
+      document.getElementById('hunt-body').innerHTML = `
+        ${buildReportCardHtml({ uid:'hunter', title:'بازی 🔍 Error Hunter', badgeText:'شکارچی غلط‌های امتحانی', scoreVal:huntPerfect, totalVal:10, starsEarned:150 })}
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-hunt-again">🔁 بازی مجدد</button>
+          <button type="button" class="btn btn-teal" id="btn-hunt-full">📊 کارنامه کلی</button>
+        </div>
+      `;
+      syncVisibleStudentBadges();
+      document.getElementById('btn-hunt-again').addEventListener('click', startHunter);
+      document.getElementById('btn-hunt-full').addEventListener('click', openFullReportModal);
+      return;
+    }
+    huntSolved = false;
+    huntHadMistake = false;
+    const item = HUNTER_ITEMS[huntIdx];
+    document.getElementById('hunt-counter').textContent = `${huntIdx + 1} / 10`;
+    document.getElementById('hunt-body').innerHTML = `
+      <div style="margin:14px 0 16px;">${item.words.map((w, i) => `<button type="button" class="err-chunk" data-hidx="${i}">${escapeHtml(w)}</button>`).join('')}</div>
+      <div id="hunt-fb" class="fa" style="font-size:13.5px;font-weight:800;min-height:24px;margin-bottom:12px;text-align:center;"></div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="hunt-hear" class="btn btn-amber btn-sm" style="display:none;">🔊 Listen</button>
+        <button type="button" id="hunt-next" class="btn btn-primary" style="display:none;">${huntIdx < 9 ? 'Next Sentence →' : 'مشاهده کارنامه 🏆'}</button>
+      </div>
+    `;
+    document.querySelectorAll('#hunt-body .err-chunk').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (huntSolved) return;
+        const i = parseInt(btn.getAttribute('data-hidx'), 10);
+        if (i === item.wrong) {
+          huntSolved = true;
+          if (!huntHadMistake) huntPerfect++;
+          btn.classList.add('fixed');
+          btn.textContent = item.fix;
+          document.querySelectorAll('#hunt-body .err-chunk').forEach(b => { b.disabled = true; });
+          SFX.correct(); addScore(15);
+          const fb = document.getElementById('hunt-fb');
+          fb.style.color = 'var(--easy)';
+          fb.innerHTML = `✅ شکارش کردی! (+15 ⭐) <span class="en-inline" style="color:var(--text);">"${escapeHtml(item.full)}"</span><div style="margin-top:4px;color:var(--text);">💡 ${escapeHtml(item.fa)}</div>`;
+          SpeechManager.speak(item.full, false, null);
+          document.getElementById('hunt-hear').style.display = 'inline-flex';
+          document.getElementById('hunt-next').style.display = 'inline-flex';
+        } else {
+          huntHadMistake = true;
+          SFX.wrong();
+          btn.classList.add('wrong-tap', 'shake');
+          setTimeout(() => btn.classList.remove('wrong-tap', 'shake'), 400);
+        }
+      });
+    });
+    document.getElementById('hunt-hear').addEventListener('click', function () { SpeechManager.speak(item.full, false, this); });
+    document.getElementById('hunt-next').addEventListener('click', () => { huntIdx++; renderHunter(); });
+  }
+
+  /* =========================================================
+     9. EVENT WIRING & INITIALIZATION
+  ========================================================= */
+  function wireGlobalEvents() {
+    // Header buttons
+    document.getElementById('btn-open-report').addEventListener('click', openFullReportModal);
+    document.getElementById('sfx-btn').addEventListener('click', () => {
+      SFX.muted = !SFX.muted;
+      document.getElementById('sfx-btn').textContent = SFX.muted ? '🔕' : '🔔';
+    });
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const html = document.documentElement;
+      const dark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', dark ? 'light' : 'dark');
+      document.getElementById('theme-btn').textContent = dark ? '🌙' : '☀️';
+    });
+    document.getElementById('report-modal').addEventListener('click', e => {
+      if (e.target === document.getElementById('report-modal')) closeFullReportModal();
+    });
+
+    // Main 4 navigation tabs
+    document.querySelectorAll('[data-main-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SpeechManager.stop();
+        const id = btn.getAttribute('data-main-tab');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`tab-${id}`).classList.add('active');
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Grammar Guide sub-tabs
+    document.querySelectorAll('[data-gsub]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-gsub');
+        document.querySelectorAll('.guide-sub').forEach(s => { s.style.display = 'none'; });
+        document.getElementById(`gsub-${id}`).style.display = 'block';
+        document.querySelectorAll('#guide-subtabs .pill').forEach(p => { p.className = 'pill'; });
+        btn.classList.add(id === 'l1' ? 'active-l1' : id === 'l2' ? 'active-l2' : id === 'l3' ? 'active-l3' : 'active');
+      });
+    });
+
+    // Static audio buttons in Guide + Country speak buttons (delegated)
+    document.body.addEventListener('click', e => {
+      const spk = e.target.closest('.speak-btn');
+      if (spk) { SpeechManager.speak(spk.getAttribute('data-speak'), false, spk); return; }
+      const cspk = e.target.closest('.country-speak-btn');
+      if (cspk) {
+        const idx = parseInt(cspk.getAttribute('data-cidx'), 10);
+        if (COUNTRIES_LIST[idx]) SpeechManager.speak(`${COUNTRIES_LIST[idx][0]}, ${COUNTRIES_LIST[idx][1]}`, false, cspk);
+      }
+    });
+
+    // Sentence Lab lesson switcher & audio buttons
+    document.querySelectorAll('[data-lab-les]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        labLesson = btn.getAttribute('data-lab-les');
+        document.querySelectorAll('#lab-lesson-pills .pill').forEach(p => { p.className = 'pill'; });
+        btn.classList.add(`active-${labLesson}`);
+        renderLabControls();
+      });
+    });
+    document.getElementById('btn-lab-listen').addEventListener('click', function () { SpeechManager.speak(labPlainText, false, this); });
+    document.getElementById('btn-lab-slow').addEventListener('click', function () { SpeechManager.speak(labPlainText, true, this); });
+
+    // 3-Level Practice cards & lesson filters
+    document.querySelectorAll('[data-level]').forEach(btn => {
+      btn.addEventListener('click', () => selectLevel(btn.getAttribute('data-level')));
+    });
+    document.querySelectorAll('[data-pfilter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pracLessonFilter = btn.getAttribute('data-pfilter');
+        document.querySelectorAll('#prac-lesson-filters .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        startPracticeSession();
+      });
+    });
+
+    // Mini-Games selector tiles
+    document.querySelectorAll('[data-mgame]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SpeechManager.stop();
+        const id = btn.getAttribute('data-mgame');
+        ['blitz','trans','hunter'].forEach(g => { document.getElementById(`mg-${g}`).style.display = g === id ? 'block' : 'none'; });
+        document.querySelectorAll('[data-mgame]').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('score-val').textContent = totalScore;
+    SpeechManager.init();
+    renderStudentStrip();
+    updateBestBadges();
+    renderCountriesTable();
+    renderLabControls();
+    startPracticeSession();
+    startBlitz();
+    startTrans();
+    startHunter();
+    wireGlobalEvents();
+  });
+})();
+</script>
+
+<!-- prospect-sync-bar -->
+<div id="prospect-sync-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  <a href="https://aminfallah801-a11y.github.io/prospect2/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);">📚 Grade 8</a>
+  <a href="https://aminfallah801-a11y.github.io/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0D9488;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);">🏠 Hub</a>
+</div>
+<div style="text-align:center;padding:10px 12px 64px;font-size:11.5px;color:#64748B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  Prospect 2 • Grammar Review (L1–3) • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan
+</div>
+</body>
+</html>

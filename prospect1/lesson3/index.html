@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prospect 1 • Lesson 3: My Age | تهیه کننده: محمد امین فلاح</title>
+<style>
+/* =========================================================
+   DESIGN TOKENS & BASE STYLES (100% OFFLINE-READY)
+========================================================= */
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --teal: #0d9488;
+  --teal-soft: #f0fdfa;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --rose: #e11d48;
+  --rose-soft: #fff1f2;
+  --emerald: #059669;
+  --emerald-soft: #ecfdf5;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.fa {
+  font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', sans-serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+button, select, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; border: none; background: none; }
+
+/* =========================================================
+   COMPACT STICKY HEADER (NO VOICE SETTINGS)
+========================================================= */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #0d9488);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.credit-pill {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  padding: 4px 11px;
+  border-radius: 999px;
+  transition: transform 0.2s;
+}
+.score-pill.pop { transform: scale(1.15); }
+
+/* =========================================================
+   LARGE 4-SECTION BILINGUAL NAVIGATION BAR
+========================================================= */
+.main-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.nav-tab {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.nav-tab:hover {
+  background: var(--primary-soft);
+  border-color: rgba(79, 70, 229, 0.28);
+}
+
+.nav-tab.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.nav-tab-en {
+  font-size: 13.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-tab-fa {
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   LAYOUT, CARDS & BUTTONS
+========================================================= */
+.container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 14px 36px;
+  flex: 1;
+}
+
+.section-panel { display: none; animation: fadeIn 0.2s ease; }
+.section-panel.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.badge-teal { background: var(--teal-soft); color: var(--teal); }
+.badge-amber { background: var(--amber-soft); color: var(--amber); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-teal:hover { opacity: 0.92; }
+.btn-amber { background: #f59e0b; color: #0f172a; }
+.btn-amber:hover { background: #fbbf24; }
+.btn-rose { background: var(--rose); color: #fff; }
+.btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-soft:hover { border-color: var(--primary); background: var(--primary-soft); }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+
+.input-field {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+}
+.input-field:focus { border-color: var(--primary); background: #fff; }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pill {
+  padding: 7px 12px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  transition: all 0.15s;
+}
+.pill:hover { border-color: var(--primary); color: var(--primary); }
+.pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Progress Bar */
+.progress-box {
+  background: var(--teal-soft);
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 220px;
+}
+.progress-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+.progress-track { height: 9px; background: rgba(148, 163, 184, 0.28); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.3s ease; }
+
+/* Speaking Visual Pulse */
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.speaking { animation: pulseRing 0.85s infinite; outline: 2px solid #f59e0b; }
+
+/* =========================================================
+   SECTION 1: PHOTO DICTIONARY FLASHCARDS & BIRTHDAY PICKER
+========================================================= */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 14px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 225px;
+  cursor: pointer;
+  user-select: none;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid var(--border);
+}
+.flip-front { background: var(--surface); }
+.flip-card.learned .flip-front { border-color: var(--emerald); }
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #4338ca, #0d9488);
+  color: #fff;
+  border-color: transparent;
+}
+
+.vc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.vc-center { text-align: center; margin: auto 0; }
+.vc-visual { font-size: 32px; font-weight: 900; line-height: 1.1; margin-bottom: 6px; color: var(--primary); }
+.vc-word { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.vc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vc-hint { text-align: center; font-size: 10.5px; color: var(--text-muted); margin-top: 4px; }
+.vc-fa { font-size: 17px; font-weight: 800; color: #fde68a; text-align: center; }
+.vc-ex { font-size: 12.5px; font-weight: 600; background: rgba(0, 0, 0, 0.22); padding: 8px; border-radius: 10px; text-align: center; }
+
+.spell-banner {
+  background: var(--amber-soft);
+  border: 2px solid rgba(217, 119, 6, 0.45);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.spell-banner.show { display: flex; }
+
+.letter-tiles { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.letter-tile {
+  min-width: 32px;
+  height: 36px;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-weight: 900;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s, background 0.14s, color 0.14s;
+}
+.letter-tile.active {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(1.16);
+  border-color: var(--primary);
+}
+
+/* Birthday Picker (Page 19) */
+.month-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.day-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.pick-btn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.14s;
+}
+.pick-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.pick-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.live-bday-box {
+  background: linear-gradient(135deg, #4f46e5, #0d9488);
+  color: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* =========================================================
+   SECTION 2: CONVERSATION & PATTERNS
+========================================================= */
+.chat-line {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  transition: all 0.18s;
+}
+.chat-line.active-line {
+  border-color: #f59e0b;
+  background: var(--amber-soft);
+}
+.chat-fa { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; display: none; }
+.show-fa .chat-fa { display: block; }
+
+.pattern-card {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.highlight-in {
+  background: #fef08a;
+  color: #854d0e;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   SECTION 3: PRACTICES
+========================================================= */
+.opt-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+.opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+
+.scramble-box {
+  min-height: 58px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px dashed var(--primary);
+  background: var(--surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.word-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  transition: all 0.15s;
+}
+.word-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+.word-chip.picked { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* =========================================================
+   SECTION 4: SOUNDS & LETTERS + 4-LINE NOTEBOOK CANVAS
+========================================================= */
+.letter-focus-card {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.letter-big-box {
+  font-size: 46px;
+  font-weight: 900;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  color: var(--primary);
+}
+.canvas-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--primary);
+  background: #ffffff;
+}
+#notebook-canvas {
+  width: 100%;
+  height: 225px;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Footer & Toast */
+.app-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 100;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+}
+.toast.show { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     COMPACT STICKY HEADER (ONLY TITLE, CREDIT, SCORE)
+========================================================= -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-badge">
+      <div class="brand-icon">🎂</div>
+      <div class="brand-title">Prospect 1 • Lesson 3: My Age</div>
+    </div>
+    <div class="header-right">
+      <span class="credit-pill fa">تهیه کننده: محمد امین فلاح</span>
+      <div id="score-pill" class="score-pill">⭐ <span id="score-val">0</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     4-SECTION BILINGUAL NAVIGATION BAR
+========================================================= -->
+<nav class="main-nav">
+  <div class="nav-grid">
+    <button class="nav-tab active" id="nav-dict" onclick="switchSection('dict')">
+      <span class="nav-tab-en">🖼️ Photo Dictionary</span>
+      <span class="nav-tab-fa fa">دیکشنری تصویری</span>
+    </button>
+    <button class="nav-tab" id="nav-conv" onclick="switchSection('conv')">
+      <span class="nav-tab-en">💬 Conversation</span>
+      <span class="nav-tab-fa fa">مکالمه</span>
+    </button>
+    <button class="nav-tab" id="nav-prac" onclick="switchSection('prac')">
+      <span class="nav-tab-en">🎯 Practices</span>
+      <span class="nav-tab-fa fa">تمرین‌ها</span>
+    </button>
+    <button class="nav-tab" id="nav-sounds" onclick="switchSection('sounds')">
+      <span class="nav-tab-en">🔤 Sounds &amp; Letters</span>
+      <span class="nav-tab-fa fa">صداها و حروف</span>
+    </button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- =========================================================
+       SECTION 1: PHOTO DICTIONARY (دیکشنری تصویری)
+  ========================================================= -->
+  <section id="sec-dict" class="section-panel active">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+        <div>
+          <h2 class="card-title">🖼️ Photo Dictionary <span class="badge">65 Words • pp. 19, 53–57</span></h2>
+          <p class="card-sub" style="margin-bottom:0;">
+            Click any card to flip and see its Persian meaning.
+            <span class="fa" style="margin-left:6px; font-weight:700; color:var(--primary);">روی هر کارت کلیک کنید تا معنی فارسی و مثال آن را ببینید.</span>
+          </p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>Learned: <span id="learned-count">0 / 65</span></span>
+            <button onclick="resetLearned()" style="color:var(--rose); font-size:11px; font-weight:800;">Reset</button>
+          </div>
+          <div class="progress-track"><div id="learned-bar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="pill-row" id="dict-filters">
+        <button class="pill active" onclick="setDictFilter('all', this)">All <span class="fa">(همه)</span></button>
+        <button class="pill" onclick="setDictFilter('numbers', this)">Numbers 1–100 <span class="fa">(اعداد)</span></button>
+        <button class="pill" onclick="setDictFilter('days', this)">Days &amp; Time <span class="fa">(روزها و زمان)</span></button>
+        <button class="pill" onclick="setDictFilter('en_months', this)">English Months <span class="fa">(ماه‌های میلادی)</span></button>
+        <button class="pill" onclick="setDictFilter('fa_months', this)">Iranian Months <span class="fa">(ماه‌های شمسی)</span></button>
+      </div>
+
+      <input id="dict-search" class="input-field" type="text" placeholder="Search English word or Persian meaning... (جستجو)" oninput="renderDict()">
+    </div>
+
+    <!-- Live Spelling Banner -->
+    <div id="dict-spell-banner" class="spell-banner">
+      <div style="font-size:13px; font-weight:800;">🔤 Spelling: <span id="dict-spell-word" style="color:var(--primary);"></span></div>
+      <div id="dict-spell-tiles" class="letter-tiles"></div>
+      <button class="btn btn-sm btn-rose" onclick="closeDictSpell()">Stop ✕</button>
+    </div>
+
+    <!-- Flashcards Grid -->
+    <div id="dict-grid" class="vocab-grid" style="margin-bottom:22px;"></div>
+
+    <!-- Page 19 Interactive Birthday Picker -->
+    <div class="card">
+      <h2 class="card-title">🎂 Circle Your Month and Day <span class="badge badge-teal">Page 19</span> <span class="fa" style="font-size:13px; color:var(--text-muted);">(انتخاب ماه و روز تولد)</span></h2>
+      <p class="card-sub">Tap your Iranian birth month and day below to build your birthday sentence!</p>
+
+      <div style="font-size:12.5px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">1. Month <span class="fa">(ماه تولد)</span>:</div>
+      <div id="bp-months" class="month-pick-grid"></div>
+
+      <div style="font-size:12.5px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">2. Day <span class="fa">(روز تولد)</span>:</div>
+      <div id="bp-days" class="day-pick-grid"></div>
+
+      <div class="live-bday-box">
+        <div>
+          <div style="font-size:11.5px; opacity:0.85; font-weight:700;">Your Birthday Sentence:</div>
+          <div id="bp-sentence" style="font-size:18px; font-weight:900;">My birthday is in Bahman. It's 12 Bahman!</div>
+        </div>
+        <button class="btn btn-amber" onclick="speakBirthdayPicker(this)">🔊 Listen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: CONVERSATION (مکالمه)
+  ========================================================= -->
+  <section id="sec-conv" class="section-panel">
+    <!-- Main Textbook Conversation (Page 16) -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+        <div>
+          <h2 class="card-title" style="margin-bottom:2px;">💬 Talking about Birthdays <span class="badge">Page 16</span></h2>
+          <div class="fa" style="font-size:12.5px; color:var(--text-muted);">صحبت درباره تولد (معلم، نرگس و طاهره)</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button id="conv-play-btn" class="btn btn-primary btn-sm" onclick="playMainConv(this)">▶ Play Full Conversation <span class="fa">(پخش کامل)</span></button>
+          <button class="btn btn-rose btn-sm" onclick="SpeechManager.stop()">⏹ Stop</button>
+          <button id="conv-fa-btn" class="btn btn-soft btn-sm" onclick="toggleConvFa()">👁 Show Persian Meaning <span class="fa">(معنی فارسی)</span></button>
+        </div>
+      </div>
+
+      <div id="main-conv-list"></div>
+    </div>
+
+    <!-- Key Patterns — Practice 1 & 2 (Page 17) -->
+    <div class="card">
+      <h2 class="card-title">✨ Key Patterns — Practice 1 &amp; 2 <span class="badge badge-teal">Page 17</span></h2>
+      <p class="card-sub">Tap any 🔊 button to listen and repeat.</p>
+
+      <div class="grid-3">
+        <!-- Card 1: Age -->
+        <div class="pattern-card">
+          <span class="badge">Practice 1 • Talking about Your Age</span>
+          <div style="font-size:14px; font-weight:800; color:var(--primary);">How old are you?</div>
+          <div style="font-size:13.5px; font-weight:700;">• I'm 12.<br>• I'm 12 years old.</div>
+          <div class="fa" style="font-size:12px; color:var(--text-muted);">برای پرسیدن سن می‌گوییم How old are you?</div>
+          <button class="btn btn-sm btn-soft" onclick="speakWord('How old are you? I am twelve. I am twelve years old.', this)">🔊 Listen</button>
+        </div>
+
+        <!-- Card 2: Date -->
+        <div class="pattern-card">
+          <span class="badge badge-teal">Practice 2 • Talking about Date</span>
+          <div style="font-size:14px; font-weight:800; color:var(--teal);">When is / When's your birthday?</div>
+          <div style="font-size:13.5px; font-weight:700;">• It's <span class="highlight-in">in</span> Bahman.<br>• <span class="highlight-in">In</span> Bahman.</div>
+          <div class="fa" style="font-size:12px; color:var(--text-muted);">قبل از نام ماه‌ها همیشه حرف اضافه in می‌آید.</div>
+          <button class="btn btn-sm btn-soft" onclick="speakWord('When is your birthday? It is in Bahman.', this)">🔊 Listen</button>
+        </div>
+
+        <!-- Card 3: Useful Expressions -->
+        <div class="pattern-card">
+          <span class="badge badge-amber">Useful Expressions</span>
+          <div style="font-size:13px; font-weight:700; display:flex; flex-direction:column; gap:4px;">
+            <div>• It's my birthday today.</div>
+            <div>• Happy birthday!</div>
+            <div>• Really?</div>
+            <div>• How about you? / What about you?</div>
+          </div>
+          <div class="fa" style="font-size:12px; color:var(--text-muted);">عبارات پرکاربرد برای تبریک تولد و ادامه گفتگو</div>
+          <button class="btn btn-sm btn-soft" onclick="speakWord('It is my birthday today. Happy birthday! Really? How about you? What about you?', this)">🔊 Listen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Your Conversation Builder (Page 21 Pair Work) -->
+    <div class="card">
+      <h2 class="card-title">🤝 Your Conversation Builder <span class="badge badge-amber">Page 21 • Pair Work</span></h2>
+      <p class="card-sub">Fill in your details and your friend's details to create and hear your own dialogue! <span class="fa">(مکالمه خودت را بساز)</span></p>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div style="background:var(--surface-2); padding:12px; border-radius:12px; border:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+          <strong style="font-size:13px; color:var(--primary);">You (شما)</strong>
+          <input id="yc-name" class="input-field" value="Ali" placeholder="Your name" oninput="renderYourConv()">
+          <div class="grid-2">
+            <select id="yc-age" class="input-field" onchange="renderYourConv()">
+              <option value="10">10 years old</option>
+              <option value="11">11 years old</option>
+              <option value="12" selected>12 years old</option>
+              <option value="13">13 years old</option>
+              <option value="14">14 years old</option>
+              <option value="15">15 years old</option>
+            </select>
+            <select id="yc-month" class="input-field" onchange="renderYourConv()"></select>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-2); padding:12px; border-radius:12px; border:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+          <strong style="font-size:13px; color:var(--teal);">Your Friend (دوستت)</strong>
+          <input id="yc-fname" class="input-field" value="Reza" placeholder="Friend's name" oninput="renderYourConv()">
+          <div class="grid-2">
+            <select id="yc-fage" class="input-field" onchange="renderYourConv()">
+              <option value="10">10 years old</option>
+              <option value="11">11 years old</option>
+              <option value="12">12 years old</option>
+              <option value="13" selected>13 years old</option>
+              <option value="14">14 years old</option>
+              <option value="15">15 years old</option>
+            </select>
+            <select id="yc-fmonth" class="input-field" onchange="renderYourConv()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="yc-output" style="margin-bottom:12px;"></div>
+      <button class="btn btn-teal" onclick="playYourConv(this)">▶ Play My Conversation</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: PRACTICES (تمرین‌ها)
+  ========================================================= -->
+  <section id="sec-prac" class="section-panel">
+    <div class="pill-row">
+      <button class="pill active" id="ptab-quiz" onclick="switchPractice('quiz', this)">📝 Quiz <span class="fa">(آزمون چهارگزینه‌ای)</span></button>
+      <button class="pill" id="ptab-listen" onclick="switchPractice('listen', this)">🎧 Listening <span class="fa">(تمرین شنیداری صفحه ۲۰)</span></button>
+      <button class="pill" id="ptab-ear" onclick="switchPractice('ear', this)">👂 13 vs 30 <span class="fa">(تشخیص -teen و -ty)</span></button>
+      <button class="pill" id="ptab-scramble" onclick="switchPractice('scramble', this)">🧩 Sentence Scramble <span class="fa">(مرتب‌سازی جمله)</span></button>
+    </div>
+
+    <!-- Practice 1: 10-Question Quiz -->
+    <div id="prac-quiz" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span id="quiz-counter" style="font-size:13px; font-weight:800; color:var(--primary);">Question 1 / 10</span>
+        <button class="btn btn-sm btn-soft" onclick="resetQuiz()">🔄 Try Again</button>
+      </div>
+      <div class="progress-track" style="margin-bottom:16px;"><div id="quiz-bar" class="progress-fill" style="width:10%; background:var(--primary);"></div></div>
+      <div id="quiz-body"></div>
+    </div>
+
+    <!-- Practice 2: Listening Page 20 (4 Rounds) -->
+    <div id="prac-listen" class="card" style="display:none;">
+      <h2 class="card-title">🎧 Listening and Reading <span class="badge">Page 20</span></h2>
+      <p class="card-sub">Listen to each conversation, select the correct Day and Month, then click Check Answer. <span class="fa">(گوش بده و روز و ماه درست را انتخاب کن)</span></p>
+      <div id="listen-body"></div>
+    </div>
+
+    <!-- Practice 3: 13 vs 30 Ear Trainer -->
+    <div id="prac-ear" class="card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:0;">👂 13 vs 30 Ear Trainer</h2>
+          <p class="card-sub" style="margin-bottom:0;">Listen carefully and pick the right number! <span class="fa">(تفاوت -teen و -ty)</span></p>
+        </div>
+        <span id="ear-counter" class="badge badge-amber">Round 1 / 8</span>
+      </div>
+      <div id="ear-body" style="text-align:center; padding:12px 0;"></div>
+    </div>
+
+    <!-- Practice 4: Sentence Scramble (6 Sentences) -->
+    <div id="prac-scramble" class="card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:0;">🧩 Sentence Scramble</h2>
+          <p class="card-sub" style="margin-bottom:0;">Tap the words in order to build the Lesson 3 sentence. <span class="fa">(کلمات را مرتب کن)</span></p>
+        </div>
+        <span id="scr-counter" class="badge badge-teal">Sentence 1 / 6</span>
+      </div>
+      <div id="scr-answer" class="scramble-box"></div>
+      <div id="scr-bank" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:12px;"></div>
+      <div id="scr-fb" style="text-align:center; font-size:13.5px; font-weight:800; margin-bottom:12px; min-height:22px;"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+        <button class="btn btn-soft btn-sm" onclick="resetScramble()">Reset</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-teal btn-sm" onclick="checkScramble()">Check ✓</button>
+          <button class="btn btn-primary btn-sm" onclick="nextScramble()">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: SOUNDS & LETTERS (صداها و حروف)
+  ========================================================= -->
+  <section id="sec-sounds" class="section-panel">
+    <!-- Focus Letters: Ii, Tt, Nn (Page 18) -->
+    <div class="card">
+      <h2 class="card-title">🔤 Lesson 3 Focus Letters: Ii, Tt, Nn <span class="badge">Page 18</span></h2>
+      <p class="card-sub">Click any letter or word to hear its English pronunciation.</p>
+
+      <div id="focus-letters-grid" class="grid-3" style="margin-bottom:14px;"></div>
+
+      <!-- Compact Review Strip -->
+      <div style="background:var(--amber-soft); border:1px solid rgba(217,119,6,0.35); border-radius:12px; padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <span style="font-size:12.5px; font-weight:800; color:var(--amber);">⭐ Review Earlier Letters <span class="fa">(مرور حروف درس ۱ و ۲)</span>:</span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-sm btn-soft" onclick="speakLetter('A', this)">Aa 🔊</button>
+          <button class="btn btn-sm btn-soft" onclick="speakLetter('K', this)">Kk 🔊</button>
+          <button class="btn btn-sm btn-soft" onclick="speakLetter('M', this)">Mm 🔊</button>
+          <button class="btn btn-sm btn-soft" onclick="speakLetter('E', this)">Ee 🔊</button>
+          <button class="btn btn-sm btn-soft" onclick="speakLetter('B', this)">Bb 🔊</button>
+          <button class="btn btn-sm btn-soft" onclick="speakLetter('P', this)">Pp 🔊</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 18 Sounds & Letters Dialogue (Nader & Iman) + Talk to Your Teacher -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:0;">💬 Sounds &amp; Letters Dialogue <span class="badge badge-teal">Page 18 • Nader &amp; Iman</span></h2>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="playSoundsDialogue(this)">▶ Play Dialogue</button>
+      </div>
+
+      <div id="sounds-dlg-list" style="margin-bottom:14px;"></div>
+
+      <!-- Talk to Your Teacher Callout -->
+      <div style="background:var(--primary-soft); border:2px solid rgba(79,70,229,0.3); border-radius:14px; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div style="font-size:11.5px; font-weight:800; color:var(--primary); text-transform:uppercase;">Talk to Your Teacher (Page 18)</div>
+          <div style="font-size:15px; font-weight:900; margin-top:2px;">"How do you say this in English?"</div>
+          <div class="fa" style="font-size:12px; color:var(--text-muted);">این را به انگلیسی چطور می‌گویید؟</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="speakWord('How do you say this in English?', this)">🔊 Listen</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 4-Line English Notebook Tracing Canvas -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 class="card-title" style="font-size:15.5px;">✍️ 4-Line Notebook <span class="fa" style="font-size:12.5px; color:var(--text-muted);">(دفتر چهارخط تمرین نوشتن)</span></h3>
+            <div id="canvas-tip" style="font-size:12px; font-weight:700; color:var(--primary);">Trace the letter on the 4-line notebook.</div>
+          </div>
+          <button class="btn btn-sm btn-rose" onclick="clearCanvas()">Clear</button>
+        </div>
+
+        <div id="canvas-picker" class="pill-row"></div>
+
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:12px; font-weight:700;">
+          <span>Pen Color:</span>
+          <button onclick="setPen('#4f46e5')" style="width:22px;height:22px;border-radius:50%;background:#4f46e5;border:2px solid #cbd5e1;"></button>
+          <button onclick="setPen('#059669')" style="width:22px;height:22px;border-radius:50%;background:#059669;border:2px solid #cbd5e1;"></button>
+          <button onclick="setPen('#e11d48')" style="width:22px;height:22px;border-radius:50%;background:#e11d48;border:2px solid #cbd5e1;"></button>
+          <button onclick="setPen('#0f172a')" style="width:22px;height:22px;border-radius:50%;background:#0f172a;border:2px solid #cbd5e1;"></button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="notebook-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Number & Name Speller (Page 18 Activity 1) -->
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3 class="card-title" style="font-size:15.5px;">🔤 Number &amp; Name Speller <span class="fa" style="font-size:12.5px; color:var(--text-muted);">(هجی کردن اعداد و اسم‌ها)</span></h3>
+          <p class="card-sub">Pick a Lesson 3 word or type your own name/number, then click <strong>Spell It!</strong></p>
+
+          <div class="pill-row">
+            <button class="pill" onclick="fillSpeller('twelve')">twelve</button>
+            <button class="pill" onclick="fillSpeller('thirteen')">thirteen</button>
+            <button class="pill" onclick="fillSpeller('fourteen')">fourteen</button>
+            <button class="pill" onclick="fillSpeller('fifteen')">fifteen</button>
+            <button class="pill" onclick="fillSpeller('twenty')">twenty</button>
+            <button class="pill" onclick="fillSpeller('thirty')">thirty</button>
+            <button class="pill" onclick="fillSpeller('Bahman')">Bahman</button>
+            <button class="pill" onclick="fillSpeller('Nargess')">Nargess</button>
+            <button class="pill" onclick="fillSpeller('Iman')">Iman</button>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <input id="speller-input" class="input-field" type="text" value="thirteen" maxlength="18" placeholder="Type name or number..." oninput="renderSpellerTiles(-1)">
+            <button class="btn btn-amber" onclick="runSpeller(this)" style="flex-shrink:0;">🔤 Spell It!</button>
+          </div>
+
+          <div style="background:var(--surface-2); border:1.5px solid var(--border); border-radius:14px; padding:16px; text-align:center;">
+            <div id="speller-tiles" class="letter-tiles" style="margin-bottom:10px;"></div>
+            <div id="speller-dash" style="font-size:13.5px; font-weight:800; letter-spacing:2px; color:var(--primary);"></div>
+          </div>
+        </div>
+        <p class="fa" style="font-size:12px; color:var(--text-muted); margin-top:10px; text-align:right;">
+          روی هر حرف کلیک کنید تا صدای همان حرف پخش شود.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     MINIMAL FOOTER & TOAST
+========================================================= -->
+<footer class="app-footer">
+  Prospect 1 — Lesson 3: My Age | <span class="fa" style="color:#fbbf24;">تهیه کننده: محمد امین فلاح</span>
+</footer>
+
+<div id="toast" class="toast"><span id="toast-icon">ℹ️</span><span id="toast-msg"></span></div>
+
+<script>
+/* =========================================================
+   1. SAFE LOCALSTORAGE & TOAST
+========================================================= */
+const Store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  },
+  set(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+};
+
+let toastTimer = null;
+function showToast(msg, icon = 'ℹ️') {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* =========================================================
+   2. RELIABLE TEXT-TO-SPEECH ENGINE (SpeechManager)
+========================================================= */
+window._activeUtterances = [];
+
+const SpeechManager = {
+  selectedVoice: null,
+  token: 0,
+  timers: [],
+  activeBtn: null,
+
+  letterPhonetics: {
+    A:"ay", B:"bee", C:"see", D:"dee", E:"ee", F:"eff", G:"jee", H:"aitch",
+    I:"eye", J:"jay", K:"kay", L:"ell", M:"em", N:"en", O:"oh", P:"pee",
+    Q:"cue", R:"are", S:"ess", T:"tee", U:"you", V:"vee", W:"double you",
+    X:"ex", Y:"why", Z:"zee"
+  },
+
+  init() {
+    if (!('speechSynthesis' in window)) return;
+    const loadVoices = () => {
+      try {
+        const list = window.speechSynthesis.getVoices() || [];
+        const en = list.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (!en.length) return;
+        const prio = /(Natural|Online|Google US English|Samantha)/i;
+        this.selectedVoice =
+          en.find(v => prio.test(v.name) && v.lang === 'en-US') ||
+          en.find(v => prio.test(v.name)) ||
+          en.find(v => v.lang === 'en-US') ||
+          en.find(v => v.lang === 'en-GB') ||
+          en[0];
+      } catch (e) {}
+    };
+    loadVoices();
+    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  },
+
+  setBtn(btn) {
+    if (this.activeBtn) this.activeBtn.classList.remove('speaking');
+    this.activeBtn = btn || null;
+    if (this.activeBtn) this.activeBtn.classList.add('speaking');
+  },
+
+  clearTimers() {
+    this.timers.forEach(t => clearTimeout(t));
+    this.timers = [];
+  },
+
+  stop() {
+    this.token++;
+    this.clearTimers();
+    this.setBtn(null);
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    window._activeUtterances = [];
+    highlightConvLine(-1);
+  },
+
+  _make(text, rate = 0.85) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = this.selectedVoice ? this.selectedVoice.lang : 'en-US';
+    u.rate = rate;
+    u.pitch = 1.0;
+    if (this.selectedVoice) u.voice = this.selectedVoice;
+    return u;
+  },
+
+  speak(text, btn = null, onEnd = null, rate = 0.85) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Text-to-Speech is not supported in this browser.', '⚠️');
+      return;
+    }
+    this.stop();
+    const tok = this.token;
+    this.setBtn(btn);
+
+    this.timers.push(setTimeout(() => {
+      if (tok !== this.token) return;
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        const u = this._make(text, rate);
+        window._activeUtterances.push(u);
+        const done = () => {
+          const i = window._activeUtterances.indexOf(u);
+          if (i > -1) window._activeUtterances.splice(i, 1);
+          if (tok === this.token) {
+            this.setBtn(null);
+            if (onEnd) onEnd();
+          }
+        };
+        u.onend = done;
+        u.onerror = done;
+        window.speechSynthesis.speak(u);
+      } catch (e) { this.setBtn(null); }
+    }, 50));
+  },
+
+  spell(word, onLetter = null, onDone = null, btn = null) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Text-to-Speech is not supported in this browser.', '⚠️');
+      return;
+    }
+    const letters = String(word).replace(/[^a-zA-Z]/g, '').toUpperCase().split('');
+    if (!letters.length) return;
+    this.stop();
+    const tok = this.token;
+    this.setBtn(btn);
+
+    const runLetter = (idx) => {
+      if (tok !== this.token) return;
+      if (idx >= letters.length) {
+        this.setBtn(null);
+        if (onDone) onDone();
+        return;
+      }
+      const ch = letters[idx];
+      if (onLetter) onLetter(idx, ch);
+      const u = this._make(this.letterPhonetics[ch] || ch, 0.78);
+      window._activeUtterances.push(u);
+      const next = () => {
+        const i = window._activeUtterances.indexOf(u);
+        if (i > -1) window._activeUtterances.splice(i, 1);
+        if (tok !== this.token) return;
+        this.timers.push(setTimeout(() => runLetter(idx + 1), 180));
+      };
+      u.onend = next;
+      u.onerror = next;
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      window.speechSynthesis.speak(u);
+    };
+
+    this.timers.push(setTimeout(() => {
+      if (tok !== this.token) return;
+      const intro = this._make(word, 0.85);
+      window._activeUtterances.push(intro);
+      const after = () => {
+        const i = window._activeUtterances.indexOf(intro);
+        if (i > -1) window._activeUtterances.splice(i, 1);
+        if (tok !== this.token) return;
+        this.timers.push(setTimeout(() => runLetter(0), 220));
+      };
+      intro.onend = after;
+      intro.onerror = after;
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      window.speechSynthesis.speak(intro);
+    }, 50));
+  },
+
+  playSequence(items, onStep = null, onEnd = null, btn = null) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Text-to-Speech is not supported in this browser.', '⚠️');
+      return;
+    }
+    this.stop();
+    const tok = this.token;
+    this.setBtn(btn);
+
+    const run = (idx) => {
+      if (tok !== this.token) return;
+      if (idx >= items.length) {
+        this.setBtn(null);
+        if (onEnd) onEnd();
+        return;
+      }
+      const item = items[idx];
+      if (onStep) onStep(idx, item);
+
+      if (item.type === 'spell') {
+        const letters = String(item.word).replace(/[^a-zA-Z]/g, '').toUpperCase().split('');
+        const sub = (li) => {
+          if (tok !== this.token) return;
+          if (li >= letters.length) {
+            this.timers.push(setTimeout(() => run(idx + 1), 240));
+            return;
+          }
+          const ch = letters[li];
+          const u = this._make(this.letterPhonetics[ch] || ch, 0.78);
+          window._activeUtterances.push(u);
+          const n = () => {
+            const i = window._activeUtterances.indexOf(u);
+            if (i > -1) window._activeUtterances.splice(i, 1);
+            if (tok !== this.token) return;
+            this.timers.push(setTimeout(() => sub(li + 1), 160));
+          };
+          u.onend = n; u.onerror = n;
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          window.speechSynthesis.speak(u);
+        };
+        sub(0);
+      } else {
+        const text = typeof item === 'string' ? item : item.text;
+        const u = this._make(text, 0.85);
+        window._activeUtterances.push(u);
+        const n = () => {
+          const i = window._activeUtterances.indexOf(u);
+          if (i > -1) window._activeUtterances.splice(i, 1);
+          if (tok !== this.token) return;
+          this.timers.push(setTimeout(() => run(idx + 1), 240));
+        };
+        u.onend = n; u.onerror = n;
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.speak(u);
+      }
+    };
+
+    this.timers.push(setTimeout(() => run(0), 50));
+  }
+};
+
+function speakWord(text, btn, ev) {
+  if (ev) ev.stopPropagation();
+  SpeechManager.speak(text, btn);
+}
+
+function speakLetter(ch, btn, ev) {
+  if (ev) ev.stopPropagation();
+  const up = String(ch).toUpperCase();
+  SpeechManager.speak(SpeechManager.letterPhonetics[up] || up, btn, null, 0.78);
+}
+
+/* =========================================================
+   3. SCORE & SECTION NAVIGATION
+========================================================= */
+let score = Store.get('p1_l3_score', 0);
+const scoredKeys = new Set();
+
+function addScore(pts, key = null) {
+  if (key && scoredKeys.has(key)) return;
+  if (key) scoredKeys.add(key);
+  score += pts;
+  Store.set('p1_l3_score', score);
+  document.getElementById('score-val').textContent = score;
+  const pill = document.getElementById('score-pill');
+  pill.classList.remove('pop');
+  void pill.offsetWidth;
+  pill.classList.add('pop');
+}
+
+function switchSection(id) {
+  SpeechManager.stop();
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`sec-${id}`).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`nav-${id}`).classList.add('active');
+  if (id === 'sounds') setTimeout(resizeCanvas, 50);
+}
+
+/* =========================================================
+   4. SECTION 1: PHOTO DICTIONARY (65 WORDS) & BIRTHDAY PICKER
+========================================================= */
+const DICT_WORDS = [
+  // Numbers 1-100 (pp. 55-57) — 28 items
+  { id:1, cat:'numbers', vis:'1', en:'one', fa:'یک', ex:'I have one brother.' },
+  { id:2, cat:'numbers', vis:'2', en:'two', fa:'دو', ex:'Two friends.' },
+  { id:3, cat:'numbers', vis:'3', en:'three', fa:'سه', ex:'Lesson three is My Age.' },
+  { id:4, cat:'numbers', vis:'4', en:'four', fa:'چهار', ex:'Four seasons.' },
+  { id:5, cat:'numbers', vis:'5', en:'five', fa:'پنج', ex:'Five books.' },
+  { id:6, cat:'numbers', vis:'6', en:'six', fa:'شش', ex:'Six students.' },
+  { id:7, cat:'numbers', vis:'7', en:'seven', fa:'هفت', ex:'Seven days in a week.' },
+  { id:8, cat:'numbers', vis:'8', en:'eight', fa:'هشت', ex:'She is eight years old.' },
+  { id:9, cat:'numbers', vis:'9', en:'nine', fa:'نه', ex:'Nine comes before ten.' },
+  { id:10, cat:'numbers', vis:'10', en:'ten', fa:'ده', ex:'Count from one to ten.' },
+  { id:11, cat:'numbers', vis:'11', en:'eleven', fa:'یازده', ex:'He is eleven years old.' },
+  { id:12, cat:'numbers', vis:'12', en:'twelve', fa:'دوازده', ex:"I'm twelve years old." },
+  { id:13, cat:'numbers', vis:'13', en:'thirteen', fa:'سیزده', ex:"He's thirteen." },
+  { id:14, cat:'numbers', vis:'14', en:'fourteen', fa:'چهارده', ex:'My brother is fourteen.' },
+  { id:15, cat:'numbers', vis:'15', en:'fifteen', fa:'پانزده', ex:'Fifteen days.' },
+  { id:16, cat:'numbers', vis:'16', en:'sixteen', fa:'شانزده', ex:'Page sixteen.' },
+  { id:17, cat:'numbers', vis:'17', en:'seventeen', fa:'هفده', ex:'Seventeen students.' },
+  { id:18, cat:'numbers', vis:'18', en:'eighteen', fa:'هجده', ex:'He is eighteen.' },
+  { id:19, cat:'numbers', vis:'19', en:'nineteen', fa:'نوزده', ex:'Nineteen comes before twenty.' },
+  { id:20, cat:'numbers', vis:'20', en:'twenty', fa:'بیست', ex:'Count from one to twenty.' },
+  { id:21, cat:'numbers', vis:'30', en:'thirty', fa:'سی', ex:'No, thirteen, not thirty!' },
+  { id:22, cat:'numbers', vis:'40', en:'forty', fa:'چهل', ex:'My father is forty.' },
+  { id:23, cat:'numbers', vis:'50', en:'fifty', fa:'پنجاه', ex:'Fifty pages.' },
+  { id:24, cat:'numbers', vis:'60', en:'sixty', fa:'شصت', ex:'Sixty minutes.' },
+  { id:25, cat:'numbers', vis:'70', en:'seventy', fa:'هفتاد', ex:'Seventy years.' },
+  { id:26, cat:'numbers', vis:'80', en:'eighty', fa:'هشتاد', ex:'Eighty books.' },
+  { id:27, cat:'numbers', vis:'90', en:'ninety', fa:'نود', ex:'Ninety students.' },
+  { id:28, cat:'numbers', vis:'100', en:'one hundred', fa:'صد', ex:'Count to one hundred.' },
+
+  // Days & Time (p. 53) — 13 items
+  { id:29, cat:'days', vis:'📅', en:'Saturday', fa:'شنبه', ex:'Saturday is the first day of the week.' },
+  { id:30, cat:'days', vis:'📅', en:'Sunday', fa:'یکشنبه', ex:'We go to school on Sunday.' },
+  { id:31, cat:'days', vis:'📅', en:'Monday', fa:'دوشنبه', ex:'Monday is a school day.' },
+  { id:32, cat:'days', vis:'📅', en:'Tuesday', fa:'سه‌شنبه', ex:'My birthday is on Tuesday.' },
+  { id:33, cat:'days', vis:'📅', en:'Wednesday', fa:'چهارشنبه', ex:'Wednesday is in the middle of the week.' },
+  { id:34, cat:'days', vis:'📅', en:'Thursday', fa:'پنجشنبه', ex:'Thursday is the weekend.' },
+  { id:35, cat:'days', vis:'🕌', en:'Friday', fa:'جمعه', ex:'Friday is a holiday.' },
+  { id:36, cat:'days', vis:'🗓️', en:'date', fa:'تاریخ', ex:'Talking about dates.' },
+  { id:37, cat:'days', vis:'🌙', en:'month', fa:'ماه', ex:'Which month is your birthday in?' },
+  { id:38, cat:'days', vis:'📆', en:'year', fa:'سال', ex:'Twelve months in a year.' },
+  { id:39, cat:'days', vis:'🎂', en:'birthday', fa:'تولد', ex:"When's your birthday?" },
+  { id:40, cat:'days', vis:'🎈', en:'age', fa:'سن', ex:'Lesson 3 is about my age.' },
+  { id:41, cat:'days', vis:'☀️', en:'today', fa:'امروز', ex:"It's my birthday today." },
+
+  // English Months (p. 54) — 12 items
+  { id:42, cat:'en_months', vis:'❄️', en:'January', fa:'ژانویه', ex:'January is in winter.' },
+  { id:43, cat:'en_months', vis:'❄️', en:'February', fa:'فوریه', ex:'February is the second month.' },
+  { id:44, cat:'en_months', vis:'🌱', en:'March', fa:'مارس', ex:'Spring starts in March.' },
+  { id:45, cat:'en_months', vis:'🌸', en:'April', fa:'آوریل', ex:'April is in spring.' },
+  { id:46, cat:'en_months', vis:'🌷', en:'May', fa:'مه', ex:'My birthday is in May.' },
+  { id:47, cat:'en_months', vis:'☀️', en:'June', fa:'ژوئن', ex:'Summer starts in June.' },
+  { id:48, cat:'en_months', vis:'☀️', en:'July', fa:'ژوئیه', ex:'July is warm.' },
+  { id:49, cat:'en_months', vis:'🌻', en:'August', fa:'اوت', ex:'August is a summer month.' },
+  { id:50, cat:'en_months', vis:'🍂', en:'September', fa:'سپتامبر', ex:'School starts in September.' },
+  { id:51, cat:'en_months', vis:'🍁', en:'October', fa:'اکتبر', ex:'October is in fall.' },
+  { id:52, cat:'en_months', vis:'🍁', en:'November', fa:'نوامبر', ex:'November is cool.' },
+  { id:53, cat:'en_months', vis:'⛄', en:'December', fa:'دسامبر', ex:'December is in winter.' },
+
+  // Iranian Months (p. 19) — 12 items
+  { id:54, cat:'fa_months', vis:'🌱', en:'Farvardin', fa:'فروردین', ex:'Nowruz is in Farvardin.' },
+  { id:55, cat:'fa_months', vis:'🌸', en:'Ordibehesht', fa:'اردیبهشت', ex:'My birthday is in Ordibehesht.' },
+  { id:56, cat:'fa_months', vis:'🌷', en:'Khordad', fa:'خرداد', ex:'It is in Khordad.' },
+  { id:57, cat:'fa_months', vis:'☀️', en:'Tir', fa:'تیر', ex:'Summer starts in Tir.' },
+  { id:58, cat:'fa_months', vis:'☀️', en:'Mordad', fa:'مرداد', ex:'My birthday is in Mordad.' },
+  { id:59, cat:'fa_months', vis:'🌻', en:'Shahrivar', fa:'شهریور', ex:'It is in Shahrivar.' },
+  { id:60, cat:'fa_months', vis:'🍂', en:'Mehr', fa:'مهر', ex:"It's in Mehr." },
+  { id:61, cat:'fa_months', vis:'🍁', en:'Aban', fa:'آبان', ex:'My birthday is in Aban.' },
+  { id:62, cat:'fa_months', vis:'🍁', en:'Azar', fa:'آذر', ex:'It is in Azar.' },
+  { id:63, cat:'fa_months', vis:'❄️', en:'Day', fa:'دی', ex:'Winter starts in Day.' },
+  { id:64, cat:'fa_months', vis:'❄️', en:'Bahman', fa:'بهمن', ex:"It's in Bahman." },
+  { id:65, cat:'fa_months', vis:'⛄', en:'Esfand', fa:'اسفند', ex:"Maryam's birthday is in Esfand." }
+];
+
+const IRANIAN_MONTHS = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Day','Bahman','Esfand'];
+let dictFilter = 'all';
+let learnedSet = new Set(Store.get('p1_l3_learned', []));
+
+function setDictFilter(cat, btn) {
+  dictFilter = cat;
+  document.querySelectorAll('#dict-filters .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderDict();
+}
+
+function updateLearnedUI() {
+  const n = learnedSet.size;
+  document.getElementById('learned-count').textContent = `${n} / ${DICT_WORDS.length}`;
+  document.getElementById('learned-bar').style.width = `${(n / DICT_WORDS.length) * 100}%`;
+}
+
+function toggleLearned(id, ev) {
+  ev.stopPropagation();
+  if (learnedSet.has(id)) learnedSet.delete(id);
+  else { learnedSet.add(id); addScore(5, `dict-${id}`); }
+  Store.set('p1_l3_learned', [...learnedSet]);
+  updateLearnedUI();
+  renderDict();
+}
+
+function resetLearned() {
+  learnedSet.clear();
+  Store.set('p1_l3_learned', []);
+  updateLearnedUI();
+  renderDict();
+}
+
+function spellDictWord(id, btn, ev) {
+  ev.stopPropagation();
+  const item = DICT_WORDS.find(w => w.id === id);
+  if (!item) return;
+  const letters = item.en.replace(/[^a-zA-Z]/g, '').toUpperCase().split('');
+  const banner = document.getElementById('dict-spell-banner');
+  document.getElementById('dict-spell-word').textContent = item.en;
+  document.getElementById('dict-spell-tiles').innerHTML = letters.map((c, i) => `<span id="dst-${i}" class="letter-tile">${c}</span>`).join('');
+  banner.classList.add('show');
+  SpeechManager.spell(item.en, (idx) => {
+    letters.forEach((_, i) => {
+      const el = document.getElementById(`dst-${i}`);
+      if (el) el.classList.toggle('active', i === idx);
+    });
+  }, () => {
+    letters.forEach((_, i) => {
+      const el = document.getElementById(`dst-${i}`);
+      if (el) el.classList.remove('active');
+    });
+  }, btn);
+}
+
+function closeDictSpell() {
+  SpeechManager.stop();
+  document.getElementById('dict-spell-banner').classList.remove('show');
+}
+
+function renderDict() {
+  const q = document.getElementById('dict-search').value.trim().toLowerCase();
+  const list = DICT_WORDS.filter(w =>
+    (dictFilter === 'all' || w.cat === dictFilter) &&
+    (w.en.toLowerCase().includes(q) || w.fa.includes(q) || w.vis.includes(q))
+  );
+  const grid = document.getElementById('dict-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--text-muted);font-weight:700;">No words found.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(w => {
+    const isL = learnedSet.has(w.id);
+    return `
+      <div class="flip-card ${isL ? 'learned' : ''}" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="vc-top">
+              <span class="badge">${w.cat === 'numbers' ? 'Number' : w.cat === 'days' ? 'Day/Time' : 'Month'}</span>
+              ${isL ? '<span class="fa" style="font-size:11px;font-weight:800;color:var(--emerald);">یاد گرفتم ✅</span>' : ''}
+            </div>
+            <div class="vc-center">
+              <div class="vc-visual">${w.vis}</div>
+              <div class="vc-word">${w.en}</div>
+            </div>
+            <div>
+              <div class="vc-actions">
+                <button class="btn btn-sm btn-soft" onclick="speakWord('${w.en.replace(/'/g,"\\'")}', this, event)">🔊 Listen</button>
+                <button class="btn btn-sm btn-soft" onclick="spellDictWord(${w.id}, this, event)">🔤 Spell</button>
+              </div>
+              <div class="vc-hint">Click to flip</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="vc-top">
+              <strong style="font-size:12.5px;color:#fde68a;">${w.en}</strong>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,0.22);color:#fff;" onclick="speakWord('${w.ex.replace(/'/g,"\\'")}', this, event)">🔊 Listen</button>
+            </div>
+            <div class="vc-center" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="vc-fa fa">${w.fa}</div>
+              <div class="vc-ex">"${w.ex}"</div>
+            </div>
+            <button class="btn btn-sm fa" style="width:100%;background:${isL ? '#10b981' : 'rgba(255,255,255,0.22)'};color:#fff;" onclick="toggleLearned(${w.id}, event)">
+              ${isL ? 'یاد گرفتم ✅' : 'یاد گرفتم'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Page 19 Interactive Birthday Picker
+let bpMonth = 'Bahman';
+let bpDay = 12;
+
+function renderBirthdayPicker() {
+  document.getElementById('bp-months').innerHTML = IRANIAN_MONTHS.map(m => `
+    <button class="pick-btn ${bpMonth === m ? 'selected' : ''}" onclick="selectBpMonth('${m}')">${m}</button>
+  `).join('');
+
+  document.getElementById('bp-days').innerHTML = Array.from({length: 31}, (_, i) => i + 1).map(d => `
+    <button class="pick-btn ${bpDay === d ? 'selected' : ''}" onclick="selectBpDay(${d})">${d}</button>
+  `).join('');
+
+  document.getElementById('bp-sentence').textContent = `My birthday is in ${bpMonth}. It's ${bpDay} ${bpMonth}!`;
+}
+
+function selectBpMonth(m) {
+  bpMonth = m;
+  renderBirthdayPicker();
+  SpeechManager.speak(m);
+}
+function selectBpDay(d) {
+  bpDay = d;
+  renderBirthdayPicker();
+  SpeechManager.speak(String(d));
+}
+function speakBirthdayPicker(btn) {
+  SpeechManager.speak(`My birthday is in ${bpMonth}. It's ${bpDay} ${bpMonth}!`, btn);
+  addScore(5, 'bp-used');
+}
+
+/* =========================================================
+   5. SECTION 2: CONVERSATION (PAGE 16 & PAGE 21)
+========================================================= */
+let taherehMonth = 'Bahman';
+let showConvFa = false;
+
+function getMainConvLines() {
+  return [
+    { sp:'Teacher', av:'👩🏻‍🏫', en:'Nargess, when is your birthday?', fa:'نرگس، تولدت کی است؟' },
+    { sp:'Nargess', av:'👧🏻', en:"It's in Mehr.", fa:'در مهر است.' },
+    { sp:'Teacher', av:'👩🏻‍🏫', en:'Really? How old are you now?', fa:'واقعاً؟ الان چند سالت است؟' },
+    { sp:'Nargess', av:'👧🏻', en:"I'm 12.", fa:'۱۲ سالم است.' },
+    { sp:'Teacher', av:'👩🏻‍🏫', en:'What about you, Tahereh?', fa:'تو چطور، طاهره؟' },
+    { sp:'Tahereh', av:'👧🏻', en:`My birthday is in ${taherehMonth}.`, isDropdown:true, fa:`تولد من در ${taherehMonth} است.` }
+  ];
+}
+
+function renderMainConv() {
+  const lines = getMainConvLines();
+  const wrap = document.getElementById('main-conv-list');
+  wrap.className = showConvFa ? 'show-fa' : '';
+  wrap.innerHTML = lines.map((l, i) => `
+    <div id="cline-${i}" class="chat-line">
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <span style="font-size:22px;">${l.av}</span>
+        <div>
+          <div style="font-size:14.5px; font-weight:700;">
+            <strong style="color:var(--primary);">${l.sp}:</strong>
+            ${l.isDropdown
+              ? `My birthday is in <select id="tahereh-month-sel" onchange="onTaherehMonthChange(this.value)" style="padding:3px 8px;border-radius:8px;border:1.5px solid var(--primary);background:#fff;font-weight:800;color:var(--primary);">${IRANIAN_MONTHS.map(m => `<option value="${m}" ${m === taherehMonth ? 'selected' : ''}>${m}</option>`).join('')}</select>.`
+              : l.en}
+          </div>
+          <div class="chat-fa fa">${l.fa}</div>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-soft" onclick="playConvLine(${i}, this)">🔊</button>
+    </div>
+  `).join('');
+}
+
+function onTaherehMonthChange(val) {
+  taherehMonth = val;
+  renderMainConv();
+}
+
+function highlightConvLine(idx) {
+  document.querySelectorAll('#main-conv-list .chat-line').forEach(el => el.classList.remove('active-line'));
+  const el = document.getElementById(`cline-${idx}`);
+  if (el) el.classList.add('active-line');
+}
+
+function playConvLine(idx, btn) {
+  const lines = getMainConvLines();
+  highlightConvLine(idx);
+  SpeechManager.speak(lines[idx].en, btn, () => highlightConvLine(-1));
+}
+
+function playMainConv(btn) {
+  const lines = getMainConvLines();
+  SpeechManager.playSequence(
+    lines.map(l => ({ type:'text', text:l.en })),
+    (i) => highlightConvLine(i),
+    () => highlightConvLine(-1),
+    btn
+  );
+  addScore(5, 'conv-full');
+}
+
+function toggleConvFa() {
+  showConvFa = !showConvFa;
+  document.getElementById('conv-fa-btn').innerHTML = showConvFa
+    ? '👁 Hide Persian Meaning <span class="fa">(مخفی کردن معنی)</span>'
+    : '👁 Show Persian Meaning <span class="fa">(معنی فارسی)</span>';
+  document.getElementById('main-conv-list').className = showConvFa ? 'show-fa' : '';
+}
+
+// Page 21: Your Conversation Builder
+function initYourConv() {
+  const opts = IRANIAN_MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
+  document.getElementById('yc-month').innerHTML = opts;
+  document.getElementById('yc-fmonth').innerHTML = opts;
+  document.getElementById('yc-month').value = 'Mehr';
+  document.getElementById('yc-fmonth').value = 'Bahman';
+  renderYourConv();
+}
+
+function getYourConvLines() {
+  const name = document.getElementById('yc-name').value.trim() || 'Ali';
+  const age = document.getElementById('yc-age').value;
+  const month = document.getElementById('yc-month').value;
+  const fname = document.getElementById('yc-fname').value.trim() || 'Reza';
+  const fage = document.getElementById('yc-fage').value;
+  const fmonth = document.getElementById('yc-fmonth').value;
+
+  return [
+    { sp:name, text:'How old are you?' },
+    { sp:fname, text:`I'm ${fage}. How about you?` },
+    { sp:name, text:`I'm ${age}. When's your birthday?` },
+    { sp:fname, text:`It's in ${fmonth}. What about you?` },
+    { sp:name, text:`My birthday is in ${month}.` },
+    { sp:fname, text:'Happy Birthday!' }
+  ];
+}
+
+function renderYourConv() {
+  const lines = getYourConvLines();
+  document.getElementById('yc-output').innerHTML = lines.map(l => `
+    <div class="chat-line" style="margin-bottom:6px;">
+      <div style="font-size:13.5px; font-weight:700;"><strong style="color:var(--teal);">${l.sp}:</strong> ${l.text}</div>
+      <button class="btn btn-sm btn-soft" onclick="speakWord('${l.text.replace(/'/g,"\\'")}', this)">🔊</button>
+    </div>
+  `).join('');
+}
+
+function playYourConv(btn) {
+  const lines = getYourConvLines();
+  SpeechManager.playSequence(lines.map(l => l.text), null, null, btn);
+  addScore(5, 'yc-play');
+}
+
+/* =========================================================
+   6. SECTION 3: PRACTICES (4 SUB-TABS)
+========================================================= */
+function switchPractice(id, btn) {
+  SpeechManager.stop();
+  ['quiz', 'listen', 'ear', 'scramble'].forEach(k => document.getElementById(`prac-${k}`).style.display = k === id ? 'block' : 'none');
+  document.querySelectorAll('#sec-prac > .pill-row .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// --- PRACTICE 1: 10-QUESTION QUIZ ---
+const QUIZ_DATA = [
+  { q:"A: _____ old are you?  B: I'm 12.", opts:["When","How","What","Who"], ans:1, exp:"Use 'How old are you?' to ask age.", fa:"برای پرسیدن سن از How old استفاده می‌کنیم." },
+  { q:"A: When's your birthday?  B: It's _____ Bahman.", opts:["on","at","in","to"], ans:2, exp:"Always use 'in' before months.", fa:"قبل از ماه‌ها همیشه حرف اضافه in می‌آید." },
+  { q:"A: _____ is your birthday?  B: It's in Mehr.", opts:["How","When","Who","What"], ans:1, exp:"Use 'When' to ask about dates.", fa:"برای پرسیدن زمان تولد از When استفاده می‌کنیم." },
+  { q:"How do you spell 12 in English?", opts:["twelv","twelve","twelf","twenty"], ans:1, exp:"12 is spelled T-W-E-L-V-E.", fa:"املای صحیح عدد ۱۲ twelve است." },
+  { q:"How do you spell 13 in English?", opts:["thirty","thirten","thirteen","therteen"], ans:2, exp:"13 is spelled T-H-I-R-T-E-E-N.", fa:"املای صحیح عدد ۱۳ thirteen است." },
+  { q:"How do you spell 30 in English?", opts:["thirteen","thirty","threety","thirthy"], ans:1, exp:"30 is spelled T-H-I-R-T-Y.", fa:"املای صحیح عدد ۳۰ thirty است." },
+  { q:"It's my birthday today!  Friend: _____", opts:["How old are you?","Happy birthday!","In Bahman.","I'm 12."], ans:1, exp:"Say 'Happy birthday!' to celebrate.", fa:"برای تبریک تولد می‌گوییم Happy birthday!" },
+  { q:"I'm 12 years old. _____ about you?", opts:["When","How","What","Both How & What"], ans:3, exp:"Both 'How about you?' and 'What about you?' are used in Lesson 3!", fa:"هر دو عبارت How about you? و What about you? درست هستند." },
+  { q:"Which day comes after Tuesday?", opts:["Monday","Wednesday","Thursday","Sunday"], ans:1, exp:"Tuesday → Wednesday → Thursday.", fa:"بعد از سه‌شنبه، چهارشنبه (Wednesday) می‌آید." },
+  { q:"A: How old is your brother?  B: _____ 13.", opts:["I'm","She's","He's","It's"], ans:2, exp:"Use 'He's' for a brother.", fa:"برای برادر از ضمیر He's استفاده می‌کنیم." }
+];
+
+let qIdx = 0, qRight = 0;
+
+function renderQuiz() {
+  const item = QUIZ_DATA[qIdx];
+  document.getElementById('quiz-counter').textContent = `Question ${qIdx + 1} / ${QUIZ_DATA.length}`;
+  document.getElementById('quiz-bar').style.width = `${((qIdx + 1) / QUIZ_DATA.length) * 100}%`;
+  document.getElementById('quiz-body').innerHTML = `
+    <div style="font-size:16px; font-weight:800; padding:14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:14px;">
+      ${qIdx + 1}. ${item.q}
+    </div>
+    <div class="grid-2" style="margin-bottom:12px;">
+      ${item.opts.map((o, i) => `<button id="qo-${i}" class="opt-btn" onclick="pickQuiz(${i})">${o}</button>`).join('')}
+    </div>
+    <div id="q-exp" style="display:none; padding:12px; border-radius:12px; font-size:13px; font-weight:700; margin-bottom:12px;"></div>
+    <div style="text-align:right;">
+      <button id="q-next" class="btn btn-primary" style="display:none;" onclick="nextQuiz()">${qIdx < QUIZ_DATA.length - 1 ? 'Next →' : 'See Results 🏆'}</button>
+    </div>
+  `;
+}
+
+function pickQuiz(i) {
+  const item = QUIZ_DATA[qIdx];
+  document.querySelectorAll('#quiz-body .opt-btn').forEach(b => b.disabled = true);
+  const exp = document.getElementById('q-exp');
+  exp.style.display = 'block';
+  if (i === item.ans) {
+    qRight++;
+    document.getElementById(`qo-${i}`).classList.add('correct');
+    exp.style.background = 'var(--emerald-soft)';
+    exp.style.color = 'var(--emerald)';
+    exp.innerHTML = `✅ Correct! (+10 ⭐) ${item.exp} <span class="fa" style="display:block;margin-top:4px;">${item.fa}</span>`;
+    addScore(10, `q-${qIdx}`);
+  } else {
+    document.getElementById(`qo-${i}`).classList.add('wrong');
+    document.getElementById(`qo-${item.ans}`).classList.add('correct');
+    exp.style.background = 'var(--rose-soft)';
+    exp.style.color = 'var(--rose)';
+    exp.innerHTML = `❌ Not quite! ${item.exp} <span class="fa" style="display:block;margin-top:4px;">${item.fa}</span>`;
+  }
+  document.getElementById('q-next').style.display = 'inline-flex';
+}
+
+function nextQuiz() {
+  if (qIdx < QUIZ_DATA.length - 1) { qIdx++; renderQuiz(); }
+  else {
+    document.getElementById('quiz-body').innerHTML = `
+      <div style="text-align:center; padding:24px 10px;">
+        <div style="font-size:48px;">🏆</div>
+        <h3 style="font-size:20px; font-weight:900; margin:8px 0;">Quiz Complete!</h3>
+        <p style="font-size:15px; font-weight:700; margin-bottom:14px;">Score: <strong style="color:var(--emerald);">${qRight} / ${QUIZ_DATA.length}</strong></p>
+        <button class="btn btn-primary" onclick="resetQuiz()">🔄 Try Again</button>
+      </div>
+    `;
+  }
+}
+function resetQuiz() { qIdx = 0; qRight = 0; renderQuiz(); }
+
+// --- PRACTICE 2: LISTENING PAGE 20 (4 ROUNDS) ---
+const LISTEN_ROUNDS = [
+  {
+    id:'r1', title:'Conversation 1 (Page 20)',
+    days:[11, 12, 13], ansDay:12,
+    months:['Bahman', 'Mordad', 'Azar'], ansMonth:'Bahman',
+    audio:"A: When is your birthday? B: It's on 12 Bahman.",
+    seq:["When is your birthday?", "It's on twelve Bahman."]
+  },
+  {
+    id:'r2', title:'Conversation 2 (Page 20)',
+    days:[15, 17, 19], ansDay:17,
+    months:['Tir', 'Day', 'Mehr'], ansMonth:'Mehr',
+    audio:"A: When's your birthday? B: My birthday is on 17 Mehr.",
+    seq:["When's your birthday?", "My birthday is on seventeen Mehr."]
+  },
+  {
+    id:'r3', title:'Conversation 3 (Extra Practice)',
+    days:[14, 20, 24], ansDay:14,
+    months:['Farvardin', 'Esfand', 'Aban'], ansMonth:'Esfand',
+    audio:"A: When is Maryam's birthday? B: It's on 14 Esfand.",
+    seq:["When is Maryam's birthday?", "It's on fourteen Esfand."]
+  },
+  {
+    id:'r4', title:'Conversation 4 (Extra Practice)',
+    days:[13, 18, 30], ansDay:18,
+    months:['Ordibehesht', 'Khordad', 'Shahrivar'], ansMonth:'Khordad',
+    audio:"A: When is your brother's birthday? B: It's on 18 Khordad.",
+    seq:["When is your brother's birthday?", "It's on eighteen Khordad."]
+  }
+];
+
+function renderListening() {
+  document.getElementById('listen-body').innerHTML = LISTEN_ROUNDS.map((r, i) => `
+    <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <strong style="font-size:14px; color:var(--primary);">${r.title}</strong>
+        <button class="btn btn-sm btn-primary" onclick="playListenRound(${i}, this)">🔊 Play Audio</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Day <span class="fa">(روز)</span>:</div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            ${r.days.map(d => `<label style="font-size:14px; font-weight:700; cursor:pointer;"><input type="radio" name="lday_${i}" value="${d}"> ${d}</label>`).join('')}
+          </div>
+        </div>
+        <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Month <span class="fa">(ماه)</span>:</div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            ${r.months.map(m => `<label style="font-size:14px; font-weight:700; cursor:pointer;"><input type="radio" name="lmon_${i}" value="${m}"> ${m}</label>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+        <span id="lres_${i}" style="font-size:12.5px; font-weight:800;"></span>
+        <div style="display:flex; gap:6px;">
+          <button id="ltr_btn_${i}" class="btn btn-sm btn-soft" style="display:none;" onclick="toggleListenTr(${i})">👁 Transcript</button>
+          <button class="btn btn-sm btn-teal" onclick="checkListenRound(${i})">Check Answer ✓</button>
+        </div>
+      </div>
+      <div id="ltr_${i}" style="display:none; margin-top:8px; padding:8px 10px; border-radius:8px; background:#fff; border:1px solid var(--border); font-size:12.5px; font-weight:600; color:var(--text-muted);">${r.audio}</div>
+    </div>
+  `).join('');
+}
+
+function playListenRound(i, btn) {
+  SpeechManager.playSequence(LISTEN_ROUNDS[i].seq, null, null, btn);
+}
+
+function checkListenRound(i) {
+  const r = LISTEN_ROUNDS[i];
+  const d = document.querySelector(`input[name="lday_${i}"]:checked`);
+  const m = document.querySelector(`input[name="lmon_${i}"]:checked`);
+  const res = document.getElementById(`lres_${i}`);
+  if (!d || !m) { res.style.color = 'var(--amber)'; res.textContent = 'Please select both Day and Month.'; return; }
+  document.getElementById(`ltr_btn_${i}`).style.display = 'inline-flex';
+  if (Number(d.value) === r.ansDay && m.value === r.ansMonth) {
+    res.style.color = 'var(--emerald)';
+    res.textContent = `✅ Correct! ${r.ansDay} ${r.ansMonth} (+10 ⭐)`;
+    addScore(10, `lis-${r.id}`);
+  } else {
+    res.style.color = 'var(--rose)';
+    res.textContent = '❌ Listen again and try one more time!';
+  }
+}
+
+function toggleListenTr(i) {
+  const el = document.getElementById(`ltr_${i}`);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// --- PRACTICE 3: 13 VS 30 EAR TRAINER (8 ROUNDS) ---
+const EAR_ROUNDS = [
+  { pair:[[13,'thirteen'],[30,'thirty']], target:0 },
+  { pair:[[14,'fourteen'],[40,'forty']], target:1 },
+  { pair:[[15,'fifteen'],[50,'fifty']], target:0 },
+  { pair:[[16,'sixteen'],[60,'sixty']], target:1 },
+  { pair:[[17,'seventeen'],[70,'seventy']], target:0 },
+  { pair:[[18,'eighteen'],[80,'eighty']], target:1 },
+  { pair:[[19,'nineteen'],[90,'ninety']], target:0 },
+  { pair:[[13,'thirteen'],[30,'thirty']], target:1 }
+];
+let earIdx = 0, earScore = 0;
+
+function renderEar() {
+  if (earIdx >= EAR_ROUNDS.length) {
+    document.getElementById('ear-counter').textContent = 'Done!';
+    document.getElementById('ear-body').innerHTML = `
+      <div style="font-size:44px;">👂🏆</div>
+      <h3 style="margin:8px 0;">Great Listening!</h3>
+      <p style="font-weight:700; margin-bottom:12px;">You got <strong style="color:var(--emerald);">${earScore} / ${EAR_ROUNDS.length}</strong> right.</p>
+      <button class="btn btn-primary" onclick="earIdx=0;earScore=0;renderEar();">🔄 Play Again</button>
+    `;
+    return;
+  }
+  const r = EAR_ROUNDS[earIdx];
+  document.getElementById('ear-counter').textContent = `Round ${earIdx + 1} / ${EAR_ROUNDS.length}`;
+  document.getElementById('ear-body').innerHTML = `
+    <button class="btn btn-amber" style="font-size:15px; padding:12px 24px; margin-bottom:16px;" onclick="speakWord('${r.pair[r.target][1]}', this)">🔊 Listen</button>
+    <div class="grid-2" style="max-width:420px; margin:0 auto 12px;">
+      ${r.pair.map(([n, w], i) => `
+        <button id="eopt-${i}" class="opt-btn" style="text-align:center;" onclick="checkEar(${i})">
+          <div style="font-size:26px; font-weight:900;">${n}</div>
+          <div style="font-size:14px;">${w}</div>
+        </button>
+      `).join('')}
+    </div>
+    <div id="ear-fb" style="font-size:13.5px; font-weight:800; min-height:22px;"></div>
+  `;
+}
+
+function checkEar(chosen) {
+  const r = EAR_ROUNDS[earIdx];
+  document.querySelectorAll('#ear-body .opt-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('ear-fb');
+  if (chosen === r.target) {
+    earScore++;
+    document.getElementById(`eopt-${chosen}`).classList.add('correct');
+    fb.style.color = 'var(--emerald)';
+    fb.textContent = '✅ Correct! (+10 ⭐)';
+    addScore(10, `ear-${earIdx}`);
+  } else {
+    document.getElementById(`eopt-${chosen}`).classList.add('wrong');
+    document.getElementById(`eopt-${r.target}`).classList.add('correct');
+    fb.style.color = 'var(--rose)';
+    fb.textContent = `❌ That was ${r.pair[r.target][0]} (${r.pair[r.target][1]}).`;
+  }
+  setTimeout(() => { earIdx++; renderEar(); }, 1150);
+}
+
+// --- PRACTICE 4: SENTENCE SCRAMBLE (6 LESSON 3 SENTENCES) ---
+const SCRAMBLE = [
+  ['How', 'old', 'are', 'you?'],
+  ['I', 'am', 'twelve', 'years', 'old.'],
+  ['When', 'is', 'your', 'birthday?'],
+  ['It', 'is', 'in', 'Bahman.'],
+  ['My', 'birthday', 'is', 'in', 'Mehr.'],
+  ['Happy', 'birthday,', 'Ali!']
+];
+let scrIdx = 0, scrPicked = [], scrBank = [];
+
+function loadScramble() {
+  const words = SCRAMBLE[scrIdx];
+  document.getElementById('scr-counter').textContent = `Sentence ${scrIdx + 1} / ${SCRAMBLE.length}`;
+  document.getElementById('scr-fb').textContent = '';
+  scrPicked = [];
+  scrBank = words.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+  renderScramble();
+}
+
+function renderScramble() {
+  const ans = document.getElementById('scr-answer');
+  ans.innerHTML = scrPicked.length
+    ? scrPicked.map((w, i) => `<button class="word-chip picked" onclick="unpickScr(${i})">${w.text}</button>`).join('')
+    : `<span style="font-size:12.5px; color:var(--text-muted);">Tap words below to build the sentence...</span>`;
+  document.getElementById('scr-bank').innerHTML = scrBank.map((w, i) => `<button class="word-chip" onclick="pickScr(${i})">${w.text}</button>`).join('');
+}
+
+function pickScr(i) { scrPicked.push(scrBank.splice(i, 1)[0]); renderScramble(); }
+function unpickScr(i) { scrBank.push(scrPicked.splice(i, 1)[0]); renderScramble(); }
+function resetScramble() { loadScramble(); }
+
+function checkScramble() {
+  const target = SCRAMBLE[scrIdx].join(' ');
+  const attempt = scrPicked.map(w => w.text).join(' ');
+  const fb = document.getElementById('scr-fb');
+  if (attempt === target) {
+    fb.style.color = 'var(--emerald)';
+    fb.textContent = '✅ Great job! (+10 ⭐)';
+    addScore(10, `scr-${scrIdx}`);
+    SpeechManager.speak(target);
+  } else {
+    fb.style.color = 'var(--rose)';
+    fb.textContent = '❌ Not quite right. Check the word order!';
+  }
+}
+function nextScramble() { scrIdx = (scrIdx + 1) % SCRAMBLE.length; loadScramble(); }
+
+/* =========================================================
+   7. SECTION 4: SOUNDS & LETTERS (Ii, Tt, Nn, CANVAS, SPELLER)
+========================================================= */
+const FOCUS_LETTERS = [
+  { pair:'Ii', ch:'I', color:'#4f46e5', words:['Iman', 'Iran', 'in'] },
+  { pair:'Tt', ch:'T', color:'#0d9488', words:['Tir', 'ten', 'twelve', 'thirteen', 'Tuesday'] },
+  { pair:'Nn', ch:'N', color:'#d97706', words:['Nader', 'Nargess', 'nine', 'nineteen', 'November'] }
+];
+
+function renderFocusLetters() {
+  document.getElementById('focus-letters-grid').innerHTML = FOCUS_LETTERS.map(f => `
+    <div class="letter-focus-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge">Lesson 3 Letter</span>
+        <button class="btn btn-sm btn-soft" onclick="speakLetter('${f.ch}', this)">🔊 Listen</button>
+      </div>
+      <div class="letter-big-box" style="color:${f.color};">${f.pair}</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+        ${f.words.map(w => `<button class="btn btn-sm btn-soft" onclick="speakWord('${w}', this)">${w} 🔊</button>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+const SOUNDS_DLG = [
+  { sp:'Nader', av:'👦🏻', en:'How old is your brother, Iman?' },
+  { sp:'Iman', av:'👦🏻', en:"He's thirteen." },
+  { sp:'Nader', av:'👦🏻', en:'Thirty?' },
+  { sp:'Iman', av:'👦🏻', en:'No, thirteen, T-H-I-R-T-E-E-N.', spell:'thirteen' },
+  { sp:'Nader', av:'👦🏻', en:'Oh, I see.' }
+];
+
+function renderSoundsDialogue() {
+  document.getElementById('sounds-dlg-list').innerHTML = SOUNDS_DLG.map((l, i) => `
+    <div class="chat-line" style="margin-bottom:6px;">
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span style="font-size:20px;">${l.av}</span>
+        <div style="font-size:14px; font-weight:700;"><strong style="color:var(--primary);">${l.sp}:</strong> ${l.en}</div>
+      </div>
+      <button class="btn btn-sm btn-soft" onclick="playSoundsLine(${i}, this)">🔊</button>
+    </div>
+  `).join('');
+}
+
+function playSoundsLine(i, btn) {
+  const l = SOUNDS_DLG[i];
+  if (l.spell) {
+    SpeechManager.playSequence([{ type:'text', text:'No, thirteen.' }, { type:'spell', word:'thirteen' }], null, null, btn);
+  } else {
+    SpeechManager.speak(l.en, btn);
+  }
+}
+
+function playSoundsDialogue(btn) {
+  const seq = [];
+  SOUNDS_DLG.forEach(l => {
+    if (l.spell) {
+      seq.push({ type:'text', text:'No, thirteen.' });
+      seq.push({ type:'spell', word:'thirteen' });
+    } else {
+      seq.push({ type:'text', text:l.en });
+    }
+  });
+  SpeechManager.playSequence(seq, null, null, btn);
+}
+
+// 4-Line English Notebook Tracing Canvas (Blue outer lines, dashed red middle lines)
+const TRACE_LETTERS = ['I', 'i', 'T', 't', 'N', 'n'];
+let activeTrace = 'I';
+let penColor = '#4f46e5';
+let drawing = false;
+
+function renderCanvasPicker() {
+  document.getElementById('canvas-picker').innerHTML = TRACE_LETTERS.map(ch => `
+    <button class="pill ${activeTrace === ch ? 'active' : ''}" onclick="pickTrace('${ch}')">${ch}</button>
+  `).join('');
+}
+
+function pickTrace(ch) {
+  activeTrace = ch;
+  renderCanvasPicker();
+  drawNotebook();
+  speakLetter(ch);
+}
+
+function setPen(c) { penColor = c; }
+
+function resizeCanvas() {
+  const cv = document.getElementById('notebook-canvas');
+  if (!cv) return;
+  const r = cv.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr);
+  cv.height = Math.round(r.height * dpr);
+  cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawNotebook();
+}
+
+function drawNotebook() {
+  const cv = document.getElementById('notebook-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const r = cv.getBoundingClientRect();
+  const w = r.width || 480, h = r.height || 225;
+  ctx.clearRect(0, 0, w, h);
+
+  // Iranian 4-line English notebook: Blue top/bottom, dashed red middle lines
+  const ys = [h * 0.18, h * 0.43, h * 0.69, h * 0.90];
+  const cols = ['#2563eb', '#ef4444', '#ef4444', '#2563eb'];
+
+  ys.forEach((y, i) => {
+    ctx.save();
+    ctx.beginPath();
+    if (i === 1 || i === 2) ctx.setLineDash([7, 5]);
+    ctx.moveTo(0, y); ctx.lineTo(w, y);
+    ctx.strokeStyle = cols[i];
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  ctx.save();
+  ctx.font = `800 ${Math.round(h * 0.65)}px Segoe UI, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+  ctx.fillText(activeTrace, w / 2, ys[2]);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 6]);
+  ctx.strokeText(activeTrace, w / 2, ys[2]);
+  ctx.restore();
+}
+
+function clearCanvas() { drawNotebook(); }
+
+function initCanvasEvents() {
+  const cv = document.getElementById('notebook-canvas');
+  const ctx = cv.getContext('2d');
+  const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    cv.setPointerCapture(e.pointerId);
+    drawing = true;
+    const p = pt(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = pt(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  });
+  const end = () => { if (drawing) { drawing = false; addScore(2, `tr-${activeTrace}`); } };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  window.addEventListener('resize', () => {
+    if (document.getElementById('sec-sounds').classList.contains('active')) resizeCanvas();
+  });
+}
+
+// Number & Name Speller (Page 18 Activity 1)
+function fillSpeller(w) {
+  document.getElementById('speller-input').value = w;
+  renderSpellerTiles(-1);
+  runSpeller();
+}
+
+function renderSpellerTiles(activeIdx = -1) {
+  const clean = document.getElementById('speller-input').value.replace(/[^a-zA-Z]/g, '').toUpperCase() || 'THIRTEEN';
+  const arr = clean.split('');
+  document.getElementById('speller-tiles').innerHTML = arr.map((c, i) => `
+    <button class="letter-tile ${i === activeIdx ? 'active' : ''}" onclick="speakLetter('${c}', this)">${c}</button>
+  `).join('');
+  document.getElementById('speller-dash').textContent = arr.join(' - ');
+}
+
+function runSpeller(btn) {
+  const clean = document.getElementById('speller-input').value.replace(/[^a-zA-Z]/g, '').trim();
+  if (!clean) { showToast('Please type a name or number first.', '✏️'); return; }
+  SpeechManager.spell(clean, (i) => renderSpellerTiles(i), () => renderSpellerTiles(-1), btn);
+  addScore(5, `sp-${clean.toLowerCase()}`);
+}
+
+/* =========================================================
+   8. INITIALIZE APP ON LOAD
+========================================================= */
+window.onload = function () {
+  document.getElementById('score-val').textContent = score;
+  SpeechManager.init();
+  updateLearnedUI();
+  renderDict();
+  renderBirthdayPicker();
+  renderMainConv();
+  initYourConv();
+  renderQuiz();
+  renderListening();
+  renderEar();
+  loadScramble();
+  renderFocusLetters();
+  renderSoundsDialogue();
+  renderCanvasPicker();
+  initCanvasEvents();
+  renderSpellerTiles(-1);
+};
+</script>
+
+<!-- prospect-sync-bar -->
+<div id="prospect-sync-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  <a href="https://aminfallah801-a11y.github.io/prospect1/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);">📚 Grade 7</a>
+  <a href="https://aminfallah801-a11y.github.io/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0D9488;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);">🏠 Hub</a>
+</div>
+<div style="text-align:center;padding:10px 12px 64px;font-size:11.5px;color:#64748B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  Prospect 1 • Lesson 3: My Age • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan
+</div>
+</body>
+</html>

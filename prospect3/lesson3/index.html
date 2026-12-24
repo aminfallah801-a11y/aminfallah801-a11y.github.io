@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prospect 3 • Lesson 3: Festivals &amp; Ceremonies | By Mohammed Amin Fallah</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter (English) & Vazirmatn (Sparse Persian) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        fa: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .fa-text {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            direction: rtl;
+            unicode-bidi: isolate;
+        }
+
+        /* 3D Flashcard Flip */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.15rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Speaking Pulse Indicator */
+        @keyframes speak-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
+            70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .speaking-active {
+            animation: speak-pulse 0.85s infinite;
+            outline: 2px solid #f59e0b;
+        }
+
+        @keyframes score-pop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.16); }
+        }
+        .animate-score-pop {
+            animation: score-pop 0.3s ease-out;
+        }
+
+        /* Clean Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4338ca;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- ==========================================
+         COMPACT STICKY HEADER (NO TALL HERO BANNER)
+    =========================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <!-- Compact Title Badge & Producer Credit -->
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-700 via-teal-600 to-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <i class="fa-solid fa-sparkles text-sm"></i>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <h1 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Prospect 3 • Lesson 3: <span class="text-indigo-700 dark:text-amber-300">Festivals &amp; Ceremonies</span>
+                    </h1>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-300 dark:border-amber-700">
+                        <span>By Mohammed Amin Fallah</span>
+                        <span class="opacity-40">|</span>
+                        <span class="fa-text font-bold" dir="rtl">تهیه کننده: محمد امین فلاح</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Compact Audio Controls, Score & Theme -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <!-- Test Audio -->
+                <button onclick="testAudio(this)" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700 text-xs font-bold transition flex items-center gap-1">
+                    <span>🔊</span>
+                    <span>Test</span>
+                </button>
+
+                <!-- English Voice Picker -->
+                <select id="voice-select" onchange="onVoiceChange()" aria-label="Select English Voice"
+                    class="max-w-[140px] sm:max-w-[175px] px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500 truncate">
+                    <option value="">Default English</option>
+                </select>
+
+                <!-- Speed Toggle (Slow 0.72x / Normal 0.98x) -->
+                <button id="btn-speed" onclick="toggleSpeechSpeed()" class="px-2.5 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-700 text-xs font-bold transition flex items-center gap-1">
+                    <span id="speed-icon">🐢</span>
+                    <span id="speed-label">Slow</span>
+                </button>
+
+                <!-- Live Score Badge -->
+                <div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 px-2.5 py-1.5 rounded-xl">
+                    <span class="text-xs">⭐</span>
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Score:</span>
+                    <span id="score-badge" class="text-xs sm:text-sm font-black text-amber-700 dark:text-amber-300">0</span>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" aria-label="Toggle dark mode" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-amber-300 flex items-center justify-center transition">
+                    <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         5 NAVIGATION TABS IMMEDIATELY BELOW HEADER
+    =========================================== -->
+    <nav class="bg-white dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-1.5 overflow-x-auto">
+            <button onclick="switchMainTab('vocab')" id="mtab-vocab" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+                <span>📚</span>
+                <span>Vocabulary</span>
+            </button>
+            <button onclick="switchMainTab('grammar')" id="mtab-grammar" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                <span>⚡</span>
+                <span>Grammar &amp; Lab</span>
+            </button>
+            <button onclick="switchMainTab('dialogue')" id="mtab-dialogue" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                <span>💬</span>
+                <span>Dialogue &amp; Melody</span>
+            </button>
+            <button onclick="switchMainTab('festivals')" id="mtab-festivals" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                <span>🏮</span>
+                <span>Festivals</span>
+            </button>
+            <button onclick="switchMainTab('games')" id="mtab-games" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-600 transition flex items-center gap-1.5 whitespace-nowrap">
+                <span>🎮</span>
+                <span>Practice &amp; Games</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+    =========================================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 flex-grow w-full">
+
+        <!-- =====================================================
+             TAB 1: VOCABULARY (28 3D FLASHCARDS)
+        ====================================================== -->
+        <section id="panel-vocab" class="main-panel space-y-5">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+                            <span>Lesson 3 Vocabulary Flashcards</span>
+                            <span class="text-xs font-semibold text-indigo-700 dark:text-amber-300 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-0.5 rounded-full">28 Key Terms</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            Click any card to flip and see its Persian meaning and example sentence. Click <strong>🔊</strong> to hear natural English pronunciation.
+                        </p>
+                    </div>
+
+                    <!-- Learned Progress Bar + Reset -->
+                    <div class="bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 rounded-xl px-4 py-2.5 min-w-[250px]">
+                        <div class="flex items-center justify-between gap-3 text-xs font-bold text-teal-800 dark:text-teal-300 mb-1.5">
+                            <span>Learned: <span id="learned-text">0 / 28</span></span>
+                            <button onclick="resetLearnedVocab()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline">Reset</button>
+                        </div>
+                        <div class="w-full h-2.5 bg-teal-200/70 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div id="learned-bar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills + Live Search -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-700">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="filterVocab('all')" id="vfilter-all" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white shadow-sm transition">
+                            All (28)
+                        </button>
+                        <button onclick="filterVocab('activities')" id="vfilter-activities" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 transition">
+                            Activities &amp; Verbs (14)
+                        </button>
+                        <button onclick="filterVocab('festivals')" id="vfilter-festivals" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 transition">
+                            Festivals &amp; Nouns (9)
+                        </button>
+                        <button onclick="filterVocab('adverbs')" id="vfilter-adverbs" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 transition">
+                            Frequency Adverbs (5)
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input id="vocab-search" type="text" placeholder="Search word or meaning..."
+                            class="w-full sm:w-64 pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 28 3D Flashcards Grid -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 2: GRAMMAR & SENTENCE LAB (SIMPLE PRESENT)
+        ====================================================== -->
+        <section id="panel-grammar" class="main-panel hidden space-y-6">
+            <!-- 4 Interactive Grammar Sub-tabs -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+                <div class="flex flex-wrap gap-1.5 p-2.5 bg-slate-100/80 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700">
+                    <button onclick="switchGrammarTab('affirmative')" id="gtab-affirmative" class="gtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition">
+                        1. Affirmative (+)
+                    </button>
+                    <button onclick="switchGrammarTab('negative')" id="gtab-negative" class="gtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition">
+                        2. Negative (-)
+                    </button>
+                    <button onclick="switchGrammarTab('questions')" id="gtab-questions" class="gtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition">
+                        3. Questions (?)
+                    </button>
+                    <button onclick="switchGrammarTab('adverbs')" id="gtab-adverbs" class="gtab-btn flex-1 min-w-[150px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition">
+                        4. Frequency Adverbs
+                    </button>
+                </div>
+
+                <div class="p-4 sm:p-6">
+                    <!-- Sub-tab 1: Affirmative (+) -->
+                    <div id="gpanel-affirmative" class="gpanel space-y-4">
+                        <div class="bg-indigo-50 dark:bg-indigo-950/40 border-l-4 border-indigo-700 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">Simple Present · Affirmative (+)</div>
+                                <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+                                    I / You / We / They + <span class="text-teal-600 dark:text-teal-400">Base Verb</span> &nbsp;|&nbsp; He / She / It + <span class="text-amber-600 dark:text-amber-400">Verb + s / es</span>
+                                </div>
+                            </div>
+                            <span class="fa-text text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-slate-700" dir="rtl">
+                                نکته: برای سوم شخص مفرد (He/She/It) به انتهای فعل s یا es اضافه می‌شود.
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">
+                                        <th class="p-3 rounded-tl-xl">Subject</th>
+                                        <th class="p-3">Verb Form</th>
+                                        <th class="p-3 rounded-tr-xl">Example Sentence</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                                    <tr>
+                                        <td class="p-3 font-bold text-indigo-700 dark:text-indigo-400">I / You / We / They</td>
+                                        <td class="p-3 font-bold text-teal-600 dark:text-teal-400">celebrate / wash / go</td>
+                                        <td class="p-3 font-semibold flex items-center justify-between gap-2">
+                                            <span>We <strong>celebrate</strong> Nowruz in spring.</span>
+                                            <button onclick="speakText('We celebrate Nowruz in spring.', this)" class="text-indigo-600 hover:scale-110 transition">🔊</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold text-amber-700 dark:text-amber-400">He / She / It / My mother</td>
+                                        <td class="p-3 font-bold text-amber-600 dark:text-amber-400">celebrates / washes / goes</td>
+                                        <td class="p-3 font-semibold flex items-center justify-between gap-2">
+                                            <span>My mother <strong>bakes</strong> a cake and <strong>washes</strong> the dishes.</span>
+                                            <button onclick="speakText('My mother bakes a cake and washes the dishes.', this)" class="text-indigo-600 hover:scale-110 transition">🔊</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- -s / -es Spelling Box -->
+                        <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl p-4 space-y-2.5">
+                            <div class="text-xs font-extrabold text-amber-900 dark:text-amber-300 uppercase tracking-wider">Third-Person Singular (-s / -es) Spelling Rules</div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-amber-200 dark:border-slate-700">
+                                    <div class="font-extrabold text-indigo-700 dark:text-indigo-400 mb-1">1. Most verbs: + s</div>
+                                    <div class="text-slate-600 dark:text-slate-300 font-semibold">celebrate → celebrate<strong>s</strong>, bake → bake<strong>s</strong>, visit → visit<strong>s</strong>, set → set<strong>s</strong>, give → give<strong>s</strong></div>
+                                </div>
+                                <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-amber-200 dark:border-slate-700">
+                                    <div class="font-extrabold text-teal-700 dark:text-teal-400 mb-1">2. Ending in -ch, -sh, -ss, -x, -o: + es</div>
+                                    <div class="text-slate-600 dark:text-slate-300 font-semibold">watch → watch<strong>es</strong>, wash → wash<strong>es</strong>, go → go<strong>es</strong>, do → do<strong>es</strong></div>
+                                </div>
+                                <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-amber-200 dark:border-slate-700">
+                                    <div class="font-extrabold text-amber-700 dark:text-amber-400 mb-1">3. Consonant + y → -ies &amp; Irregular</div>
+                                    <div class="text-slate-600 dark:text-slate-300 font-semibold">study → stud<strong>ies</strong>, carry → carr<strong>ies</strong><br>Irregular: have → <strong>has</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tab 2: Negative (-) -->
+                    <div id="gpanel-negative" class="gpanel hidden space-y-4">
+                        <div class="bg-rose-50 dark:bg-rose-950/40 border-l-4 border-rose-600 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Simple Present · Negative (-)</div>
+                                <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+                                    I / You / We / They + <span class="text-rose-600">don't</span> + Base Verb &nbsp;|&nbsp; He / She / It + <span class="text-rose-600">doesn't</span> + Base Verb
+                                </div>
+                            </div>
+                            <span class="fa-text text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-rose-200 dark:border-slate-700" dir="rtl">
+                                نکته: بعد از don't و doesn't فعل همیشه به شکل ساده می‌آید (بدون s/es).
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-slate-800 dark:text-white">We <span class="text-rose-600">don't</span> stay home on Nature Day.</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">don't = do not</div>
+                                </div>
+                                <button onclick="speakText('We don\'t stay home on Nature Day.', this)" class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-slate-700 hover:bg-rose-600 hover:text-white flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-slate-800 dark:text-white">She <span class="text-rose-600">doesn't</span> <span class="underline">watch</span> fireworks at night.</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">doesn't = does not</div>
+                                </div>
+                                <button onclick="speakText('She doesn\'t watch fireworks at night.', this)" class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-slate-700 hover:bg-rose-600 hover:text-white flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                        </div>
+
+                        <!-- Exam Trap Callout -->
+                        <div class="bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400 dark:border-amber-600 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="text-xs font-black text-amber-800 dark:text-amber-300 uppercase flex items-center gap-1.5">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <span>Exam Trap! Drop -s / -es after doesn't</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-bold flex flex-wrap gap-3">
+                                    <span class="text-teal-700 dark:text-teal-400">✅ She doesn't <u>watch</u> fireworks.</span>
+                                    <span class="text-rose-600 line-through">❌ She doesn't watches fireworks.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tab 3: Questions (?) -->
+                    <div id="gpanel-questions" class="gpanel hidden space-y-4">
+                        <div class="bg-teal-50 dark:bg-teal-950/40 border-l-4 border-teal-600 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">Simple Present · Yes/No &amp; Wh-Questions</div>
+                                <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+                                    <span class="text-teal-600">Do / Does</span> + Subject + Base Verb? &nbsp;|&nbsp; <span class="text-indigo-600">Wh-word</span> + do / does + Subject + Base Verb?
+                                </div>
+                            </div>
+                            <span class="fa-text text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-teal-200 dark:border-slate-700" dir="rtl">
+                                نکته: برای ساخت سوال از Do (جمع و I/You) و Does (سوم شخص مفرد) استفاده می‌کنیم.
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-teal-700 dark:text-teal-400">Do you celebrate Nowruz? ↗</div>
+                                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">Yes, I do. / No, I don't.</div>
+                                </div>
+                                <button onclick="speakText('Do you celebrate Nowruz? Yes, I do. No, I don\'t.', this)" class="w-8 h-8 rounded-lg bg-teal-100 dark:bg-slate-700 hover:bg-teal-600 hover:text-white flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-teal-700 dark:text-teal-400">Does she bake a cake? ↗</div>
+                                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">Yes, she does. / No, she doesn't.</div>
+                                </div>
+                                <button onclick="speakText('Does she bake a cake? Yes, she does. No, she doesn\'t.', this)" class="w-8 h-8 rounded-lg bg-teal-100 dark:bg-slate-700 hover:bg-teal-600 hover:text-white flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-indigo-700 dark:text-indigo-400">What do you do at Nowruz? ↘</div>
+                                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">We visit our relatives and give gifts.</div>
+                                </div>
+                                <button onclick="speakText('What do you do at Nowruz? We visit our relatives and give gifts.', this)" class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-slate-700 hover:bg-indigo-600 hover:text-white flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-indigo-700 dark:text-indigo-400">When does Yalda start? ↘</div>
+                                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">It starts on the last night of autumn.</div>
+                                </div>
+                                <button onclick="speakText('When does Yalda start? It starts on the last night of autumn.', this)" class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-slate-700 hover:bg-indigo-600 hover:text-white flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tab 4: Frequency Adverbs -->
+                    <div id="gpanel-adverbs" class="gpanel hidden space-y-4">
+                        <div class="bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Golden Position Rule</div>
+                                <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+                                    1. <span class="text-indigo-700 dark:text-indigo-400">Before</span> main verbs &nbsp;|&nbsp; 2. <span class="text-teal-600 dark:text-teal-400">After</span> to be (am / is / are)
+                                </div>
+                            </div>
+                            <span class="fa-text text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-slate-700" dir="rtl">
+                                نکته: قید تکرار قبل از فعل اصلی و بعد از افعال am / is / are می‌آید.
+                            </span>
+                        </div>
+
+                        <!-- Visual Percentage Bars -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                                <span class="w-24 text-indigo-700 dark:text-indigo-400">always</span>
+                                <div class="flex-1 h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-teal-600 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="w-10 text-right text-slate-500">100%</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                                <span class="w-24 text-indigo-700 dark:text-indigo-400">usually</span>
+                                <div class="flex-1 h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-indigo-600 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <span class="w-10 text-right text-slate-500">80%</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                                <span class="w-24 text-indigo-700 dark:text-indigo-400">often</span>
+                                <div class="flex-1 h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-sky-500 rounded-full" style="width: 60%"></div>
+                                </div>
+                                <span class="w-10 text-right text-slate-500">60%</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                                <span class="w-24 text-indigo-700 dark:text-indigo-400">sometimes</span>
+                                <div class="flex-1 h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-500 rounded-full" style="width: 40%"></div>
+                                </div>
+                                <span class="w-10 text-right text-slate-500">40%</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                                <span class="w-24 text-rose-600 dark:text-rose-400">never</span>
+                                <div class="flex-1 h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-rose-500 rounded-full" style="width: 4%"></div>
+                                </div>
+                                <span class="w-10 text-right text-slate-500">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm pt-2">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-[11px] font-bold text-indigo-600 uppercase">Before main verb</div>
+                                    <div class="font-bold mt-0.5">We <span class="text-amber-600 underline">always</span> visit our relatives.</div>
+                                    <div class="font-bold mt-0.5">He <span class="text-amber-600 underline">usually</span> washes the dishes.</div>
+                                </div>
+                                <button onclick="speakText('We always visit our relatives. He usually washes the dishes.', this)" class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-slate-700 hover:bg-amber-400 hover:text-slate-900 flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-[11px] font-bold text-teal-600 uppercase">After to be (am / is / are)</div>
+                                    <div class="font-bold mt-0.5">Nowruz is <span class="text-amber-600 underline">always</span> wonderful.</div>
+                                    <div class="font-bold mt-0.5">They are <span class="text-amber-600 underline">never</span> late for ceremonies.</div>
+                                </div>
+                                <button onclick="speakText('Nowruz is always wonderful. They are never late for ceremonies.', this)" class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-slate-700 hover:bg-amber-400 hover:text-slate-900 flex items-center justify-center shrink-0 transition">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Simple Present Sentence Builder Lab -->
+            <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-teal-800 text-white rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">Interactive Simple Present Lab</span>
+                        <h3 class="text-lg sm:text-xl font-black mt-1">Build &amp; Test Your Own Festival Sentence</h3>
+                    </div>
+                    <button onclick="speakBuilderSentence(this)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-extrabold shadow transition flex items-center gap-1.5 self-start sm:self-auto">
+                        <span>🔊</span>
+                        <span>Speak Sentence</span>
+                    </button>
+                </div>
+
+                <!-- 4 Controls -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                        <label for="b-subject" class="block text-xs font-bold text-indigo-100 mb-1.5">1. Subject</label>
+                        <select id="b-subject" onchange="updateSentenceBuilder()" class="w-full p-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm outline-none">
+                            <option value="I">I</option>
+                            <option value="You">You</option>
+                            <option value="We" selected>We</option>
+                            <option value="They">They</option>
+                            <option value="He">He</option>
+                            <option value="She">She</option>
+                            <option value="My mother">My mother</option>
+                            <option value="People">People</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="b-form" class="block text-xs font-bold text-indigo-100 mb-1.5">2. Form</label>
+                        <select id="b-form" onchange="onBuilderFormChange()" class="w-full p-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm outline-none">
+                            <option value="pos">Affirmative (+)</option>
+                            <option value="neg">Negative (-)</option>
+                            <option value="yn">Yes/No Question (?)</option>
+                            <option value="wh">Wh-Question (What)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="b-adverb" class="block text-xs font-bold text-indigo-100 mb-1.5">3. Frequency Adverb</label>
+                        <select id="b-adverb" onchange="updateSentenceBuilder()" class="w-full p-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm outline-none">
+                            <option value="none">none</option>
+                            <option value="always" selected>always (100%)</option>
+                            <option value="usually">usually (80%)</option>
+                            <option value="often">often (60%)</option>
+                            <option value="sometimes">sometimes (40%)</option>
+                            <option value="never" id="opt-adv-never">never (0%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="b-action" class="block text-xs font-bold text-indigo-100 mb-1.5">4. Action</label>
+                        <select id="b-action" onchange="updateSentenceBuilder()" class="w-full p-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm outline-none">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Color-Coded Live Output -->
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-5 text-center space-y-2.5">
+                    <div id="builder-output" class="text-xl sm:text-2xl font-black tracking-tight"></div>
+                    <div class="flex flex-wrap justify-center gap-2 text-[11px] font-bold">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/30 text-sky-200">Subject</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/30 text-rose-200">Auxiliary</span>
+                        <span class="px-2 py-0.5 rounded bg-amber-500/30 text-amber-200">Adverb</span>
+                        <span class="px-2 py-0.5 rounded bg-teal-500/30 text-teal-200">Main Verb</span>
+                    </div>
+                    <div class="pt-1">
+                        <span id="builder-explain" class="inline-block text-xs font-bold bg-black/30 text-amber-200 px-3.5 py-1 rounded-full border border-white/15"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: DIALOGUE & LANGUAGE MELODY
+        ====================================================== -->
+        <section id="panel-dialogue" class="main-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Lesson 3 Conversation (Elham & Nasrin) -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-700">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-700 dark:text-indigo-400">Lesson 3 · Conversation</span>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Talking about Nowruz &amp; Yalda</h2>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="btn-play-dialogue" onclick="togglePlayDialogue(this)" class="px-3.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                                <span>▶</span>
+                                <span>Play Full Dialogue</span>
+                            </button>
+                            <button id="btn-dialogue-fa" onclick="toggleDialoguePersian()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-amber-100 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+                                👁 Show Persian
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="dialogue-list" class="space-y-2.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Language Melody & Intonation Drill -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-teal-600 dark:text-teal-400">Language Melody</span>
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Intonation in Simple Present Questions</h3>
+                        </div>
+
+                        <!-- Rising Intonation -->
+                        <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-slate-900 border border-teal-200 dark:border-slate-700 space-y-2">
+                            <div class="text-xs font-extrabold text-teal-700 dark:text-teal-400">Yes/No Questions (Do / Does...?) → Rising ↗</div>
+                            <div class="space-y-1.5 text-xs font-bold">
+                                <button onclick="speakText('Do you celebrate Nowruz?', this)" class="w-full p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 flex justify-between items-center transition">
+                                    <span>Do you celebrate Nowruz? <strong class="text-teal-600 text-sm">↗</strong></span>
+                                    <span>🔊</span>
+                                </button>
+                                <button onclick="speakText('Does she bake a cake?', this)" class="w-full p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 flex justify-between items-center transition">
+                                    <span>Does she bake a cake? <strong class="text-teal-600 text-sm">↗</strong></span>
+                                    <span>🔊</span>
+                                </button>
+                                <button onclick="speakText('Do they watch fireworks?', this)" class="w-full p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 flex justify-between items-center transition">
+                                    <span>Do they watch fireworks? <strong class="text-teal-600 text-sm">↗</strong></span>
+                                    <span>🔊</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Falling Intonation -->
+                        <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 space-y-2">
+                            <div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400">Wh-Questions &amp; Statements → Falling ↘</div>
+                            <div class="space-y-1.5 text-xs font-bold">
+                                <button onclick="speakText('What do you do at Nowruz?', this)" class="w-full p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 flex justify-between items-center transition">
+                                    <span>What do you do at Nowruz? <strong class="text-indigo-600 text-sm">↘</strong></span>
+                                    <span>🔊</span>
+                                </button>
+                                <button onclick="speakText('When do Iranians celebrate Yalda?', this)" class="w-full p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 flex justify-between items-center transition">
+                                    <span>When do Iranians celebrate Yalda? <strong class="text-indigo-600 text-sm">↘</strong></span>
+                                    <span>🔊</span>
+                                </button>
+                                <button onclick="speakText('We visit our relatives.', this)" class="w-full p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 flex justify-between items-center transition">
+                                    <span>We visit our relatives. <strong class="text-indigo-600 text-sm">↘</strong></span>
+                                    <span>🔊</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mini Interactive Intonation Drill (6 items) -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-800 dark:text-white">Intonation Drill (+5 ⭐ each)</span>
+                                <button onclick="renderIntonationDrill()" class="text-[11px] font-bold text-indigo-600 hover:underline">Reset</button>
+                            </div>
+                            <div id="intonation-drill-list" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: FESTIVALS GUIDE & PARAGRAPH BUILDER
+        ====================================================== -->
+        <section id="panel-festivals" class="main-panel hidden space-y-6">
+            <!-- 5 Culture Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="festivals-cards-grid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Interactive "My Festival Card" Paragraph Maker -->
+            <div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full">Writing Practice</span>
+                        <h3 class="text-lg sm:text-xl font-black mt-1">🏮 My Festival Card — Paragraph Maker</h3>
+                    </div>
+                    <button onclick="speakFestivalParagraph(this)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-extrabold shadow transition flex items-center gap-1.5 self-start sm:self-auto">
+                        <span>🔊</span>
+                        <span>Listen to My Paragraph</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="pf-festival" class="block text-xs font-bold text-indigo-200 mb-1.5">1. Choose a Festival</label>
+                        <select id="pf-festival" onchange="updateFestivalParagraph()" class="w-full p-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm outline-none">
+                            <option value="Nowruz|in spring">Nowruz (Iranian New Year)</option>
+                            <option value="Yalda Night|at the end of autumn">Yalda Night</option>
+                            <option value="Nature Day|on the 13th of Farvardin">Nature Day (Sizdah Bedar)</option>
+                            <option value="Eid-e-Fetr|at the end of Ramadan">Eid-e-Fetr</option>
+                            <option value="the 22nd of Bahman|in winter">22nd of Bahman</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="pf-who" class="block text-xs font-bold text-indigo-200 mb-1.5">2. Celebrate With</label>
+                        <select id="pf-who" onchange="updateFestivalParagraph()" class="w-full p-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm outline-none">
+                            <option value="my family">my family</option>
+                            <option value="my relatives">my relatives</option>
+                            <option value="my friends">my friends</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="pf-adverb" class="block text-xs font-bold text-indigo-200 mb-1.5">3. Frequency Adverb</label>
+                        <select id="pf-adverb" onchange="updateFestivalParagraph()" class="w-full p-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm outline-none">
+                            <option value="always">always</option>
+                            <option value="usually">usually</option>
+                            <option value="often">often</option>
+                            <option value="sometimes">sometimes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pick 2 Activities -->
+                <div>
+                    <div class="text-xs font-bold text-indigo-200 mb-2">4. Pick 2 Activities:</div>
+                    <div id="pf-activities" class="flex flex-wrap gap-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Generated Paragraph Preview -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">Your Generated Mini-Paragraph:</div>
+                    <p id="pf-output" class="text-sm sm:text-base font-semibold leading-relaxed text-white"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 5: PRACTICE & GAMES (4 INTERACTIVE SUB-TABS)
+        ====================================================== -->
+        <section id="panel-games" class="main-panel hidden space-y-5">
+            <!-- Sub-tab Switcher -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <button onclick="switchGame('quiz')" id="gbtn-quiz" class="game-sub-btn p-3 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition flex items-center justify-center gap-2">
+                    <span>📝</span>
+                    <span>Quiz (10 MCQs)</span>
+                </button>
+                <button onclick="switchGame('challenge')" id="gbtn-challenge" class="game-sub-btn p-3 rounded-2xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition flex items-center justify-center gap-2">
+                    <span>⚡</span>
+                    <span>Verb &amp; Do/Does (8)</span>
+                </button>
+                <button onclick="switchGame('listening')" id="gbtn-listening" class="game-sub-btn p-3 rounded-2xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition flex items-center justify-center gap-2">
+                    <span>🎧</span>
+                    <span>Listening Lab (5)</span>
+                </button>
+                <button onclick="switchGame('scramble')" id="gbtn-scramble" class="game-sub-btn p-3 rounded-2xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition flex items-center justify-center gap-2">
+                    <span>🧩</span>
+                    <span>Sentence Scramble (6)</span>
+                </button>
+            </div>
+
+            <!-- Game 1: 10-Question Quiz -->
+            <div id="gpanel-quiz" class="game-panel bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between mb-3">
+                    <span id="quiz-counter" class="text-xs sm:text-sm font-extrabold text-indigo-700 dark:text-indigo-400">Question 1 of 10</span>
+                    <button onclick="resetQuiz()" class="text-xs font-bold text-slate-500 hover:text-indigo-600 flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-right"></i> Restart
+                    </button>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-5">
+                    <div id="quiz-bar" class="h-full bg-indigo-700 transition-all duration-300" style="width: 10%"></div>
+                </div>
+                <div id="quiz-body"></div>
+            </div>
+
+            <!-- Game 2: Verb & Do/Does Challenge (8 Items) -->
+            <div id="gpanel-challenge" class="game-panel hidden bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">⚡ Verb &amp; Do/Does Challenge</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Pick the right Simple Present form for each sentence (+10 ⭐ each).</p>
+                    </div>
+                    <button onclick="renderChallenge()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-indigo-100 text-xs font-bold transition">
+                        Reset All
+                    </button>
+                </div>
+                <div id="challenge-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <!-- Game 3: Listening Lab (5 Audio Questions, No Text Until Answered) -->
+            <div id="gpanel-listening" class="game-panel hidden bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">🎧 Listening Lab</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Click <strong>🔊 Play Audio</strong> and choose the correct answer. The transcript appears after you answer!</p>
+                </div>
+                <div id="listening-list" class="space-y-3.5"></div>
+            </div>
+
+            <!-- Game 4: Sentence Scramble (6 Sentences) -->
+            <div id="gpanel-scramble" class="game-panel hidden bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">🧩 Sentence Scramble</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Click the word chips in order to build each Lesson 3 sentence.</p>
+                    </div>
+                    <span id="scramble-counter" class="text-xs font-bold bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300 px-3 py-1 rounded-xl">Sentence 1 / 6</span>
+                </div>
+
+                <div id="scramble-hint-box" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-900 dark:text-amber-200"></div>
+
+                <div id="scramble-answer-box" class="min-h-[60px] p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border-2 border-dashed border-indigo-400 flex flex-wrap items-center gap-2"></div>
+
+                <div id="scramble-bank" class="flex flex-wrap justify-center gap-2"></div>
+
+                <div id="scramble-feedback" class="hidden p-3 rounded-xl text-center text-xs sm:text-sm font-bold"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <div class="flex gap-2">
+                        <button onclick="resetCurrentScramble()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-xs font-bold transition">
+                            Reset
+                        </button>
+                        <button onclick="showScrambleHint()" class="px-3.5 py-2 rounded-xl bg-amber-100 dark:bg-amber-900/50 hover:bg-amber-200 text-amber-900 dark:text-amber-200 text-xs font-bold transition">
+                            💡 Hint
+                        </button>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="checkScramble()" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                            Check ✓
+                        </button>
+                        <button onclick="nextScramble()" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                            Next →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         MINIMAL FOOTER
+    =========================================== -->
+    <footer class="bg-slate-900 text-slate-300 py-4 px-4 border-t border-slate-800 mt-8">
+        <div class="max-w-7xl mx-auto text-center text-xs sm:text-sm font-semibold">
+            Prospect 3 • Lesson 3: Festivals &amp; Ceremonies | By Mohammed Amin Fallah — <span class="fa-text text-amber-400 font-bold" dir="rtl">تهیه کننده: محمد امین فلاح</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (No alert/confirm) -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-amber-400/50 text-xs sm:text-sm font-semibold items-center gap-2 max-w-sm">
+        <span id="toast-icon">ℹ️</span>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT ENGINE & LESSON 3 DATA
+    =========================================== -->
+    <script>
+        /* ==============================================================
+           1. RESILIENT SpeechManager (Web Speech API)
+        ============================================================== */
+        window._activeUtterances = [];
+
+        const SpeechManager = {
+            rate: 0.72, // Slow (0.72) / Normal (0.98)
+            voices: [],
+            selectedVoice: null,
+            playbackToken: 0,
+            activeBtn: null,
+            timers: [],
+            isPlayingSequence: false,
+
+            init() {
+                if (!('speechSynthesis' in window)) return;
+                const loadVoices = () => {
+                    try {
+                        const all = window.speechSynthesis.getVoices() || [];
+                        const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+                        if (enVoices.length === 0) return;
+
+                        this.voices = enVoices;
+
+                        const priorityRegex = /(Natural|Online|Google US English|Samantha)/i;
+                        const best =
+                            enVoices.find(v => priorityRegex.test(v.name) && v.lang === 'en-US') ||
+                            enVoices.find(v => priorityRegex.test(v.name)) ||
+                            enVoices.find(v => v.lang === 'en-US') ||
+                            enVoices[0];
+
+                        if (!this.selectedVoice) {
+                            this.selectedVoice = best;
+                        }
+                        this.populateVoiceDropdown();
+                    } catch (e) {}
+                };
+                loadVoices();
+                if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                    window.speechSynthesis.onvoiceschanged = loadVoices;
+                }
+            },
+
+            populateVoiceDropdown() {
+                const select = document.getElementById('voice-select');
+                if (!select || this.voices.length === 0) return;
+                const currentName = this.selectedVoice ? this.selectedVoice.name : '';
+                select.innerHTML = this.voices.map((v, i) => {
+                    const shortName = v.name.replace(/Microsoft |Google /g, '').slice(0, 26);
+                    return `<option value="${i}" ${v.name === currentName ? 'selected' : ''}>${shortName} (${v.lang})</option>`;
+                }).join('');
+            },
+
+            setVoiceByIndex(idx) {
+                if (this.voices[idx]) this.selectedVoice = this.voices[idx];
+            },
+
+            setActiveButton(btn) {
+                if (this.activeBtn) this.activeBtn.classList.remove('speaking-active');
+                this.activeBtn = btn || null;
+                if (this.activeBtn) this.activeBtn.classList.add('speaking-active');
+            },
+
+            clearTimers() {
+                this.timers.forEach(t => clearTimeout(t));
+                this.timers = [];
+            },
+
+            stop() {
+                this.playbackToken++;
+                this.isPlayingSequence = false;
+                this.clearTimers();
+                this.setActiveButton(null);
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                window._activeUtterances = [];
+                updateDialoguePlayButton(false);
+                highlightDialogueLine(-1);
+            },
+
+            _makeUtterance(text) {
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = this.selectedVoice ? this.selectedVoice.lang : 'en-US';
+                u.rate = this.rate;
+                u.pitch = 1.0;
+                if (this.selectedVoice) u.voice = this.selectedVoice;
+                return u;
+            },
+
+            speak(text, btnEl = null, onEnd = null) {
+                if (!('speechSynthesis' in window)) {
+                    showToast('Text-to-Speech is not supported in this browser.', '⚠️');
+                    return;
+                }
+                this.stop();
+                const token = this.playbackToken;
+                this.setActiveButton(btnEl);
+
+                const t = setTimeout(() => {
+                    if (token !== this.playbackToken) return;
+                    try {
+                        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                        const u = this._makeUtterance(text);
+                        window._activeUtterances.push(u);
+
+                        const done = () => {
+                            const i = window._activeUtterances.indexOf(u);
+                            if (i > -1) window._activeUtterances.splice(i, 1);
+                            if (token === this.playbackToken) {
+                                this.setActiveButton(null);
+                                if (onEnd) onEnd();
+                            }
+                        };
+                        u.onend = done;
+                        u.onerror = done;
+                        window.speechSynthesis.speak(u);
+                    } catch (e) {
+                        this.setActiveButton(null);
+                    }
+                }, 50);
+                this.timers.push(t);
+            },
+
+            playSequence(lines, btnEl = null, onLineStart = null, onComplete = null) {
+                if (!('speechSynthesis' in window)) {
+                    showToast('Text-to-Speech is not supported in this browser.', '⚠️');
+                    return;
+                }
+                this.stop();
+                const token = this.playbackToken;
+                this.isPlayingSequence = true;
+                this.setActiveButton(btnEl);
+
+                const runLine = (idx) => {
+                    if (token !== this.playbackToken) return;
+                    if (idx >= lines.length) {
+                        this.isPlayingSequence = false;
+                        this.setActiveButton(null);
+                        if (onComplete) onComplete();
+                        return;
+                    }
+                    if (onLineStart) onLineStart(idx);
+                    const u = this._makeUtterance(lines[idx]);
+                    window._activeUtterances.push(u);
+                    const next = () => {
+                        const i = window._activeUtterances.indexOf(u);
+                        if (i > -1) window._activeUtterances.splice(i, 1);
+                        if (token !== this.playbackToken) return;
+                        const pause = setTimeout(() => runLine(idx + 1), 240);
+                        this.timers.push(pause);
+                    };
+                    u.onend = next;
+                    u.onerror = next;
+                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                    window.speechSynthesis.speak(u);
+                };
+
+                const startT = setTimeout(() => runLine(0), 50);
+                this.timers.push(startT);
+            }
+        };
+
+        function speakText(text, btn, event) {
+            if (event) event.stopPropagation();
+            SpeechManager.speak(text, btn);
+        }
+
+        function testAudio(btn) {
+            SpeechManager.speak('Welcome to Lesson 3: Festivals and Ceremonies!', btn);
+            showToast('Audio is active! Switch voices or speed in the top bar.', '🔊');
+        }
+
+        function onVoiceChange() {
+            const idx = parseInt(document.getElementById('voice-select').value, 10);
+            if (!isNaN(idx)) SpeechManager.setVoiceByIndex(idx);
+        }
+
+        function toggleSpeechSpeed() {
+            if (SpeechManager.rate < 0.85) {
+                SpeechManager.rate = 0.98;
+                document.getElementById('speed-icon').textContent = '🐇';
+                document.getElementById('speed-label').textContent = 'Normal';
+            } else {
+                SpeechManager.rate = 0.72;
+                document.getElementById('speed-icon').textContent = '🐢';
+                document.getElementById('speed-label').textContent = 'Slow';
+            }
+        }
+
+        /* ==============================================================
+           2. GLOBAL UI HELPERS (SCORE, THEME, TOAST, TABS)
+        ============================================================== */
+        let totalScore = 0;
+        const earnedKeys = new Set();
+        let toastTimer = null;
+
+        function addScore(points, key = null) {
+            if (key && earnedKeys.has(key)) return;
+            if (key) earnedKeys.add(key);
+            totalScore += points;
+            const el = document.getElementById('score-badge');
+            el.textContent = totalScore;
+            el.classList.remove('animate-score-pop');
+            void el.offsetWidth;
+            el.classList.add('animate-score-pop');
+        }
+
+        function showToast(msg, icon = 'ℹ️') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3000);
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
+        }
+
+        function switchMainTab(tabId) {
+            SpeechManager.stop();
+            document.querySelectorAll('.main-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.className = 'main-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-600 transition flex items-center gap-1.5 whitespace-nowrap';
+            });
+            document.getElementById(`mtab-${tabId}`).className = 'main-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5 whitespace-nowrap';
+        }
+
+        /* ==============================================================
+           3. TAB 1: VOCABULARY (28 3D FLASHCARDS)
+        ============================================================== */
+        const vocabItems = [
+            // Activities & Verbs (14)
+            { id: 1, en: "celebrate", fa: "جشن گرفتن", cat: "activities", icon: "🎉", ex: "Iranians celebrate Nowruz in spring." },
+            { id: 2, en: "hold a ceremony", fa: "مراسم برگزار کردن", cat: "activities", icon: "🏛️", ex: "They hold a special ceremony every year." },
+            { id: 3, en: "watch fireworks", fa: "تماشای آتش‌بازی", cat: "activities", icon: "🎆", ex: "People watch fireworks at night." },
+            { id: 4, en: "read poems of Hafez", fa: "خواندن اشعار حافظ", cat: "activities", icon: "📖", ex: "We read poems of Hafez on Yalda Night." },
+            { id: 5, en: "wear special clothes", fa: "پوشیدن لباس‌های مخصوص", cat: "activities", icon: "👔", ex: "Children wear special clothes on holidays." },
+            { id: 6, en: "go out on Nature Day", fa: "بیرون رفتن در روز طبیعت", cat: "activities", icon: "🌳", ex: "Families always go out on Nature Day." },
+            { id: 7, en: "set the table", fa: "چیدن سفره / میز", cat: "activities", icon: "🍽️", ex: "My sister sets the Haft-Sin table." },
+            { id: 8, en: "clear the table", fa: "جمع کردن سفره / میز", cat: "activities", icon: "🧹", ex: "I usually clear the table after dinner." },
+            { id: 9, en: "bake a cake", fa: "پختن کیک", cat: "activities", icon: "🎂", ex: "My mother bakes a cake for the party." },
+            { id: 10, en: "buy goldfish", fa: "خرید ماهی قرمز", cat: "activities", icon: "🐠", ex: "Some people buy goldfish before New Year." },
+            { id: 11, en: "visit relatives", fa: "دیدن اقوام", cat: "activities", icon: "👨‍👩‍👧‍👦", ex: "We visit our relatives during Nowruz." },
+            { id: 12, en: "give gifts", fa: "هدیه دادن", cat: "activities", icon: "🎁", ex: "Grandparents give gifts to children." },
+            { id: 13, en: "clean the house", fa: "تمیز کردن خانه", cat: "activities", icon: "🧽", ex: "Everyone cleans the house before spring." },
+            { id: 14, en: "wash the dishes", fa: "شستن ظرف‌ها", cat: "activities", icon: "🫧", ex: "He helps his parents and washes the dishes." },
+
+            // Festivals & Nouns (9)
+            { id: 15, en: "festival", fa: "جشنواره / جشن", cat: "festivals", icon: "🏮", ex: "Nowruz is a famous national festival." },
+            { id: 16, en: "ceremony", fa: "مراسم", cat: "festivals", icon: "🕯️", ex: "Yalda is an old Iranian ceremony." },
+            { id: 17, en: "custom", fa: "رسم / آیین", cat: "festivals", icon: "🤝", ex: "Visiting elders is a good custom." },
+            { id: 18, en: "holiday", fa: "تعطیلات / عید", cat: "festivals", icon: "🗓️", ex: "We love the New Year holidays." },
+            { id: 19, en: "fireworks", fa: "آتش‌بازی", cat: "festivals", icon: "🎇", ex: "The fireworks are bright and colorful." },
+            { id: 20, en: "watermelon", fa: "هندوانه", cat: "festivals", icon: "🍉", ex: "People eat watermelon on Yalda Night." },
+            { id: 21, en: "pomegranate", fa: "انار", cat: "festivals", icon: "🍎", ex: "Pomegranate is a delicious autumn fruit." },
+            { id: 22, en: "nuts and sweets", fa: "آجیل و شیرینی", cat: "festivals", icon: "🥜", ex: "We serve nuts and sweets to guests." },
+            { id: 23, en: "national anthem", fa: "سرود ملی", cat: "festivals", icon: "🎵", ex: "Students sing the national anthem at school." },
+
+            // Frequency Adverbs (5)
+            { id: 24, en: "always", fa: "همیشه (100%)", cat: "adverbs", icon: "💯", ex: "We always visit our grandparents at Nowruz." },
+            { id: 25, en: "usually", fa: "معمولاً (80%)", cat: "adverbs", icon: "🟢", ex: "She usually makes special food on Fridays." },
+            { id: 26, en: "often", fa: "اغلب (60%)", cat: "adverbs", icon: "🔵", ex: "They often go to the park on holidays." },
+            { id: 27, en: "sometimes", fa: "گاهی اوقات (40%)", cat: "adverbs", icon: "🟡", ex: "Sometimes we buy new books as gifts." },
+            { id: 28, en: "never", fa: "هرگز (0%)", cat: "adverbs", icon: "🚫", ex: "He never stays home on Nature Day." }
+        ];
+
+        let activeVocabCat = 'all';
+        const learnedIds = new Set();
+
+        function renderVocab() {
+            const grid = document.getElementById('vocab-grid');
+            const q = document.getElementById('vocab-search').value.trim().toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = vocabItems.filter(item => {
+                const matchCat = activeVocabCat === 'all' || item.cat === activeVocabCat;
+                const matchQ = item.en.toLowerCase().includes(q) || item.fa.includes(q);
+                return matchCat && matchQ;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm font-semibold">No matching vocabulary found.</div>`;
+                return;
+            }
+
+            const catLabels = {
+                activities: { text: 'Activity / Verb', cls: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300' },
+                festivals: { text: 'Festival / Noun', cls: 'bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300' },
+                adverbs: { text: 'Frequency Adverb', cls: 'bg-teal-50 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300' }
+            };
+
+            filtered.forEach(item => {
+                const isLearned = learnedIds.has(item.id);
+                const badge = catLabels[item.cat];
+                const card = document.createElement('div');
+                card.className = 'perspective h-56 cursor-pointer select-none';
+                card.onclick = () => card.classList.toggle('flipped');
+
+                card.innerHTML = `
+                    <div class="flip-card-inner shadow-sm hover:shadow-md">
+                        <!-- Front -->
+                        <div class="flip-card-front bg-white dark:bg-slate-800 border-2 ${isLearned ? 'border-teal-500 dark:border-teal-600' : 'border-slate-200 dark:border-slate-700'} p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badge.cls}">${badge.text}</span>
+                                <button onclick="speakVocab(${item.id}, 'en', this, event)" title="Listen" class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-slate-700 hover:bg-indigo-700 hover:text-white text-indigo-700 dark:text-indigo-300 flex items-center justify-center transition shrink-0">
+                                    🔊
+                                </button>
+                            </div>
+
+                            <div class="text-center my-auto px-1">
+                                <div class="text-3xl mb-1.5">${item.icon}</div>
+                                <div class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${item.en}</div>
+                            </div>
+
+                            <div class="text-center text-[11px] font-semibold text-slate-400">
+                                ${isLearned ? '<span class="text-teal-600 dark:text-teal-400 font-bold">Learned ✅</span> • ' : ''}Click to flip
+                            </div>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="flip-card-back bg-gradient-to-br from-indigo-800 via-indigo-700 to-teal-700 text-white p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between border-b border-white/20 pb-2 gap-2">
+                                <span class="text-xs font-bold text-amber-300 truncate">${item.en}</span>
+                                <button onclick="speakVocab(${item.id}, 'ex', this, event)" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold transition shrink-0">
+                                    🔊 Example
+                                </button>
+                            </div>
+                            <div class="text-center my-auto space-y-2">
+                                <div class="fa-text text-base font-bold text-amber-300" dir="rtl">${item.fa}</div>
+                                <div class="bg-black/25 p-2 rounded-xl text-xs font-semibold text-white leading-snug">"${item.ex}"</div>
+                            </div>
+                            <button onclick="toggleLearned(${item.id}, event)" class="w-full py-1.5 rounded-xl text-xs font-extrabold transition ${isLearned ? 'bg-teal-400 text-slate-900' : 'bg-white/20 hover:bg-white/30 text-white'}">
+                                ${isLearned ? 'Learned ✅' : 'Mark Learned ✅'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterVocab(cat) {
+            activeVocabCat = cat;
+            document.querySelectorAll('.vfilter-btn').forEach(b => {
+                b.className = 'vfilter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 transition';
+            });
+            document.getElementById(`vfilter-${cat}`).className = 'vfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white shadow-sm transition';
+            renderVocab();
+        }
+
+        function updateLearnedUI() {
+            const count = learnedIds.size;
+            document.getElementById('learned-text').textContent = `${count} / ${vocabItems.length}`;
+            document.getElementById('learned-bar').style.width = `${(count / vocabItems.length) * 100}%`;
+        }
+
+        function toggleLearned(id, event) {
+            event.stopPropagation();
+            if (learnedIds.has(id)) {
+                learnedIds.delete(id);
+            } else {
+                learnedIds.add(id);
+                addScore(5, `learned-${id}`);
+            }
+            updateLearnedUI();
+            renderVocab();
+        }
+
+        function resetLearnedVocab() {
+            learnedIds.clear();
+            updateLearnedUI();
+            renderVocab();
+        }
+
+        function speakVocab(id, field, btn, event) {
+            event.stopPropagation();
+            const item = vocabItems.find(v => v.id === id);
+            if (item) SpeechManager.speak(field === 'ex' ? item.ex : item.en, btn);
+        }
+
+        document.getElementById('vocab-search').addEventListener('input', renderVocab);
+
+        /* ==============================================================
+           4. TAB 2: GRAMMAR TABS & SIMPLE PRESENT SENTENCE BUILDER
+        ============================================================== */
+        function switchGrammarTab(tabId) {
+            document.querySelectorAll('.gpanel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`gpanel-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.gtab-btn').forEach(b => {
+                b.className = 'gtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition';
+            });
+            document.getElementById(`gtab-${tabId}`).className = 'gtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition';
+        }
+
+        const builderActions = [
+            { base: "celebrate", s: "celebrates", rest: "Nowruz", rule: "+s" },
+            { base: "watch", s: "watches", rest: "fireworks", rule: "+es (ends in -ch)" },
+            { base: "wash", s: "washes", rest: "the dishes", rule: "+es (ends in -sh)" },
+            { base: "go", s: "goes", rest: "out on Nature Day", rule: "+es (ends in -o)" },
+            { base: "read", s: "reads", rest: "poems of Hafez", rule: "+s" },
+            { base: "bake", s: "bakes", rest: "a cake", rule: "+s" },
+            { base: "set", s: "sets", rest: "the table", rule: "+s" },
+            { base: "wear", s: "wears", rest: "special clothes", rule: "+s" },
+            { base: "visit", s: "visits", rest: "relatives", rule: "+s" },
+            { base: "buy", s: "buys", rest: "goldfish", rule: "+s" }
+        ];
+
+        let currentBuilderPlain = '';
+
+        function initBuilderActions() {
+            const sel = document.getElementById('b-action');
+            sel.innerHTML = builderActions.map((a, i) => `<option value="${i}">${a.base} ${a.rest}</option>`).join('');
+        }
+
+        function onBuilderFormChange() {
+            const form = document.getElementById('b-form').value;
+            const advSel = document.getElementById('b-adverb');
+            const neverOpt = document.getElementById('opt-adv-never');
+
+            // Prevent double-negative errors like "doesn't never" or awkward questions with "never"
+            if (form === 'neg' || form === 'yn' || form === 'wh') {
+                neverOpt.disabled = true;
+                if (advSel.value === 'never') advSel.value = 'usually';
+            } else {
+                neverOpt.disabled = false;
+            }
+            updateSentenceBuilder();
+        }
+
+        function updateSentenceBuilder() {
+            const subj = document.getElementById('b-subject').value;
+            const form = document.getElementById('b-form').value;
+            const adv = document.getElementById('b-adverb').value;
+            const act = builderActions[parseInt(document.getElementById('b-action').value, 10) || 0];
+
+            const is3rdSingular = (subj === 'He' || subj === 'She' || subj === 'My mother');
+            const qSubj = (subj === 'I') ? 'I' : (subj === 'My mother' ? 'your mother' : subj.toLowerCase());
+            const advHtml = adv !== 'none' ? `<span class="text-amber-300">${adv}</span> ` : '';
+            const advPlain = adv !== 'none' ? `${adv} ` : '';
+
+            let html = '';
+            let plain = '';
+            let explain = '';
+
+            if (form === 'pos') {
+                const verb = is3rdSingular ? act.s : act.base;
+                html = `<span class="text-sky-300">${subj}</span> ${advHtml}<span class="text-teal-300 underline">${verb}</span> ${act.rest}.`;
+                plain = `${subj} ${advPlain}${verb} ${act.rest}.`;
+                explain = is3rdSingular
+                    ? `3rd person singular (${subj}) → verb takes ${act.rule} ("${verb}").`
+                    : `Subject "${subj}" → use the base verb ("${verb}").`;
+            } else if (form === 'neg') {
+                const aux = is3rdSingular ? "doesn't" : "don't";
+                html = `<span class="text-sky-300">${subj}</span> <span class="text-rose-300">${aux}</span> ${advHtml}<span class="text-teal-300 underline">${act.base}</span> ${act.rest}.`;
+                plain = `${subj} ${aux} ${advPlain}${act.base} ${act.rest}.`;
+                explain = is3rdSingular
+                    ? `Negative with "${subj}" → use "doesn't" + base verb ("${act.base}", no -s/-es).`
+                    : `Negative with "${subj}" → use "don't" + base verb ("${act.base}").`;
+            } else if (form === 'yn') {
+                const aux = is3rdSingular ? 'Does' : 'Do';
+                html = `<span class="text-rose-300">${aux}</span> <span class="text-sky-300">${qSubj}</span> ${advHtml}<span class="text-teal-300 underline">${act.base}</span> ${act.rest}?`;
+                plain = `${aux} ${qSubj} ${advPlain}${act.base} ${act.rest}?`;
+                explain = `Yes/No question → "${aux}" + subject + base verb ("${act.base}"). Rising intonation ↗`;
+            } else {
+                const aux = is3rdSingular ? 'does' : 'do';
+                html = `<span class="text-amber-300">What</span> <span class="text-rose-300">${aux}</span> <span class="text-sky-300">${qSubj}</span> ${advHtml}<span class="text-teal-300 underline">do</span> on holidays?`;
+                plain = `What ${aux} ${qSubj} ${advPlain}do on holidays?`;
+                explain = `Wh-Question → "What" + "${aux}" + subject + base verb "do". Falling intonation ↘`;
+            }
+
+            currentBuilderPlain = plain;
+            document.getElementById('builder-output').innerHTML = html;
+            document.getElementById('builder-explain').textContent = explain;
+        }
+
+        function speakBuilderSentence(btn) {
+            SpeechManager.speak(currentBuilderPlain, btn);
+            addScore(2, `builder-${currentBuilderPlain}`);
+        }
+
+        /* ==============================================================
+           5. TAB 3: DIALOGUE & LANGUAGE MELODY
+        ============================================================== */
+        const dialogueLines = [
+            { sp: "Elham", color: "text-indigo-700 dark:text-indigo-400", en: "I really love New Year holidays!", fa: "من واقعاً تعطیلات سال نو را دوست دارم!" },
+            { sp: "Nasrin", color: "text-teal-700 dark:text-teal-400", en: "Oh yes, me too. Nowruz is always wonderful.", fa: "اوه بله، من هم همین‌طور. نوروز همیشه فوق‌العاده است." },
+            { sp: "Elham", color: "text-indigo-700 dark:text-indigo-400", en: "What do you usually do at Nowruz?", fa: "معمولاً در نوروز چه کارهایی انجام می‌دهی؟" },
+            { sp: "Nasrin", color: "text-teal-700 dark:text-teal-400", en: "We clean the house, set the Haft-Sin table, and visit our relatives.", fa: "خانه را تمیز می‌کنیم، سفره هفت‌سین می‌چینیم و به دیدن اقوام می‌رویم." },
+            { sp: "Elham", color: "text-indigo-700 dark:text-indigo-400", en: "Does your mother make special food?", fa: "آیا مادرت غذای مخصوص درست می‌کند؟" },
+            { sp: "Nasrin", color: "text-teal-700 dark:text-teal-400", en: "Yes, she does. She always cooks fish and rice, and sometimes she bakes a cake.", fa: "بله. او همیشه سبزی‌پلو با ماهی می‌پزد و گاهی کیک هم درست می‌کند." },
+            { sp: "Elham", color: "text-indigo-700 dark:text-indigo-400", en: "Do you also hold a ceremony on Yalda Night?", fa: "آیا در شب یلدا هم مراسم می‌گیرید؟" },
+            { sp: "Nasrin", color: "text-teal-700 dark:text-teal-400", en: "Sure! We read poems of Hafez and eat watermelon, pomegranate, and nuts.", fa: "حتماً! اشعار حافظ می‌خوانیم و هندوانه، انار و آجیل می‌خوریم." }
+        ];
+
+        let showDialogueFa = false; // Hidden by default
+
+        function renderDialogue() {
+            document.getElementById('dialogue-list').innerHTML = dialogueLines.map((l, idx) => `
+                <div id="dline-${idx}" class="dline-card p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-2.5 transition">
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white">
+                            <span class="${l.color} font-extrabold">${l.sp}:</span> ${l.en}
+                        </div>
+                        <div class="fa-text text-xs text-slate-500 dark:text-slate-400 mt-1 ${showDialogueFa ? '' : 'hidden'}" dir="rtl">${l.fa}</div>
+                    </div>
+                    <button onclick="playSingleDialogueLine(${idx}, this)" class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-slate-700 hover:bg-indigo-700 hover:text-white text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0 transition">🔊</button>
+                </div>
+            `).join('');
+        }
+
+        function highlightDialogueLine(idx) {
+            document.querySelectorAll('.dline-card').forEach(el => el.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-950/40'));
+            const active = document.getElementById(`dline-${idx}`);
+            if (active) active.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-950/40');
+        }
+
+        function updateDialoguePlayButton(isPlaying) {
+            const btn = document.getElementById('btn-play-dialogue');
+            if (!btn) return;
+            if (isPlaying) {
+                btn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5';
+                btn.innerHTML = '<span>⏹</span><span>Stop</span>';
+            } else {
+                btn.className = 'px-3.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5';
+                btn.innerHTML = '<span>▶</span><span>Play Full Dialogue</span>';
+            }
+        }
+
+        function playSingleDialogueLine(idx, btn) {
+            highlightDialogueLine(idx);
+            SpeechManager.speak(dialogueLines[idx].en, btn, () => highlightDialogueLine(-1));
+        }
+
+        function togglePlayDialogue(btn) {
+            if (SpeechManager.isPlayingSequence) {
+                SpeechManager.stop();
+                return;
+            }
+            updateDialoguePlayButton(true);
+            SpeechManager.playSequence(
+                dialogueLines.map(l => l.en),
+                btn,
+                (idx) => highlightDialogueLine(idx),
+                () => {
+                    updateDialoguePlayButton(false);
+                    highlightDialogueLine(-1);
+                }
+            );
+            addScore(5, 'dialogue-full-p3l3');
+        }
+
+        function toggleDialoguePersian() {
+            showDialogueFa = !showDialogueFa;
+            document.getElementById('btn-dialogue-fa').textContent = showDialogueFa ? '👁 Hide Persian' : '👁 Show Persian';
+            renderDialogue();
+        }
+
+        // Mini Interactive Intonation Drill (6 items)
+        const intonationItems = [
+            { text: "Do you visit your relatives?", ans: "rising" },
+            { text: "What does your mother cook?", ans: "falling" },
+            { text: "Does he wash the dishes?", ans: "rising" },
+            { text: "Iranians celebrate Nowruz in spring.", ans: "falling" },
+            { text: "Do they read poems of Hafez?", ans: "rising" },
+            { text: "When does Nature Day start?", ans: "falling" }
+        ];
+
+        function renderIntonationDrill() {
+            document.getElementById('intonation-drill-list').innerHTML = intonationItems.map((item, idx) => `
+                <div id="int-row-${idx}" class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="speakText('${item.text.replace(/'/g, "\\'")}', this)" class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5 hover:text-indigo-600 text-left">
+                        <span>🔊</span>
+                        <span>${item.text}</span>
+                    </button>
+                    <div class="flex gap-1">
+                        <button onclick="checkIntonation(${idx}, 'rising', this)" class="int-btn-${idx} px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 hover:bg-teal-100 text-[11px] font-bold transition">↗ Rising</button>
+                        <button onclick="checkIntonation(${idx}, 'falling', this)" class="int-btn-${idx} px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 hover:bg-indigo-100 text-[11px] font-bold transition">↘ Falling</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkIntonation(idx, chosen, btn) {
+            const item = intonationItems[idx];
+            const row = document.getElementById(`int-row-${idx}`);
+            document.querySelectorAll(`.int-btn-${idx}`).forEach(b => b.disabled = true);
+
+            if (chosen === item.ans) {
+                btn.className = 'px-2.5 py-1 rounded-md bg-teal-600 text-white text-[11px] font-bold';
+                row.classList.add('border-teal-400');
+                addScore(5, `intonation-${idx}`);
+            } else {
+                btn.className = 'px-2.5 py-1 rounded-md bg-rose-500 text-white text-[11px] font-bold';
+                row.classList.add('border-rose-400');
+            }
+        }
+
+        /* ==============================================================
+           6. TAB 4: FESTIVALS GUIDE & PARAGRAPH BUILDER
+        ============================================================== */
+        const festivalsData = [
+            {
+                title: "Nowruz (Iranian New Year)",
+                season: "Spring",
+                icon: "🌱",
+                desc: "Iranians celebrate Nowruz at the beginning of spring. Families clean their houses, set the Haft-Sin table, wear new clothes, visit relatives, and give gifts to children."
+            },
+            {
+                title: "Yalda Night",
+                season: "End of Autumn",
+                icon: "🍉",
+                desc: "Yalda is the longest night of the year at the end of autumn. Families gather at grandparents' homes, read poems of Hafez, and eat watermelon, pomegranate, and nuts."
+            },
+            {
+                title: "Nature Day (Sizdah Bedar)",
+                season: "13th of Farvardin",
+                icon: "🌳",
+                desc: "People celebrate Nature Day on the thirteenth day of Farvardin. Families always go out to parks and green places to enjoy picnics and spend time in nature."
+            },
+            {
+                title: "Eid-e-Fetr",
+                season: "End of Ramadan",
+                icon: "🌙",
+                desc: "Muslims celebrate Eid-e-Fetr at the end of the holy month of Ramadan. People say morning prayers, visit their families, serve sweets, and give help to people in need."
+            },
+            {
+                title: "22nd of Bahman",
+                season: "Winter",
+                icon: "🇮🇷",
+                desc: "Iranians hold national ceremonies on the twenty-second of Bahman to celebrate the anniversary of the Islamic Revolution. People sing the national anthem and join celebrations."
+            }
+        ];
+
+        function renderFestivalsCards() {
+            document.getElementById('festivals-cards-grid').innerHTML = festivalsData.map((f, idx) => `
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-3xl">${f.icon}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-300">${f.season}</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${f.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${f.desc}</p>
+                    </div>
+                    <button onclick="speakText('${f.title}. ${f.desc.replace(/'/g, "\\'")}', this)" class="w-full py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-700 hover:text-white text-indigo-700 dark:text-indigo-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <span>🔊</span>
+                        <span>Read Aloud</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Paragraph Maker
+        const pfActivityChoices = [
+            "visit our relatives",
+            "set a special table",
+            "eat watermelon and pomegranate",
+            "read poems of Hafez",
+            "wear special clothes",
+            "go out to the park",
+            "bake a delicious cake",
+            "watch fireworks"
+        ];
+
+        function initParagraphMaker() {
+            document.getElementById('pf-activities').innerHTML = pfActivityChoices.map((act, idx) => `
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold cursor-pointer transition">
+                    <input type="checkbox" value="${act}" onchange="onPfActivityChange(this)" ${idx < 2 ? 'checked' : ''} class="accent-amber-400 w-3.5 h-3.5">
+                    <span>${act}</span>
+                </label>
+            `).join('');
+            updateFestivalParagraph();
+        }
+
+        function onPfActivityChange(checkbox) {
+            const checked = Array.from(document.querySelectorAll('#pf-activities input:checked'));
+            if (checked.length > 2) {
+                checkbox.checked = false;
+                showToast('Please select up to 2 activities for your paragraph.', '🏮');
+                return;
+            }
+            updateFestivalParagraph();
+        }
+
+        let currentFestivalParagraph = '';
+
+        function updateFestivalParagraph() {
+            const [festName, festTime] = document.getElementById('pf-festival').value.split('|');
+            const who = document.getElementById('pf-who').value;
+            const adv = document.getElementById('pf-adverb').value;
+            const acts = Array.from(document.querySelectorAll('#pf-activities input:checked')).map(c => c.value);
+
+            let actSentence = 'We always have a great time together.';
+            if (acts.length === 2) {
+                actSentence = `We ${adv} ${acts[0]} and ${acts[1]}.`;
+            } else if (acts.length === 1) {
+                actSentence = `We ${adv} ${acts[0]}.`;
+            }
+
+            currentFestivalParagraph = `My favorite ceremony is ${festName}. We celebrate it ${festTime} with ${who}. ${actSentence} I really love this wonderful festival!`;
+            document.getElementById('pf-output').textContent = currentFestivalParagraph;
+        }
+
+        function speakFestivalParagraph(btn) {
+            SpeechManager.speak(currentFestivalParagraph, btn);
+            addScore(5, 'festival-paragraph');
+        }
+
+        /* ==============================================================
+           7. TAB 5: 4 INTERACTIVE PRACTICE GAMES
+        ============================================================== */
+        function switchGame(id) {
+            SpeechManager.stop();
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`gpanel-${id}`).classList.remove('hidden');
+
+            document.querySelectorAll('.game-sub-btn').forEach(b => {
+                b.className = 'game-sub-btn p-3 rounded-2xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition flex items-center justify-center gap-2';
+            });
+            document.getElementById(`gbtn-${id}`).className = 'game-sub-btn p-3 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-sm transition flex items-center justify-center gap-2';
+        }
+
+        // --- GAME 1: 10-QUESTION QUIZ ---
+        const quizData = [
+            {
+                q: "Iranians _________ Nowruz at the beginning of spring.",
+                options: ["celebrates", "celebrate", "celebrating", "does celebrate"],
+                ans: 1,
+                exp: "'Iranians' is plural (They), so use the base verb 'celebrate'."
+            },
+            {
+                q: "My sister _________ the dishes after dinner every evening.",
+                options: ["wash", "washs", "washes", "washing"],
+                ans: 2,
+                exp: "Verbs ending in '-sh' take '-es' for 3rd person singular: washes."
+            },
+            {
+                q: "A: _________ your mother bake a cake for Nowruz?  B: Yes, she does.",
+                options: ["Do", "Does", "Is", "Are"],
+                ans: 1,
+                exp: "'Your mother' is 3rd person singular (She), so use 'Does'."
+            },
+            {
+                q: "He doesn't _________ home on Nature Day.",
+                options: ["stays", "staying", "stay", "to stay"],
+                ans: 2,
+                exp: "After 'doesn't', always use the base verb ('stay', without -s)."
+            },
+            {
+                q: "Choose the sentence with the CORRECT adverb position:",
+                options: [
+                    "We visit always our relatives.",
+                    "We always visit our relatives.",
+                    "Always we visit our relatives.",
+                    "We visit our relatives always."
+                ],
+                ans: 1,
+                exp: "Frequency adverbs like 'always' go BEFORE the main verb ('visit')."
+            },
+            {
+                q: "Nowruz _________ wonderful!",
+                options: ["always is", "is always", "are always", "always are"],
+                ans: 1,
+                exp: "Frequency adverbs go AFTER the 'to be' verb ('is always')."
+            },
+            {
+                q: "People read poems of Hafez and eat watermelon on _________.",
+                options: ["Nature Day", "Yalda Night", "22nd of Bahman", "Monday mornings"],
+                ans: 1,
+                exp: "Reading poems of Hafez and eating watermelon are famous Yalda Night customs."
+            },
+            {
+                q: "A: Do they watch fireworks at night?  B: No, _________.",
+                options: ["they doesn't", "they aren't", "they don't", "we don't"],
+                ans: 2,
+                exp: "Questions with 'Do they...?' take the short answer 'No, they don't.'"
+            },
+            {
+                q: "My grandfather _________ out to the park on Nature Day.",
+                options: ["go", "gos", "goes", "going"],
+                ans: 2,
+                exp: "Verbs ending in '-o' take '-es' for 3rd person singular: goes."
+            },
+            {
+                q: "Which question has RISING intonation (↗)?",
+                options: [
+                    "What do you do at Nowruz?",
+                    "When does Yalda start?",
+                    "Does she set the table?",
+                    "How do people celebrate it?"
+                ],
+                ans: 2,
+                exp: "Yes/No questions starting with 'Do' or 'Does' have rising intonation (↗)."
+            }
+        ];
+
+        let quizIdx = 0;
+        let quizRight = 0;
+
+        function renderQuiz() {
+            const item = quizData[quizIdx];
+            document.getElementById('quiz-counter').textContent = `Question ${quizIdx + 1} of ${quizData.length}`;
+            document.getElementById('quiz-bar').style.width = `${((quizIdx + 1) / quizData.length) * 100}%`;
+
+            document.getElementById('quiz-body').innerHTML = `
+                <div class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 mb-4">
+                    ${quizIdx + 1}. ${item.q}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                    ${item.options.map((opt, i) => `
+                        <button onclick="answerQuiz(${i})" id="qopt-${i}" class="qopt-btn p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-left font-bold text-sm transition flex justify-between items-center">
+                            <span>${opt}</span>
+                            <i class="fa-regular fa-circle text-slate-400"></i>
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quiz-exp" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-semibold mb-4"></div>
+                <div class="flex justify-end">
+                    <button id="quiz-next" onclick="nextQuiz()" class="hidden px-5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        ${quizIdx < quizData.length - 1 ? 'Next Question →' : 'See Results 🏆'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function answerQuiz(idx) {
+            const item = quizData[quizIdx];
+            document.querySelectorAll('.qopt-btn').forEach(b => b.disabled = true);
+            const exp = document.getElementById('quiz-exp');
+            exp.classList.remove('hidden');
+
+            if (idx === item.ans) {
+                quizRight++;
+                document.getElementById(`qopt-${idx}`).className = 'qopt-btn p-3.5 rounded-xl border-2 border-teal-500 bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 text-left font-extrabold text-sm flex justify-between items-center';
+                exp.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-semibold mb-4 bg-teal-100 dark:bg-teal-900/50 text-teal-900 dark:text-teal-200 border border-teal-300';
+                exp.innerHTML = `<strong>Correct! (+10 ⭐)</strong> ${item.exp}`;
+                addScore(10, `quiz-${quizIdx}`);
+            } else {
+                document.getElementById(`qopt-${idx}`).className = 'qopt-btn p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 text-left font-extrabold text-sm flex justify-between items-center';
+                document.getElementById(`qopt-${item.ans}`).className = 'qopt-btn p-3.5 rounded-xl border-2 border-teal-500 bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 text-left font-extrabold text-sm flex justify-between items-center';
+                exp.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-semibold mb-4 bg-rose-100 dark:bg-rose-900/50 text-rose-900 dark:text-rose-200 border border-rose-300';
+                exp.innerHTML = `<strong>Not quite!</strong> ${item.exp}`;
+            }
+            document.getElementById('quiz-next').classList.remove('hidden');
+        }
+
+        function nextQuiz() {
+            if (quizIdx < quizData.length - 1) {
+                quizIdx++;
+                renderQuiz();
+            } else {
+                document.getElementById('quiz-body').innerHTML = `
+                    <div class="text-center py-6 space-y-3">
+                        <div class="text-5xl">🏆</div>
+                        <h4 class="text-xl font-black text-indigo-700 dark:text-amber-300">Quiz Complete!</h4>
+                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">
+                            You scored <span class="text-teal-600 text-lg">${quizRight} / ${quizData.length}</span>
+                        </p>
+                        <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                            Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function resetQuiz() {
+            quizIdx = 0;
+            quizRight = 0;
+            renderQuiz();
+        }
+
+        // --- GAME 2: VERB & DO/DOES CHALLENGE (8 ITEMS) ---
+        const challengeItems = [
+            { before: "My father", after: "the dishes after dinner.", opts: ["wash", "washes"], ans: "washes", full: "My father washes the dishes after dinner." },
+            { before: "", after: "they watch fireworks?", opts: ["Do", "Does"], ans: "Do", full: "Do they watch fireworks?" },
+            { before: "She doesn't", after: "a cake every day.", opts: ["bake", "bakes"], ans: "bake", full: "She doesn't bake a cake every day." },
+            { before: "He", after: "out on Nature Day.", opts: ["go", "goes"], ans: "goes", full: "He goes out on Nature Day." },
+            { before: "", after: "your sister set the Haft-Sin table?", opts: ["Do", "Does"], ans: "Does", full: "Does your sister set the Haft-Sin table?" },
+            { before: "We", after: "poems of Hafez on Yalda Night.", opts: ["read", "reads"], ans: "read", full: "We read poems of Hafez on Yalda Night." },
+            { before: "My brother", after: "buy goldfish before Nowruz.", opts: ["don't", "doesn't"], ans: "doesn't", full: "My brother doesn't buy goldfish before Nowruz." },
+            { before: "Grandparents always", after: "gifts to children.", opts: ["give", "gives"], ans: "give", full: "Grandparents always give gifts to children." }
+        ];
+
+        function renderChallenge() {
+            document.getElementById('challenge-grid').innerHTML = challengeItems.map((item, idx) => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div class="text-sm font-bold text-slate-800 dark:text-white">
+                        ${idx + 1}. ${item.before} <span id="ch-blank-${idx}" class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold">___</span> ${item.after}
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex gap-2">
+                            ${item.opts.map(opt => `
+                                <button onclick="checkChallenge(${idx}, '${opt}', this)" class="ch-btn-${idx} px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-indigo-500 text-xs font-bold transition">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <span id="ch-status-${idx}" class="text-xs font-bold"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkChallenge(idx, chosen, btn) {
+            const item = challengeItems[idx];
+            const status = document.getElementById(`ch-status-${idx}`);
+            const blank = document.getElementById(`ch-blank-${idx}`);
+
+            if (chosen === item.ans) {
+                document.querySelectorAll(`.ch-btn-${idx}`).forEach(b => b.disabled = true);
+                btn.className = 'px-3.5 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold';
+                blank.textContent = chosen;
+                blank.className = 'px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-extrabold';
+                status.className = 'text-xs font-bold text-teal-600';
+                status.textContent = '✓ Correct (+10 ⭐)';
+                addScore(10, `ch-${idx}`);
+                SpeechManager.speak(item.full, btn);
+            } else {
+                btn.className = 'px-3.5 py-1.5 rounded-lg bg-rose-500 text-white text-xs font-bold';
+                status.className = 'text-xs font-bold text-rose-600';
+                status.textContent = 'Try again';
+            }
+        }
+
+        // --- GAME 3: LISTENING LAB (5 AUDIO QUESTIONS, NO TEXT UNTIL ANSWERED) ---
+        const listeningQuestions = [
+            {
+                audio: "On Yalda Night, our family always reads poems of Hafez and eats watermelon and pomegranate.",
+                prompt: "1. What does the family do on Yalda Night?",
+                options: ["They watch fireworks.", "They read poems of Hafez and eat fruit.", "They buy goldfish."],
+                ans: 1
+            },
+            {
+                audio: "Before Nowruz, my mother cleans the house and my sister sets the Haft-Sin table.",
+                prompt: "2. Who sets the Haft-Sin table?",
+                options: ["The mother", "The father", "The sister"],
+                ans: 2
+            },
+            {
+                audio: "We never stay home on Nature Day. We always go out to the park with our relatives.",
+                prompt: "3. Where do they go on Nature Day?",
+                options: ["To the park", "To the library", "They stay home"],
+                ans: 0
+            },
+            {
+                audio: "At Eid-e-Fetr, people say morning prayers, visit their families, and serve nuts and sweets.",
+                prompt: "4. What do people serve at Eid-e-Fetr?",
+                options: ["Fish and rice", "Nuts and sweets", "Watermelon"],
+                ans: 1
+            },
+            {
+                audio: "Does Ali wash the dishes after the party? Yes, he usually helps his parents and clears the table.",
+                prompt: "5. True or False: Ali usually helps his parents.",
+                options: ["True", "False", "Not mentioned"],
+                ans: 0
+            }
+        ];
+
+        function renderListeningLab() {
+            document.getElementById('listening-list').innerHTML = listeningQuestions.map((q, idx) => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-sm font-extrabold text-slate-800 dark:text-white">${q.prompt}</span>
+                        <button onclick="speakText('${q.audio.replace(/'/g, "\\'")}', this)" class="px-3.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                            <span>🔊</span>
+                            <span>Play Audio</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${q.options.map((opt, oIdx) => `
+                            <button onclick="checkListening(${idx}, ${oIdx}, this)" class="lbtn-${idx} px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-indigo-500 text-xs sm:text-sm font-semibold transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="lres-${idx}" class="text-xs font-bold"></div>
+                    <div id="lscript-${idx}" class="hidden text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkListening(qIdx, oIdx, btn) {
+            const q = listeningQuestions[qIdx];
+            const res = document.getElementById(`lres-${qIdx}`);
+            const script = document.getElementById(`lscript-${qIdx}`);
+
+            if (oIdx === q.ans) {
+                document.querySelectorAll(`.lbtn-${qIdx}`).forEach(b => b.disabled = true);
+                btn.className = 'px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs sm:text-sm font-bold';
+                res.className = 'text-xs font-bold text-teal-600';
+                res.textContent = '✓ Great listening! (+15 ⭐)';
+                script.textContent = `Transcript: "${q.audio}"`;
+                script.classList.remove('hidden');
+                addScore(15, `listen-${qIdx}`);
+            } else {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-rose-500 text-white text-xs sm:text-sm font-bold';
+                res.className = 'text-xs font-bold text-rose-600';
+                res.textContent = 'Listen again and try another answer.';
+            }
+        }
+
+        // --- GAME 4: SENTENCE SCRAMBLE (6 KEY SENTENCES) ---
+        const scrambleSentences = [
+            { words: ["We", "always", "visit", "our", "relatives", "at", "Nowruz."], hint: "Starts with 'We always...'" },
+            { words: ["Does", "your", "mother", "bake", "a", "cake?"], hint: "Yes/No question starting with 'Does...'" },
+            { words: ["What", "do", "people", "do", "on", "Yalda", "Night?"], hint: "Wh-question starting with 'What do...'" },
+            { words: ["She", "does", "not", "wash", "the", "dishes."], hint: "Negative sentence starting with 'She does not...'" },
+            { words: ["They", "usually", "watch", "fireworks", "at", "night."], hint: "Starts with 'They usually...'" },
+            { words: ["He", "never", "stays", "home", "on", "Nature", "Day."], hint: "Starts with 'He never...'" }
+        ];
+
+        let scrambleIdx = 0;
+        let scrambleChosen = [];
+        let scrambleBank = [];
+
+        function loadScramble() {
+            const item = scrambleSentences[scrambleIdx];
+            document.getElementById('scramble-counter').textContent = `Sentence ${scrambleIdx + 1} / ${scrambleSentences.length}`;
+            document.getElementById('scramble-feedback').classList.add('hidden');
+            document.getElementById('scramble-hint-box').classList.add('hidden');
+
+            scrambleChosen = [];
+            scrambleBank = item.words.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+            renderScramble();
+        }
+
+        function renderScramble() {
+            const ansBox = document.getElementById('scramble-answer-box');
+            const bankBox = document.getElementById('scramble-bank');
+
+            ansBox.innerHTML = scrambleChosen.length === 0
+                ? `<span class="text-xs text-slate-400">Click words below to build the sentence...</span>`
+                : scrambleChosen.map((w, i) => `
+                    <button onclick="removeScrambleWord(${i})" class="px-3.5 py-2 rounded-xl bg-indigo-700 text-white font-bold text-sm shadow-sm hover:bg-rose-500 transition">
+                        ${w.text}
+                    </button>
+                `).join('');
+
+            bankBox.innerHTML = scrambleBank.map((w, i) => `
+                <button onclick="pickScrambleWord(${i})" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-indigo-100 dark:hover:bg-slate-600 font-bold text-sm transition">
+                    ${w.text}
+                </button>
+            `).join('');
+        }
+
+        function pickScrambleWord(idx) {
+            const [item] = scrambleBank.splice(idx, 1);
+            scrambleChosen.push(item);
+            renderScramble();
+        }
+
+        function removeScrambleWord(idx) {
+            const [item] = scrambleChosen.splice(idx, 1);
+            scrambleBank.push(item);
+            renderScramble();
+        }
+
+        function resetCurrentScramble() {
+            loadScramble();
+        }
+
+        function showScrambleHint() {
+            const box = document.getElementById('scramble-hint-box');
+            box.textContent = `💡 Hint: ${scrambleSentences[scrambleIdx].hint}`;
+            box.classList.remove('hidden');
+        }
+
+        function checkScramble() {
+            const target = scrambleSentences[scrambleIdx].words.join(' ');
+            const attempt = scrambleChosen.map(w => w.text).join(' ');
+            const fb = document.getElementById('scramble-feedback');
+            fb.classList.remove('hidden');
+
+            if (attempt === target) {
+                fb.className = 'p-3 rounded-xl text-center text-xs sm:text-sm font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200';
+                fb.textContent = '✓ Perfect sentence! (+15 ⭐)';
+                addScore(15, `scramble-${scrambleIdx}`);
+                SpeechManager.speak(target);
+            } else {
+                fb.className = 'p-3 rounded-xl text-center text-xs sm:text-sm font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200';
+                fb.textContent = 'Not quite right yet. Check the word order and try again!';
+            }
+        }
+
+        function nextScramble() {
+            scrambleIdx = (scrambleIdx + 1) % scrambleSentences.length;
+            loadScramble();
+        }
+
+        /* ==============================================================
+           8. INITIALIZATION ON WINDOW LOAD
+        ============================================================== */
+        window.onload = function () {
+            SpeechManager.init();
+            renderVocab();
+            initBuilderActions();
+            updateSentenceBuilder();
+            renderDialogue();
+            renderIntonationDrill();
+            renderFestivalsCards();
+            initParagraphMaker();
+            renderQuiz();
+            renderChallenge();
+            renderListeningLab();
+            loadScramble();
+        };
+    </script>
+
+<!-- prospect-sync-bar -->
+<div id="prospect-sync-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  <a href="https://aminfallah801-a11y.github.io/prospect3/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);">📚 Grade 9</a>
+  <a href="https://aminfallah801-a11y.github.io/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0D9488;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);">🏠 Hub</a>
+</div>
+<div style="text-align:center;padding:10px 12px 64px;font-size:11.5px;color:#64748B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  Prospect 3 • Lesson 3: Festivals & Ceremonies • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan
+</div>
+</body>
+</html>

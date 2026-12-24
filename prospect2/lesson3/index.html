@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prospect 2 • Lesson 3: My Abilities | تهیه کننده: محمد امین فلاح</title>
+<style>
+/* =========================================================
+   DESIGN TOKENS & BASE STYLES (100% OFFLINE-READY)
+========================================================= */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --teal: #0d9488;
+  --teal-hover: #0f766e;
+  --teal-soft: #f0fdfa;
+  --amber: #d97706;
+  --amber-bright: #f59e0b;
+  --amber-soft: #fffbeb;
+  --rose: #e11d48;
+  --rose-soft: #fff1f2;
+  --emerald: #059669;
+  --emerald-soft: #ecfdf5;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.fa {
+  font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+button, select, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; border: none; background: none; }
+
+/* =========================================================
+   COMPACT STICKY HEADER (NO VOICE SETTINGS)
+========================================================= */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #0d9488);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.credit-pill {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  padding: 4px 11px;
+  border-radius: 999px;
+  transition: transform 0.2s;
+}
+.score-pill.pop { transform: scale(1.16); }
+
+.sfx-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.sfx-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+/* =========================================================
+   4-SECTION BILINGUAL NAVIGATION BAR
+========================================================= */
+.main-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.nav-tab {
+  padding: 10px 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.nav-tab:hover {
+  background: var(--primary-soft);
+  border-color: rgba(79, 70, 229, 0.28);
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, #4f46e5, #0d9488);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.26);
+}
+
+.nav-tab-en {
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-tab-fa {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+/* =========================================================
+   LAYOUT, CARDS, BUTTONS & UTILITIES
+========================================================= */
+.container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 14px 36px;
+  flex: 1;
+}
+
+.section-panel { display: none; animation: fadeIn 0.2s ease; }
+.section-panel.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.badge-teal { background: var(--teal-soft); color: var(--teal); }
+.badge-amber { background: var(--amber-soft); color: var(--amber); }
+.badge-rose { background: var(--rose-soft); color: var(--rose); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-teal:hover { background: var(--teal-hover); }
+.btn-amber { background: var(--amber-bright); color: #0f172a; }
+.btn-amber:hover { background: #fbbf24; }
+.btn-rose { background: var(--rose); color: #fff; }
+.btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-soft:hover { border-color: var(--primary); background: var(--primary-soft); }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+
+.input-field {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+}
+.input-field:focus { border-color: var(--primary); background: #fff; }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pill {
+  padding: 7px 12px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  transition: all 0.15s;
+}
+.pill:hover { border-color: var(--primary); color: var(--primary); }
+.pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* Progress Bar */
+.progress-box {
+  background: var(--teal-soft);
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 225px;
+}
+.progress-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+.progress-track { height: 9px; background: rgba(148, 163, 184, 0.28); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.3s ease; }
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.72); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.speaking { animation: pulseRing 0.85s infinite; outline: 2px solid #f59e0b; }
+
+/* =========================================================
+   SECTION 1: 3D FLIP FLASHCARDS (26 ITEMS)
+========================================================= */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 14px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 242px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid var(--border);
+}
+
+.flip-front { background: var(--surface); }
+.flip-card.learned .flip-front { border-color: var(--emerald); }
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #4338ca, #0d9488);
+  color: #fff;
+  border-color: transparent;
+}
+
+.vc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.vc-ing-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc-center { text-align: center; margin: auto 0; }
+.vc-emoji { font-size: 34px; line-height: 1.1; margin-bottom: 6px; }
+.vc-word { font-size: 17px; font-weight: 800; line-height: 1.25; }
+.vc-actions { display: flex; gap: 6px; justify-content: center; }
+.vc-actions .btn { flex: 1; }
+.vc-hint { text-align: center; font-size: 10.5px; color: var(--text-muted); margin-top: 4px; }
+.vc-fa { font-size: 17px; font-weight: 800; color: #fde68a; text-align: center; }
+.vc-ex-row {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 7px 9px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   SECTION 2: CONVERSATION, GRAMMAR, BUILDER & ROLE PLAY
+========================================================= */
+.chat-line {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  transition: all 0.18s;
+}
+.chat-line.active-line {
+  border-color: #f59e0b;
+  background: var(--amber-soft);
+}
+.chat-fa { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; display: none; }
+.show-fa .chat-fa { display: block; }
+
+.pattern-card {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pattern-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.builder-box {
+  background: linear-gradient(135deg, #312e81, #0f766e);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.builder-output {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  margin-top: 14px;
+}
+.builder-sent { font-size: 20px; font-weight: 900; line-height: 1.4; }
+.builder-ans { font-size: 13px; font-weight: 700; color: #99f6e4; margin-top: 6px; }
+
+.rp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rp-row input {
+  flex: 1;
+  min-width: 80px;
+  border: none;
+  background: transparent;
+  font-weight: 800;
+  color: var(--primary);
+  outline: none;
+  border-bottom: 1.5px dashed #94a3b8;
+  padding: 2px 4px;
+}
+
+/* =========================================================
+   SECTION 3: PRACTICES (4 SUB-TABS)
+========================================================= */
+.opt-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+.opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+
+.chip-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.14s;
+}
+.chip-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.chip-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.scramble-box {
+  min-height: 58px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px dashed var(--primary);
+  background: var(--surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.word-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  transition: all 0.14s;
+}
+.word-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+.word-chip.picked { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* =========================================================
+   SECTION 4: PHONICS, OO SORTER & SPELLING BEE
+========================================================= */
+.phonics-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sp-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px 0;
+}
+.sp-slot {
+  width: 40px;
+  height: 46px;
+  border-radius: 11px;
+  border: 2px dashed #94a3b8;
+  background: var(--surface-2);
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+.sp-slot.filled { border-style: solid; border-color: var(--primary); background: var(--primary-soft); }
+.sp-slot.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+
+.sp-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.sp-tile {
+  min-width: 42px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--border);
+  transition: all 0.13s;
+}
+.sp-tile:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); }
+.sp-tile:disabled { opacity: 0.28; transform: scale(0.92); box-shadow: none; cursor: default; }
+
+/* Footer & Toast */
+.app-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 13px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 100;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+}
+.toast.show { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     COMPACT STICKY HEADER (NO VOICE SETTINGS)
+========================================================= -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-badge">
+      <div class="brand-icon">⚡</div>
+      <div class="brand-title">Prospect 2 • Lesson 3: My Abilities</div>
+    </div>
+    <div class="header-right">
+      <span class="credit-pill fa">تهیه کننده: محمد امین فلاح</span>
+      <div id="score-pill" class="score-pill">⭐ <span id="score-val">0</span></div>
+      <button id="sfx-btn" class="sfx-btn" onclick="toggleSFX()" title="Toggle Sound Effects">🔔</button>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     4 MAIN BILINGUAL NAVIGATION TABS
+========================================================= -->
+<nav class="main-nav">
+  <div class="nav-grid">
+    <button class="nav-tab active" id="nav-dict" onclick="switchSection('dict')">
+      <span class="nav-tab-en">🖼️ Photo Dictionary</span>
+      <span class="nav-tab-fa fa">دیکشنری تصویری</span>
+    </button>
+    <button class="nav-tab" id="nav-conv" onclick="switchSection('conv')">
+      <span class="nav-tab-en">💬 Conversation</span>
+      <span class="nav-tab-fa fa">مکالمه و گرامر</span>
+    </button>
+    <button class="nav-tab" id="nav-prac" onclick="switchSection('prac')">
+      <span class="nav-tab-en">🎯 Practices</span>
+      <span class="nav-tab-fa fa">تمرین‌ها و بازی‌ها</span>
+    </button>
+    <button class="nav-tab" id="nav-phonics" onclick="switchSection('phonics')">
+      <span class="nav-tab-en">🔤 Spelling &amp; Pronunciation</span>
+      <span class="nav-tab-fa fa">املا و تلفظ</span>
+    </button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- =========================================================
+       SECTION 1: PHOTO DICTIONARY (26 EXACT ITEMS, pp. 72-75)
+  ========================================================= -->
+  <section id="sec-dict" class="section-panel active">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+        <div>
+          <h2 class="card-title">🖼️ Photo Dictionary <span class="badge">26 Abilities • pp. 72–75</span></h2>
+          <p class="card-sub" style="margin-bottom:0;">
+            Tap any card to flip and see its Persian meaning and example sentences. Use <strong>🔊</strong> (normal) or <strong>🐢</strong> (slow).
+          </p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>Learned: <span id="learned-count">0 / 26</span></span>
+            <button onclick="resetLearned()" style="color:var(--rose); font-size:11px; font-weight:800;">Reset</button>
+          </div>
+          <div class="progress-track"><div id="learned-bar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="pill-row" id="dict-filters">
+        <button class="pill active" onclick="setDictFilter('all', this)">All (26)</button>
+        <button class="pill" onclick="setDictFilter('sports', this)">Sports &amp; Games (11)</button>
+        <button class="pill" onclick="setDictFilter('arts', this)">Arts &amp; Skills (6)</button>
+        <button class="pill" onclick="setDictFilter('daily', this)">Daily &amp; Home (3)</button>
+        <button class="pill" onclick="setDictFilter('study', this)">Study &amp; Computer (6)</button>
+      </div>
+
+      <input id="dict-search" class="input-field" type="text" placeholder="Search English ability (e.g., swim, puzzle, computer)..." oninput="renderDict()">
+    </div>
+
+    <div id="dict-grid" class="vocab-grid"></div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: CONVERSATION & GRAMMAR (pp. 26, 27, 32-33)
+  ========================================================= -->
+  <section id="sec-conv" class="section-panel">
+    <!-- Part A: Exact Page 26 Dialogue -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+        <div>
+          <h2 class="card-title" style="margin-bottom:2px;">💬 Conversation: Elham &amp; Sara <span class="badge">Page 26</span></h2>
+          <p class="card-sub" style="margin-bottom:0;">Listen to the students talking about their abilities.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-primary btn-sm" onclick="playMainDialogue(this)">▶ Play Full Dialogue</button>
+          <button class="btn btn-rose btn-sm" onclick="SpeechManager.stop()">⏹ Stop</button>
+          <button id="conv-fa-btn" class="btn btn-soft btn-sm" onclick="toggleConvFa()">👁 Show Persian</button>
+        </div>
+      </div>
+
+      <div id="main-dialogue-list"></div>
+    </div>
+
+    <!-- Part B: Page 27 Key Patterns (3 Grammar Cards) -->
+    <div class="card">
+      <h2 class="card-title">⚡ Key Patterns &amp; Grammar <span class="badge badge-teal">Page 27</span></h2>
+      <p class="card-sub">Tap 🔊 on any example to listen and repeat.</p>
+
+      <div class="grid-3">
+        <!-- Practice 1 -->
+        <div class="pattern-card">
+          <span class="badge">Practice 1 • be good at + V-ing</span>
+          <div class="pattern-item">
+            <span>Are you good at <u>drawing</u>?<br><small style="color:var(--text-muted);">Yes, I am. / No, I'm not.</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Are you good at drawing? Yes, I am. No, I am not.', 0.95, this)">🔊</button>
+          </div>
+          <div class="pattern-item">
+            <span>Is she good at <u>cooking</u>?<br><small style="color:var(--text-muted);">Yes, she is. / No, she isn't.</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Is she good at cooking? Yes, she is. No, she isn\'t.', 0.95, this)">🔊</button>
+          </div>
+          <div class="pattern-item">
+            <span>Is he good at <u>playing</u> football?<br><small style="color:var(--text-muted);">Are they good at <u>swimming</u>?</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Is he good at playing football? Are they good at swimming?', 0.95, this)">🔊</button>
+          </div>
+          <div class="fa" style="font-size:12px; font-weight:700; color:var(--primary);">نکته: بعد از good at فعل حتماً ing می‌گیرد.</div>
+        </div>
+
+        <!-- Practice 2 -->
+        <div class="pattern-card">
+          <span class="badge badge-teal">Practice 2 • can / can't + Base Verb</span>
+          <div class="pattern-item">
+            <span>Can you <u>make</u> a cake?<br><small style="color:var(--text-muted);">Yes, I can. / No, I can't.</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Can you make a cake? Yes, I can. No, I can\'t.', 0.95, this)">🔊</button>
+          </div>
+          <div class="pattern-item">
+            <span>Can she <u>search</u> the Web?<br><small style="color:var(--text-muted);">Can he <u>do</u> a puzzle?</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Can she search the Web? Can he do a puzzle?', 0.95, this)">🔊</button>
+          </div>
+          <div class="pattern-item">
+            <span>Can you <u>ride</u> a bicycle?<br><small style="color:var(--text-muted);">Can they <u>play</u> basketball?</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Can you ride a bicycle? Can they play basketball?', 0.95, this)">🔊</button>
+          </div>
+          <div class="fa" style="font-size:12px; font-weight:700; color:var(--teal);">نکته: بعد از can و can't فعل ساده (بدون ing و s) می‌آید.</div>
+        </div>
+
+        <!-- Practice 3 -->
+        <div class="pattern-card">
+          <span class="badge badge-amber">Practice 3 • Who can / Who is good at</span>
+          <div class="pattern-item">
+            <span>Who can work with a computer?<br><small style="color:var(--text-muted);">All students can.</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Who can work with a computer? All students can.', 0.95, this)">🔊</button>
+          </div>
+          <div class="pattern-item">
+            <span>Who can play tennis? / draw?<br><small style="color:var(--text-muted);">Ali can play tennis well. / Parham can, but not very well.</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Who can play tennis? Ali can play tennis well. Who can draw? Parham can, but not very well.', 0.95, this)">🔊</button>
+          </div>
+          <div class="pattern-item">
+            <span>Who can take photos? / Who is good at telling stories?<br><small style="color:var(--text-muted);">Marjan and Leila can. / Me.</small></span>
+            <button class="btn btn-sm btn-soft" onclick="speakNow('Who can take photos? Marjan and Leila can. Who is good at telling stories? Me.', 0.95, this)">🔊</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part C: Interactive Sentence Builder Lab -->
+    <div class="builder-box">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <span style="font-size:11px; font-weight:800; background:rgba(255,255,255,0.18); padding:3px 10px; border-radius:999px;">INTERACTIVE SENTENCE BUILDER LAB</span>
+          <h3 style="font-size:18px; font-weight:900; margin-top:4px;">Build with <span style="color:#fde68a;">can</span> or <span style="color:#99f6e4;">good at</span></h3>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-amber btn-sm" onclick="speakBuilder(0.95, this)">🔊 Listen</button>
+          <button class="btn btn-soft btn-sm" style="background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="speakBuilder(0.70, this)">🐢 Slow</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px; color:#e0e7ff;">1. Subject</label>
+          <select id="b-subj" class="input-field" style="color:#0f172a; background:#fff;" onchange="updateBuilder()">
+            <option value="I">I</option>
+            <option value="You">You</option>
+            <option value="He" selected>He</option>
+            <option value="She">She</option>
+            <option value="We">We</option>
+            <option value="They">They</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px; color:#e0e7ff;">2. Structure</label>
+          <select id="b-struct" class="input-field" style="color:#0f172a; background:#fff;" onchange="updateBuilder()">
+            <option value="can_pos">can (+)</option>
+            <option value="can_neg">can't (-)</option>
+            <option value="can_q">Can ...? (?)</option>
+            <option value="good_pos">good at (+)</option>
+            <option value="good_neg">not good at (-)</option>
+            <option value="good_q">Good at ...? (?)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px; color:#e0e7ff;">3. Ability (26 Choices)</label>
+          <select id="b-ab" class="input-field" style="color:#0f172a; background:#fff;" onchange="updateBuilder()"></select>
+        </div>
+      </div>
+
+      <div class="builder-output">
+        <div id="b-out-sent" class="builder-sent"></div>
+        <div id="b-out-ans" class="builder-ans"></div>
+      </div>
+    </div>
+
+    <!-- Part D: Role Play Studio (Pages 32-33) -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:2px;">🎭 Role Play Studio: Famous Person Interview <span class="badge badge-amber">Pages 32–33</span></h2>
+          <p class="card-sub" style="margin-bottom:0;">Practice asking and answering the 8 interview questions.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-soft btn-sm" onclick="fillPreset('siamand')">🏅 Preset: Siamand Rahman</button>
+          <button class="btn btn-soft btn-sm" onclick="fillPreset('sara')">🎨 Preset: Sara Ahmadi</button>
+          <button class="btn btn-teal btn-sm" onclick="readRolePlayProfile(this)">🔊 Read My Profile</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Student A Card -->
+        <div>
+          <div style="font-size:12.5px; font-weight:800; color:var(--primary); margin-bottom:8px; text-transform:uppercase;">Student A Card — Interviewer (p. 32)</div>
+          <div id="rp-questions"></div>
+        </div>
+
+        <!-- Student B Card -->
+        <div>
+          <div style="font-size:12.5px; font-weight:800; color:var(--teal); margin-bottom:8px; text-transform:uppercase;">Student B Card — Famous Person (p. 33)</div>
+          <div class="rp-row"><span>1. My name's</span><input id="rp-1" value="Siamand Rahman" oninput="updateRpPreview()"></div>
+          <div class="rp-row"><span>2. I'm</span><input id="rp-2" value="30" style="max-width:65px;text-align:center;" oninput="updateRpPreview()"><span>years old.</span></div>
+          <div class="rp-row"><span>3. I'm a</span><input id="rp-3" value="champion weightlifter" oninput="updateRpPreview()"></div>
+          <div class="rp-row"><span>4. I'm</span><input id="rp-4" value="Iranian" oninput="updateRpPreview()"></div>
+          <div class="rp-row"><span>5. I'm from</span><input id="rp-5" value="Oshnavieh" oninput="updateRpPreview()"></div>
+          <div class="rp-row"><span>6. It's</span><input id="rp-6" value="a nice mountain city" oninput="updateRpPreview()"></div>
+          <div class="rp-row"><span>7. It's</span><input id="rp-7" value="kebab and rice" oninput="updateRpPreview()"></div>
+          <div class="rp-row"><span>8. I can</span><input id="rp-8" value="lift weights and swim" oninput="updateRpPreview()"></div>
+        </div>
+      </div>
+
+      <div id="rp-preview-box" style="margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--teal-soft); border:1.5px solid rgba(13,148,136,0.3); font-size:13.5px; font-weight:700; color:var(--text);"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: PRACTICES (4 SUB-TABS)
+  ========================================================= -->
+  <section id="sec-prac" class="section-panel">
+    <div class="pill-row">
+      <button class="pill active" id="ptab-quiz" onclick="switchPractice('quiz', this)">📝 Mastery Quiz (10)</button>
+      <button class="pill" id="ptab-trainer" onclick="switchPractice('trainer', this)">⚡ Can vs. Good At (8)</button>
+      <button class="pill" id="ptab-listen" onclick="switchPractice('listen', this)">🎧 Listening Lab (p. 30)</button>
+      <button class="pill" id="ptab-scramble" onclick="switchPractice('scramble', this)">🧩 Sentence Scramble (6)</button>
+    </div>
+
+    <!-- 1. Mastery Quiz (10 Questions) -->
+    <div id="prac-quiz" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span id="quiz-counter" style="font-size:13px; font-weight:800; color:var(--primary);">Question 1 / 10</span>
+        <button class="btn btn-sm btn-soft" onclick="startQuiz()">🔄 Restart / Shuffle</button>
+      </div>
+      <div class="progress-track" style="margin-bottom:16px;"><div id="quiz-bar" class="progress-fill" style="width:10%; background:var(--primary);"></div></div>
+      <div id="quiz-body"></div>
+    </div>
+
+    <!-- 2. Can vs. Good At Trainer (8 Rounds) -->
+    <div id="prac-trainer" class="card" style="display:none;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:0;">⚡ Can vs. Good At Trainer</h2>
+          <p class="card-sub" style="margin-bottom:0;">Choose the right word to beat the #1 exam trap in Lesson 3!</p>
+        </div>
+        <button class="btn btn-sm btn-soft" onclick="renderTrainer()">🔄 Reset</button>
+      </div>
+      <div id="trainer-grid" class="grid-2"></div>
+    </div>
+
+    <!-- 3. Listening Lab (Page 30 Simulator) -->
+    <div id="prac-listen" class="card" style="display:none;">
+      <h2 class="card-title">🎧 Listening Lab <span class="badge">Page 30 Simulator</span></h2>
+      <p class="card-sub">Listen to each conversation, select the correct <strong>Name</strong> and <strong>Abilities</strong>, then click Check!</p>
+      <div id="listen-body"></div>
+    </div>
+
+    <!-- 4. Sentence Scramble (6 Sentences) -->
+    <div id="prac-scramble" class="card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:0;">🧩 Sentence Scramble</h2>
+          <p class="card-sub" style="margin-bottom:0;">Tap word chips in order to build the Lesson 3 sentence.</p>
+        </div>
+        <span id="scr-counter" class="badge badge-teal">Sentence 1 / 6</span>
+      </div>
+      <div id="scr-hint" style="display:none; padding:9px 12px; border-radius:10px; background:var(--amber-soft); color:var(--amber); font-size:13px; font-weight:700; margin-bottom:10px;"></div>
+      <div id="scr-answer" class="scramble-box"></div>
+      <div id="scr-bank" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:12px;"></div>
+      <div id="scr-fb" style="text-align:center; font-size:13.5px; font-weight:800; margin-bottom:12px; min-height:22px;"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-soft btn-sm" onclick="undoScramble()">⌫ Undo</button>
+          <button class="btn btn-soft btn-sm" onclick="resetScramble()">Reset</button>
+          <button class="btn btn-amber btn-sm" onclick="showScrambleHint()">💡 Hint</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-teal btn-sm" onclick="checkScramble()">Check ✓</button>
+          <button class="btn btn-primary btn-sm" onclick="nextScramble()">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: SPELLING & PRONUNCIATION (Page 29)
+  ========================================================= -->
+  <section id="sec-phonics" class="section-panel">
+    <!-- Part A: Page 29 Exact 9-Line Dialogue + Talk to Your Teacher -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+        <div>
+          <h2 class="card-title" style="margin-bottom:2px;">💬 Spelling &amp; Pronunciation Dialogue <span class="badge">Page 29</span></h2>
+          <p class="card-sub" style="margin-bottom:0;">Student 1, Teacher, and Student 2 in the English class.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-primary btn-sm" onclick="playPhonicsDialogue(this)">▶ Play Dialogue</button>
+          <button class="btn btn-rose btn-sm" onclick="SpeechManager.stop()">⏹ Stop</button>
+          <button id="ph-fa-btn" class="btn btn-soft btn-sm" onclick="togglePhonicsFa()">👁 Show Persian</button>
+        </div>
+      </div>
+
+      <div id="phonics-dialogue-list" style="margin-bottom:14px;"></div>
+
+      <!-- Talk to Your Teacher Banner -->
+      <div style="background:linear-gradient(135deg, #4f46e5, #0d9488); color:#fff; border-radius:14px; padding:14px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div style="font-size:11px; font-weight:800; text-transform:uppercase; opacity:0.85;">Talk to Your Teacher! (Page 29)</div>
+          <div style="font-size:16px; font-weight:900; margin-top:2px;">"Excuse me, I have a question."</div>
+        </div>
+        <button class="btn btn-amber btn-sm" onclick="speakNow('Excuse me, I have a question.', 0.95, this)">🔊 Listen</button>
+      </div>
+    </div>
+
+    <!-- Part B: Interactive Phonics Guide (oo, pl, sw) -->
+    <div class="card">
+      <h2 class="card-title">🔊 Phonics Guide: <span style="color:var(--primary);">oo</span>, <span style="color:var(--teal);">pl</span> &amp; <span style="color:var(--amber);">sw</span></h2>
+      <p class="card-sub">Tap 🔊 (normal) or 🐢 (slow) on any word to practice.</p>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <!-- Short oo -->
+        <div class="pattern-card" style="border-color:rgba(79,70,229,0.3); background:var(--primary-soft);">
+          <span class="badge">Short oo (like football)</span>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="ph-short-oo"></div>
+        </div>
+        <!-- Long oo -->
+        <div class="pattern-card" style="border-color:rgba(13,148,136,0.3); background:var(--teal-soft);">
+          <span class="badge badge-teal">Long oo (like afternoon)</span>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="ph-long-oo"></div>
+        </div>
+      </div>
+
+      <!-- Blends pl & sw -->
+      <div class="pattern-card" style="border-color:rgba(217,119,6,0.35); background:var(--amber-soft);">
+        <span class="badge badge-amber">Consonant Blends: pl &amp; sw</span>
+        <p style="font-size:13px; font-weight:700;">
+          Say <strong>p+l</strong> and <strong>s+w</strong> smoothly together — do NOT add an extra vowel sound before or between them!
+          <span class="fa" style="display:block; margin-top:3px; font-size:12px; color:#92400e;">نکته: بین p و l و همچنین قبل از sw هیچ صدای اضافه‌ای نیاورید.</span>
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;" id="ph-blends"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Part C: Interactive Short oo vs Long oo Sorter (8 Rounds) -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 class="card-title" style="font-size:16px; margin-bottom:0;">🎧 Short oo vs. Long oo Sorter</h3>
+          <span id="oo-counter" class="badge badge-amber">1 / 8</span>
+        </div>
+        <p class="card-sub">Listen and sort each word into Short <strong>oo</strong> or Long <strong>oo</strong>!</p>
+        <div id="oo-sorter-body" style="text-align:center;"></div>
+      </div>
+
+      <!-- Part D: Lesson 3 Spelling Bee (10 Words) -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 class="card-title" style="font-size:16px; margin-bottom:0;">🐝 Lesson 3 Spelling Bee <span class="fa" style="font-size:12px; color:var(--text-muted);">(املای کلمات)</span></h3>
+          <span id="bee-counter" class="badge">Word 1 / 10</span>
+        </div>
+        <div id="bee-body" style="text-align:center;"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  Prospect 2 • Lesson 3: My Abilities | By Mohammed Amin Fallah — <span class="fa" style="color:#fbbf24;">تهیه کننده: محمد امین فلاح</span>
+</footer>
+
+<div id="toast" class="toast"><span id="toast-icon">ℹ️</span><span id="toast-msg"></span></div>
+
+<script>
+/* =========================================================
+   1. SAFE LOCALSTORAGE, SCORE & TOAST
+========================================================= */
+const Store = {
+  get(key, fb) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; }
+    catch (e) { return fb; }
+  },
+  set(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+};
+
+let totalScore = Store.get('p2_l3_score', 0);
+const scoredKeys = new Set();
+
+function addScore(pts, key = null) {
+  if (key && scoredKeys.has(key)) return;
+  if (key) scoredKeys.add(key);
+  totalScore += pts;
+  Store.set('p2_l3_score', totalScore);
+  document.getElementById('score-val').textContent = totalScore;
+  const pill = document.getElementById('score-pill');
+  pill.classList.remove('pop');
+  void pill.offsetWidth;
+  pill.classList.add('pop');
+}
+
+let toastTimer = null;
+function showToast(msg, icon = 'ℹ️') {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* =========================================================
+   2. WEB AUDIO API SFX ENGINE
+========================================================= */
+const SFX = {
+  ctx: null,
+  muted: false,
+  _get() {
+    if (this.muted) return null;
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      return this.ctx;
+    } catch (e) { return null; }
+  },
+  _tone(freq, dur, type = 'triangle', offset = 0, vol = 0.13) {
+    const ctx = this._get();
+    if (!ctx) return;
+    const now = ctx.currentTime + offset;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + dur);
+  },
+  correct() { this._tone(523.25, 0.11, 'triangle', 0); this._tone(659.25, 0.16, 'triangle', 0.08); },
+  wrong() { this._tone(230, 0.14, 'sawtooth', 0, 0.07); this._tone(185, 0.16, 'sawtooth', 0.1, 0.07); },
+  win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this._tone(f, 0.2, 'triangle', i * 0.09)); }
+};
+
+function toggleSFX() {
+  SFX.muted = !SFX.muted;
+  document.getElementById('sfx-btn').textContent = SFX.muted ? '🔕' : '🔔';
+}
+
+/* =========================================================
+   3. RESILIENT SpeechManager (WEB SPEECH API)
+========================================================= */
+window._activeUtterances = [];
+
+const SpeechManager = {
+  voice: null,
+  token: 0,
+  timers: [],
+  activeBtn: null,
+
+  init() {
+    if (!('speechSynthesis' in window)) return;
+    const load = () => {
+      try {
+        const list = window.speechSynthesis.getVoices() || [];
+        const en = list.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (!en.length) return;
+        const prio = /(Natural|Online|Google US English|Google UK English|Samantha|Daniel)/i;
+        this.voice =
+          en.find(v => prio.test(v.name) && v.lang === 'en-US') ||
+          en.find(v => prio.test(v.name)) ||
+          en.find(v => v.lang === 'en-US') ||
+          en.find(v => v.lang === 'en-GB') ||
+          en[0];
+      } catch (e) {}
+    };
+    load();
+    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+  },
+
+  setBtn(btn) {
+    if (this.activeBtn) this.activeBtn.classList.remove('speaking');
+    this.activeBtn = btn || null;
+    if (this.activeBtn) this.activeBtn.classList.add('speaking');
+  },
+
+  stop() {
+    this.token++;
+    this.timers.forEach(t => clearTimeout(t));
+    this.timers = [];
+    this.setBtn(null);
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    window._activeUtterances = [];
+    highlightDialogue('#main-dialogue-list', -1);
+    highlightDialogue('#phonics-dialogue-list', -1);
+  },
+
+  _make(text, rate = 0.95) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = this.voice ? this.voice.lang : 'en-US';
+    u.rate = rate;
+    u.pitch = 1.0;
+    if (this.voice) u.voice = this.voice;
+    return u;
+  },
+
+  speak(text, rate = 0.95, onEnd = null, btn = null) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Text-to-Speech is not supported in this browser.', '⚠️');
+      return;
+    }
+    this.stop();
+    const tok = this.token;
+    this.setBtn(btn);
+    this.timers.push(setTimeout(() => {
+      if (tok !== this.token) return;
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        const u = this._make(text, rate);
+        window._activeUtterances.push(u);
+        const done = () => {
+          const i = window._activeUtterances.indexOf(u);
+          if (i > -1) window._activeUtterances.splice(i, 1);
+          if (tok === this.token) {
+            this.setBtn(null);
+            if (onEnd) onEnd();
+          }
+        };
+        u.onend = done;
+        u.onerror = done;
+        window.speechSynthesis.speak(u);
+      } catch (e) { this.setBtn(null); }
+    }, 60));
+  },
+
+  speakSequence(items, onStep = null, onDone = null, btn = null, rate = 0.95) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Text-to-Speech is not supported in this browser.', '⚠️');
+      return;
+    }
+    this.stop();
+    const tok = this.token;
+    this.setBtn(btn);
+
+    const run = (idx) => {
+      if (tok !== this.token) return;
+      if (idx >= items.length) {
+        this.setBtn(null);
+        if (onDone) onDone();
+        return;
+      }
+      if (onStep) onStep(idx);
+      const u = this._make(items[idx], rate);
+      window._activeUtterances.push(u);
+      const next = () => {
+        const i = window._activeUtterances.indexOf(u);
+        if (i > -1) window._activeUtterances.splice(i, 1);
+        if (tok !== this.token) return;
+        this.timers.push(setTimeout(() => run(idx + 1), 240));
+      };
+      u.onend = next;
+      u.onerror = next;
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      window.speechSynthesis.speak(u);
+    };
+
+    this.timers.push(setTimeout(() => run(0), 60));
+  }
+};
+
+function speakNow(text, rate, btn, ev) {
+  if (ev) ev.stopPropagation();
+  SpeechManager.speak(text, rate, null, btn);
+}
+
+/* =========================================================
+   4. MAIN SECTION NAVIGATION
+========================================================= */
+let activeSection = 'dict';
+
+function switchSection(id) {
+  SpeechManager.stop();
+  activeSection = id;
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`sec-${id}`).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`nav-${id}`).classList.add('active');
+}
+
+/* =========================================================
+   5. SECTION 1: PHOTO DICTIONARY (26 EXACT ITEMS)
+========================================================= */
+const ABILITIES = [
+  // Sports & Games (11)
+  { id:1, cat:'sports', ic:'🏊', base:'swim', ing:'swimming', fa:'شنا کردن' },
+  { id:2, cat:'sports', ic:'🏃', base:'run', ing:'running', fa:'دویدن' },
+  { id:3, cat:'sports', ic:'🐎', base:'ride a horse', ing:'riding a horse', fa:'اسب‌سواری کردن' },
+  { id:4, cat:'sports', ic:'🚲', base:'ride a bicycle', ing:'riding a bicycle', fa:'دوچرخه‌سواری کردن' },
+  { id:5, cat:'sports', ic:'🏀', base:'play basketball', ing:'playing basketball', fa:'بسکتبال بازی کردن' },
+  { id:6, cat:'sports', ic:'⚽', base:'play football', ing:'playing football', fa:'فوتبال بازی کردن' },
+  { id:7, cat:'sports', ic:'🏓', base:'play ping-pong', ing:'playing ping-pong', fa:'پینگ‌پنگ بازی کردن' },
+  { id:8, cat:'sports', ic:'🎾', base:'play tennis', ing:'playing tennis', fa:'تنیس بازی کردن' },
+  { id:9, cat:'sports', ic:'♟️', base:'play chess', ing:'playing chess', fa:'شطرنج بازی کردن' },
+  { id:10, cat:'sports', ic:'🏸', base:'play badminton', ing:'playing badminton', fa:'بدمینتون بازی کردن' },
+  { id:11, cat:'sports', ic:'🏐', base:'play volleyball', ing:'playing volleyball', fa:'والیبال بازی کردن' },
+  // Arts & Skills (6)
+  { id:12, cat:'arts', ic:'✏️', base:'draw', ing:'drawing', fa:'نقاشی کشیدن' },
+  { id:13, cat:'arts', ic:'🎨', base:'draw a picture', ing:'drawing a picture', fa:'یک نقاشی کشیدن' },
+  { id:14, cat:'arts', ic:'📷', base:'take photos', ing:'taking photos', fa:'عکس گرفتن' },
+  { id:15, cat:'arts', ic:'🎬', base:'act in movies', ing:'acting in movies', fa:'بازیگری در فیلم‌ها' },
+  { id:16, cat:'arts', ic:'📖', base:'tell a story', ing:'telling a story', fa:'داستان تعریف کردن' },
+  { id:17, cat:'arts', ic:'🧩', base:'do a puzzle', ing:'doing a puzzle', fa:'پازل/جدول حل کردن' },
+  // Daily & Home (3)
+  { id:18, cat:'daily', ic:'🍳', base:'cook food', ing:'cooking food', fa:'غذا پختن' },
+  { id:19, cat:'daily', ic:'🫖', base:'make tea', ing:'making tea', fa:'چای دم کردن' },
+  { id:20, cat:'daily', ic:'🎂', base:'make a cake', ing:'making a cake', fa:'کیک پختن' },
+  // Study & Computer (6)
+  { id:21, cat:'study', ic:'🕌', base:'recite the Holy Quran', ing:'reciting the Holy Quran', fa:'تلاوت قرآن کریم' },
+  { id:22, cat:'study', ic:'📚', base:'read', ing:'reading', fa:'خواندن' },
+  { id:23, cat:'study', ic:'🗣️', base:'speak English', ing:'speaking English', fa:'انگلیسی صحبت کردن' },
+  { id:24, cat:'study', ic:'⌨️', base:'type', ing:'typing', fa:'تایپ کردن' },
+  { id:25, cat:'study', ic:'💻', base:'work with a computer', ing:'working with a computer', fa:'کار کردن با کامپیوتر' },
+  { id:26, cat:'study', ic:'🌐', base:'search the Web', ing:'searching the Web', fa:'جستجو در اینترنت' }
+];
+
+let dictFilter = 'all';
+let learnedSet = new Set(Store.get('p2_l3_learned', []));
+
+function setDictFilter(cat, btn) {
+  dictFilter = cat;
+  document.querySelectorAll('#dict-filters .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderDict();
+}
+
+function updateLearnedUI() {
+  const n = learnedSet.size;
+  document.getElementById('learned-count').textContent = `${n} / ${ABILITIES.length}`;
+  document.getElementById('learned-bar').style.width = `${(n / ABILITIES.length) * 100}%`;
+}
+
+function toggleLearned(id, ev) {
+  ev.stopPropagation();
+  if (learnedSet.has(id)) learnedSet.delete(id);
+  else { learnedSet.add(id); addScore(5, `learn-${id}`); SFX.correct(); }
+  Store.set('p2_l3_learned', [...learnedSet]);
+  updateLearnedUI();
+  renderDict();
+}
+
+function resetLearned() {
+  learnedSet.clear();
+  Store.set('p2_l3_learned', []);
+  updateLearnedUI();
+  renderDict();
+}
+
+function renderDict() {
+  const q = document.getElementById('dict-search').value.trim().toLowerCase();
+  const list = ABILITIES.filter(a =>
+    (dictFilter === 'all' || a.cat === dictFilter) &&
+    (a.base.toLowerCase().includes(q) || a.ing.toLowerCase().includes(q) || a.fa.includes(q))
+  );
+  const grid = document.getElementById('dict-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--text-muted);font-weight:700;">No matching abilities found.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(a => {
+    const isL = learnedSet.has(a.id);
+    const ex1 = `I can ${a.base}.`;
+    const ex2 = `I'm good at ${a.ing}.`;
+    return `
+      <div class="flip-card ${isL ? 'learned' : ''}" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="vc-top">
+              <span class="vc-ing-pill" title="good at: ${a.ing}">good at: ${a.ing}</span>
+              <button class="btn btn-sm ${isL ? 'btn-teal' : 'btn-soft'}" onclick="toggleLearned(${a.id}, event)">${isL ? '✓ Learned' : '✓ Learn'}</button>
+            </div>
+            <div class="vc-center">
+              <div class="vc-emoji">${a.ic}</div>
+              <div class="vc-word">${a.base}</div>
+            </div>
+            <div>
+              <div class="vc-actions">
+                <button class="btn btn-sm btn-soft" onclick="speakNow('${a.base.replace(/'/g,"\\'")}', 0.95, this, event)">🔊 Normal</button>
+                <button class="btn btn-sm btn-soft" onclick="speakNow('${a.base.replace(/'/g,"\\'")}', 0.70, this, event)">🐢 Slow</button>
+              </div>
+              <div class="vc-hint">Tap to flip ↻</div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="vc-top">
+              <strong style="font-size:12px;color:#fde68a;">${a.base}</strong>
+              <span style="font-size:11px;opacity:0.8;">Tap to flip ↻</span>
+            </div>
+            <div class="vc-fa fa">${a.fa}</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="vc-ex-row">
+                <span>${ex1}</span>
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.22);color:#fff;padding:3px 7px;" onclick="speakNow('${ex1.replace(/'/g,"\\'")}', 0.95, this, event)">🔊</button>
+              </div>
+              <div class="vc-ex-row">
+                <span>${ex2}</span>
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.22);color:#fff;padding:3px 7px;" onclick="speakNow('${ex2.replace(/'/g,"\\'")}', 0.95, this, event)">🔊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =========================================================
+   6. SECTION 2: CONVERSATION, BUILDER & ROLE PLAY
+========================================================= */
+const MAIN_DIALOGUE = [
+  { sp:'Elham', av:'👧🏻', en:'Wow! Your drawing is very good.', fa:'وای! نقاشی تو خیلی خوب است.' },
+  { sp:'Sara', av:'👩🏻', en:'Thanks. Can you draw?', fa:'ممنون. می‌توانی نقاشی بکشی؟' },
+  { sp:'Elham', av:'👧🏻', en:"No, I'm not good at drawing. But I can take good photos.", fa:'نه، من در نقاشی کشیدن خوب نیستم. اما می‌توانم عکس‌های خوبی بگیرم.' },
+  { sp:'Sara', av:'👩🏻', en:'Really? Can I see your photos?', fa:'واقعاً؟ می‌توانم عکس‌هایت را ببینم؟' },
+  { sp:'Elham', av:'👧🏻', en:'Why not? Come to my house this afternoon.', fa:'چرا که نه؟ امروز بعدازظهر به خانه ما بیا.' },
+  { sp:'Sara', av:'👩🏻', en:"Oh, I can't make it today. How about Thursday afternoon?", fa:'اوه، امروز نمی‌توانم بیایم. پنج‌شنبه بعدازظهر چطور است؟' },
+  { sp:'Elham', av:'👧🏻', en:"That's fine. You can bring your drawing book, too.", fa:'خوب است. می‌توانی دفتر نقاشی‌ات را هم بیاوری.' },
+  { sp:'Sara', av:'👩🏻', en:'Sure.', fa:'حتماً.' }
+];
+
+let showConvFa = false;
+
+function highlightDialogue(sel, idx) {
+  document.querySelectorAll(`${sel} .chat-line`).forEach((el, i) => {
+    el.classList.toggle('active-line', i === idx);
+  });
+}
+
+function renderMainDialogue() {
+  const wrap = document.getElementById('main-dialogue-list');
+  wrap.className = showConvFa ? 'show-fa' : '';
+  wrap.innerHTML = MAIN_DIALOGUE.map((l, i) => `
+    <div class="chat-line">
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <span style="font-size:20px;">${l.av}</span>
+        <div>
+          <div style="font-size:14px; font-weight:700;"><strong style="color:${l.sp==='Elham'?'var(--primary)':'var(--teal)'};">${l.sp}:</strong> ${l.en}</div>
+          <div class="chat-fa fa">${l.fa}</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:4px; flex-shrink:0;">
+        <button class="btn btn-sm btn-soft" onclick="playSingleLine('#main-dialogue-list', MAIN_DIALOGUE, ${i}, 0.95, this)">🔊</button>
+        <button class="btn btn-sm btn-soft" onclick="playSingleLine('#main-dialogue-list', MAIN_DIALOGUE, ${i}, 0.70, this)">🐢</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function playSingleLine(sel, arr, idx, rate, btn) {
+  highlightDialogue(sel, idx);
+  SpeechManager.speak(arr[idx].en, rate, () => highlightDialogue(sel, -1), btn);
+}
+
+function playMainDialogue(btn) {
+  SpeechManager.speakSequence(
+    MAIN_DIALOGUE.map(l => l.en),
+    (idx) => highlightDialogue('#main-dialogue-list', idx),
+    () => highlightDialogue('#main-dialogue-list', -1),
+    btn,
+    0.92
+  );
+  addScore(5, 'main-dlg-p2l3');
+}
+
+function toggleConvFa() {
+  showConvFa = !showConvFa;
+  document.getElementById('conv-fa-btn').textContent = showConvFa ? '👁 Hide Persian' : '👁 Show Persian';
+  document.getElementById('main-dialogue-list').className = showConvFa ? 'show-fa' : '';
+}
+
+// Part C: Sentence Builder Lab
+let currentBuilderText = '';
+
+function initBuilder() {
+  document.getElementById('b-ab').innerHTML = ABILITIES.map((a, i) => `<option value="${i}">${a.base} (${a.ing})</option>`).join('');
+  updateBuilder();
+}
+
+function updateBuilder() {
+  const s = document.getElementById('b-subj').value;
+  const st = document.getElementById('b-struct').value;
+  const ab = ABILITIES[parseInt(document.getElementById('b-ab').value, 10) || 0];
+
+  const meta = {
+    I:    { be:'am', beNeg:"am not", cap:'Am', qSubj:'I', ansS:'I', ansBe:'am', ansNeg:"I'm not" },
+    You:  { be:'are', beNeg:"aren't", cap:'Are', qSubj:'you', ansS:'I', ansBe:'am', ansNeg:"I'm not" },
+    He:   { be:'is', beNeg:"isn't", cap:'Is', qSubj:'he', ansS:'he', ansBe:'is', ansNeg:"he isn't" },
+    She:  { be:'is', beNeg:"isn't", cap:'Is', qSubj:'she', ansS:'she', ansBe:'is', ansNeg:"she isn't" },
+    We:   { be:'are', beNeg:"aren't", cap:'Are', qSubj:'we', ansS:'we', ansBe:'are', ansNeg:"we aren't" },
+    They: { be:'are', beNeg:"aren't", cap:'Are', qSubj:'they', ansS:'they', ansBe:'are', ansNeg:"they aren't" }
+  }[s];
+
+  let html = '', plain = '', ans = '';
+  if (st === 'can_pos') {
+    html = `<span style="color:#bae6fd;">${s}</span> <span style="color:#fde68a;">can</span> <span style="color:#99f6e4;text-decoration:underline;">${ab.base}</span>.`;
+    plain = `${s} can ${ab.base}.`;
+  } else if (st === 'can_neg') {
+    html = `<span style="color:#bae6fd;">${s}</span> <span style="color:#fda4af;">can't</span> <span style="color:#99f6e4;text-decoration:underline;">${ab.base}</span>.`;
+    plain = `${s} can't ${ab.base}.`;
+  } else if (st === 'can_q') {
+    html = `<span style="color:#fde68a;">Can</span> <span style="color:#bae6fd;">${meta.qSubj}</span> <span style="color:#99f6e4;text-decoration:underline;">${ab.base}</span>?`;
+    plain = `Can ${meta.qSubj} ${ab.base}?`;
+    ans = `Short Answers: Yes, ${meta.ansS} can. / No, ${meta.ansS} can't.`;
+  } else if (st === 'good_pos') {
+    html = `<span style="color:#bae6fd;">${s}</span> <span style="color:#fde68a;">${meta.be} good at</span> <span style="color:#99f6e4;text-decoration:underline;">${ab.ing}</span>.`;
+    plain = `${s} ${meta.be} good at ${ab.ing}.`;
+  } else if (st === 'good_neg') {
+    html = `<span style="color:#bae6fd;">${s}</span> <span style="color:#fda4af;">${meta.beNeg} good at</span> <span style="color:#99f6e4;text-decoration:underline;">${ab.ing}</span>.`;
+    plain = `${s} ${meta.beNeg} good at ${ab.ing}.`;
+  } else {
+    html = `<span style="color:#fde68a;">${meta.cap}</span> <span style="color:#bae6fd;">${meta.qSubj}</span> <span style="color:#fde68a;">good at</span> <span style="color:#99f6e4;text-decoration:underline;">${ab.ing}</span>?`;
+    plain = `${meta.cap} ${meta.qSubj} good at ${ab.ing}?`;
+    ans = `Short Answers: Yes, ${meta.ansS} ${meta.ansBe}. / No, ${meta.ansNeg}.`;
+  }
+
+  currentBuilderText = plain;
+  document.getElementById('b-out-sent').innerHTML = html;
+  document.getElementById('b-out-ans').textContent = ans;
+}
+
+function speakBuilder(rate, btn) {
+  SpeechManager.speak(currentBuilderText, rate, null, btn);
+}
+
+// Part D: Role Play Studio (Pages 32-33)
+const RP_QUESTIONS = [
+  "1. What's your name, please?",
+  "2. How old are you?",
+  "3. What's your job?",
+  "4. What's your nationality?",
+  "5. What city are you from?",
+  "6. What's it like?",
+  "7. What's your favorite food?",
+  "8. What sports can you do/play?"
+];
+
+function renderRolePlayQuestions() {
+  document.getElementById('rp-questions').innerHTML = RP_QUESTIONS.map(q => {
+    const clean = q.replace(/^\d+\.\s*/, '');
+    return `
+      <div class="pattern-item" style="margin-bottom:7px;">
+        <span>${q}</span>
+        <button class="btn btn-sm btn-soft" onclick="speakNow('${clean.replace(/'/g,"\\'")}', 0.95, this)">🔊</button>
+      </div>
+    `;
+  }).join('');
+  updateRpPreview();
+}
+
+function fillPreset(who) {
+  if (who === 'siamand') {
+    document.getElementById('rp-1').value = 'Siamand Rahman';
+    document.getElementById('rp-2').value = '30';
+    document.getElementById('rp-3').value = 'champion weightlifter';
+    document.getElementById('rp-4').value = 'Iranian';
+    document.getElementById('rp-5').value = 'Oshnavieh';
+    document.getElementById('rp-6').value = 'a nice mountain city';
+    document.getElementById('rp-7').value = 'kebab and rice';
+    document.getElementById('rp-8').value = 'lift weights and swim';
+  } else {
+    document.getElementById('rp-1').value = 'Sara Ahmadi';
+    document.getElementById('rp-2').value = '14';
+    document.getElementById('rp-3').value = 'student and artist';
+    document.getElementById('rp-4').value = 'Iranian';
+    document.getElementById('rp-5').value = 'Shiraz';
+    document.getElementById('rp-6').value = 'a clean and famous city';
+    document.getElementById('rp-7').value = 'salad and chicken';
+    document.getElementById('rp-8').value = 'play tennis and ride a bicycle';
+  }
+  updateRpPreview();
+}
+
+function getRpProfileText() {
+  const v = (id, fb) => document.getElementById(id).value.trim() || fb;
+  return `My name's ${v('rp-1','Ali')}. I'm ${v('rp-2','14')} years old. I'm a ${v('rp-3','student')}. I'm ${v('rp-4','Iranian')}. I'm from ${v('rp-5','Tehran')}. It's ${v('rp-6','a big city')}. My favorite food is ${v('rp-7','kebab')}. I can ${v('rp-8','play football')}.`;
+}
+
+function updateRpPreview() {
+  document.getElementById('rp-preview-box').textContent = getRpProfileText();
+}
+
+function readRolePlayProfile(btn) {
+  SpeechManager.speak(getRpProfileText(), 0.92, null, btn);
+  addScore(5, 'rp-read');
+}
+
+/* =========================================================
+   7. SECTION 3: PRACTICES (4 SUB-TABS)
+========================================================= */
+function switchPractice(id, btn) {
+  SpeechManager.stop();
+  ['quiz', 'trainer', 'listen', 'scramble'].forEach(k => {
+    document.getElementById(`prac-${k}`).style.display = k === id ? 'block' : 'none';
+  });
+  document.querySelectorAll('#sec-prac > .pill-row .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// 1. Mastery Quiz (10 Questions)
+const QUIZ_BASE = [
+  { q:"Are you good at _________?", opts:["draw","drawing","to draw","draws"], ans:1, en:"Use Verb-ing after 'good at'.", fa:"بعد از good at فعل با ing می‌آید." },
+  { q:"Can you _________ a bicycle?", opts:["riding","rides","ride","to ride"], ans:2, en:"Use the base verb after 'can'.", fa:"بعد از can فعل ساده می‌آید." },
+  { q:"A: Is she good at cooking?  B: No, _________.", opts:["she can't","she isn't","she aren't","he isn't"], ans:1, en:"'Is she...?' → 'Yes, she is. / No, she isn't.'", fa:"پاسخ سوال با Is she به صورت she isn't است." },
+  { q:"A: Can they play basketball?  B: Yes, _________.", opts:["they are","they do","they can","we can"], ans:2, en:"'Can they...?' → 'Yes, they can.'", fa:"سوال با Can با can پاسخ داده می‌شود." },
+  { q:"A: Who _________ work with a computer?  B: All students can.", opts:["is","are","can","good"], ans:2, en:"'Who can + base verb?' asks who has an ability.", fa:"برای پرسیدن «چه کسی می‌تواند...؟» از Who can استفاده می‌کنیم." },
+  { q:"Elham (p. 26): No, I'm not good at drawing. But I can _________.", opts:["make a cake","take good photos","ride a horse","play chess"], ans:1, en:"In Page 26, Elham can take good photos.", fa:"در مکالمه صفحه ۲۶، الهام می‌تواند عکس‌های خوبی بگیرد." },
+  { q:"Are they good at _________?", opts:["swim","swiming","swimming","to swim"], ans:2, en:"Double the 'm' in swim → swimming.", fa:"در swimming حرف m تکرار می‌شود." },
+  { q:"Which phrase means 'جستجو در اینترنت'?", opts:["do a puzzle","search the Web","act in movies","tell a story"], ans:1, en:"'search the Web' means searching the Internet.", fa:"search the Web به معنای جستجو در اینترنت است." },
+  { q:"A: Who is good at telling stories?  B: _________.", opts:["Me.","Yes, I can.","No, I'm not.","Thursday afternoon."], ans:0, en:"From Page 27: 'Who is good at telling stories?' — 'Me.'", fa:"پاسخ کوتاه کتاب در صفحه ۲۷: Me." },
+  { q:"Sara (p. 26): Oh, I can't make it today. How about _________?", opts:["Friday morning","Thursday afternoon","Monday evening","Saturday"], ans:1, en:"Sara suggests Thursday afternoon.", fa:"سارا پنج‌شنبه بعدازظهر را پیشنهاد می‌دهد." }
+];
+
+let quizList = [], qIdx = 0, qRight = 0;
+
+function startQuiz() {
+  quizList = [...QUIZ_BASE].sort(() => Math.random() - 0.5);
+  qIdx = 0; qRight = 0;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const item = quizList[qIdx];
+  document.getElementById('quiz-counter').textContent = `Question ${qIdx + 1} / ${quizList.length}`;
+  document.getElementById('quiz-bar').style.width = `${((qIdx + 1) / quizList.length) * 100}%`;
+  document.getElementById('quiz-body').innerHTML = `
+    <div style="font-size:15.5px; font-weight:800; padding:14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:14px;">
+      ${qIdx + 1}. ${item.q}
+    </div>
+    <div class="grid-2" style="margin-bottom:12px;">
+      ${item.opts.map((o, i) => `<button id="qo-${i}" class="opt-btn" onclick="pickQuiz(${i})">${o}</button>`).join('')}
+    </div>
+    <div id="q-exp" style="display:none; padding:12px; border-radius:12px; font-size:13px; font-weight:700; margin-bottom:12px;"></div>
+    <div style="text-align:right;">
+      <button id="q-next" class="btn btn-primary" style="display:none;" onclick="nextQuiz()">${qIdx < quizList.length - 1 ? 'Next →' : 'See Results 🏆'}</button>
+    </div>
+  `;
+}
+
+function pickQuiz(i) {
+  const item = quizList[qIdx];
+  document.querySelectorAll('#quiz-body .opt-btn').forEach(b => b.disabled = true);
+  const exp = document.getElementById('q-exp');
+  exp.style.display = 'block';
+  if (i === item.ans) {
+    qRight++;
+    document.getElementById(`qo-${i}`).classList.add('correct');
+    SFX.correct();
+    addScore(10);
+    exp.style.background = 'var(--emerald-soft)';
+    exp.style.color = 'var(--emerald)';
+    exp.innerHTML = `✅ Correct! (+10 ⭐) ${item.en} <span class="fa" style="display:block;margin-top:3px;">${item.fa}</span>`;
+  } else {
+    document.getElementById(`qo-${i}`).classList.add('wrong');
+    document.getElementById(`qo-${item.ans}`).classList.add('correct');
+    SFX.wrong();
+    exp.style.background = 'var(--rose-soft)';
+    exp.style.color = 'var(--rose)';
+    exp.innerHTML = `❌ Not quite! ${item.en} <span class="fa" style="display:block;margin-top:3px;">${item.fa}</span>`;
+  }
+  document.getElementById('q-next').style.display = 'inline-flex';
+}
+
+function nextQuiz() {
+  if (qIdx < quizList.length - 1) { qIdx++; renderQuiz(); }
+  else {
+    SFX.win();
+    document.getElementById('quiz-body').innerHTML = `
+      <div style="text-align:center; padding:24px 10px;">
+        <div style="font-size:48px;">🏆</div>
+        <h3 style="font-size:20px; font-weight:900; margin:8px 0;">Mastery Quiz Complete!</h3>
+        <p style="font-size:15px; font-weight:700; margin-bottom:14px;">Score: <strong style="color:var(--emerald);">${qRight} / ${quizList.length}</strong></p>
+        <button class="btn btn-primary" onclick="startQuiz()">🔄 Play Again</button>
+      </div>
+    `;
+  }
+}
+
+// 2. Can vs. Good At Trainer (8 Exact Rounds)
+const TRAINER_ITEMS = [
+  { pre:"Is he good at", post:"football?", opts:["play","playing"], ans:"playing", full:"Is he good at playing football?" },
+  { pre:"She can", post:"a cake.", opts:["make","making"], ans:"make", full:"She can make a cake." },
+  { pre:"", post:"you ride a bicycle?", opts:["Can","Are"], ans:"Can", full:"Can you ride a bicycle?" },
+  { pre:"", post:"she good at swimming?", opts:["Is","Can"], ans:"Is", full:"Is she good at swimming?" },
+  { pre:"They", post:"play chess well.", opts:["can","are"], ans:"can", full:"They can play chess well." },
+  { pre:"Are you good at", post:"photos?", opts:["take","taking"], ans:"taking", full:"Are you good at taking photos?" },
+  { pre:"Can he", post:"the Web?", opts:["search","searching"], ans:"search", full:"Can he search the Web?" },
+  { pre:"Who is good at", post:"stories?", opts:["tell","telling"], ans:"telling", full:"Who is good at telling stories?" }
+];
+
+function renderTrainer() {
+  document.getElementById('trainer-grid').innerHTML = TRAINER_ITEMS.map((t, i) => `
+    <div style="background:var(--surface-2); border:1.5px solid var(--border); border-radius:14px; padding:14px;">
+      <div style="font-size:14.5px; font-weight:800; margin-bottom:10px;">
+        ${i + 1}. ${t.pre} <span id="tr-blank-${i}" style="padding:2px 8px; border-radius:7px; background:var(--primary-soft); color:var(--primary);">___</span> ${t.post}
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px;">
+          ${t.opts.map(o => `<button class="btn btn-sm btn-soft tr-btn-${i}" onclick="checkTrainer(${i}, '${o}', this)">${o}</button>`).join('')}
+        </div>
+        <span id="tr-res-${i}" style="font-size:12px; font-weight:800;"></span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkTrainer(i, chosen, btn) {
+  const t = TRAINER_ITEMS[i];
+  const res = document.getElementById(`tr-res-${i}`);
+  const blank = document.getElementById(`tr-blank-${i}`);
+  if (chosen === t.ans) {
+    document.querySelectorAll(`.tr-btn-${i}`).forEach(b => b.disabled = true);
+    btn.className = 'btn btn-sm btn-teal';
+    blank.textContent = chosen;
+    blank.style.background = 'var(--emerald-soft)';
+    blank.style.color = 'var(--emerald)';
+    res.style.color = 'var(--emerald)';
+    res.textContent = '✓ Correct (+10 ⭐)';
+    SFX.correct();
+    addScore(10, `tr-${i}`);
+    SpeechManager.speak(t.full, 0.95, null, btn);
+  } else {
+    btn.className = 'btn btn-sm btn-rose';
+    res.style.color = 'var(--rose)';
+    res.textContent = 'Try again!';
+    SFX.wrong();
+  }
+}
+
+// 3. Listening Lab (Page 30 Simulator — 4 Conversations)
+const LISTEN_CONVS = [
+  {
+    id:'c1', title:'Conversation 1 (Page 30)',
+    names:['Ali','Reza','Parham'], ansName:'Parham',
+    abilities:['play tennis','draw','swim'], ansAb:'draw',
+    lines:["A: Who can draw in our class?", "B: Parham can draw, but not very well."],
+    text:"A: Who can draw in our class?  B: Parham can draw, but not very well."
+  },
+  {
+    id:'c2', title:'Conversation 2 (Page 30)',
+    names:['Sara','Mina','Marjan'], ansName:'Sara',
+    abilities:['cook food','take photos','ride a bicycle'], ansAb:'take photos',
+    lines:["A: Can Sara cook food?", "B: No, she can't. But she is very good at taking photos."],
+    text:"A: Can Sara cook food?  B: No, she can't. But she is very good at taking photos."
+  },
+  {
+    id:'c3', title:'Conversation 3 (Extra Practice)',
+    names:['Ali','Sina','Omid'], ansName:'Ali',
+    abilities:['play tennis','make a cake','do a puzzle'], ansAb:'play tennis',
+    lines:["A: Who is good at playing tennis?", "B: Ali can play tennis very well."],
+    text:"A: Who is good at playing tennis?  B: Ali can play tennis very well."
+  },
+  {
+    id:'c4', title:'Conversation 4 (Extra Practice)',
+    names:['Leila','Zahra','Elham'], ansName:'Leila',
+    abilities:['ride a horse','search the Web','play chess'], ansAb:'search the Web',
+    lines:["A: Is Leila good at working with a computer?", "B: Yes, she is. She can search the Web fast."],
+    text:"A: Is Leila good at working with a computer?  B: Yes, she is. She can search the Web fast."
+  }
+];
+
+const listenPicked = {};
+
+function renderListening() {
+  document.getElementById('listen-body').innerHTML = LISTEN_CONVS.map((c, i) => {
+    listenPicked[i] = { name: null, ab: null };
+    return `
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <strong style="font-size:14px; color:var(--primary);">${c.title}</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-primary" onclick="playListenConv(${i}, 0.92, this)">🔊 Play</button>
+            <button class="btn btn-sm btn-soft" onclick="playListenConv(${i}, 0.70, this)">🐢 Slow</button>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid var(--border);">
+            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Name:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${c.names.map(n => `<button class="chip-btn lname-${i}" onclick="pickListen(${i}, 'name', '${n}', this)">${n}</button>`).join('')}
+            </div>
+          </div>
+          <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid var(--border);">
+            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Ability:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${c.abilities.map(a => `<button class="chip-btn lab-${i}" onclick="pickListen(${i}, 'ab', '${a}', this)">${a}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <span id="lres-${i}" style="font-size:12.5px; font-weight:800;"></span>
+          <div style="display:flex; gap:6px;">
+            <button id="ltxt-btn-${i}" class="btn btn-sm btn-soft" style="display:none;" onclick="toggleListenText(${i})">👁 Show Text</button>
+            <button class="btn btn-sm btn-teal" onclick="checkListen(${i})">Check ✓</button>
+          </div>
+        </div>
+        <div id="ltxt-${i}" style="display:none; margin-top:8px; padding:8px 10px; border-radius:8px; background:#fff; border:1px solid var(--border); font-size:12.5px; font-weight:600; color:var(--text-muted);">${c.text}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function playListenConv(i, rate, btn) {
+  SpeechManager.speakSequence(LISTEN_CONVS[i].lines, null, null, btn, rate);
+}
+
+function pickListen(i, field, val, btn) {
+  listenPicked[i][field] = val;
+  document.querySelectorAll(field === 'name' ? `.lname-${i}` : `.lab-${i}`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function checkListen(i) {
+  const c = LISTEN_CONVS[i];
+  const p = listenPicked[i];
+  const res = document.getElementById(`lres-${i}`);
+  if (!p.name || !p.ab) { res.style.color = 'var(--amber)'; res.textContent = 'Select both a Name and an Ability.'; return; }
+  document.getElementById(`ltxt-btn-${i}`).style.display = 'inline-flex';
+  if (p.name === c.ansName && p.ab === c.ansAb) {
+    res.style.color = 'var(--emerald)';
+    res.textContent = `✅ Correct! ${c.ansName} — ${c.ansAb} (+10 ⭐)`;
+    SFX.correct();
+    addScore(10, `lis-${c.id}`);
+  } else {
+    res.style.color = 'var(--rose)';
+    res.textContent = '❌ Listen again and try one more time!';
+    SFX.wrong();
+  }
+}
+
+function toggleListenText(i) {
+  const el = document.getElementById(`ltxt-${i}`);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// 4. Sentence Scramble (6 Exact Sentences)
+const SCRAMBLE = [
+  ['Are','you','good','at','drawing?'],
+  ['But','I','can','take','good','photos.'],
+  ['Can','you','ride','a','bicycle?'],
+  ['Ali','can','play','tennis','well.'],
+  ['Who','can','work','with','a','computer?'],
+  ['Is','she','good','at','cooking?']
+];
+let scrIdx = 0, scrPicked = [], scrBank = [];
+
+function loadScramble() {
+  const words = SCRAMBLE[scrIdx];
+  document.getElementById('scr-counter').textContent = `Sentence ${scrIdx + 1} / ${SCRAMBLE.length}`;
+  document.getElementById('scr-hint').style.display = 'none';
+  document.getElementById('scr-fb').textContent = '';
+  scrPicked = [];
+  scrBank = words.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+  renderScramble();
+}
+
+function renderScramble() {
+  const ans = document.getElementById('scr-answer');
+  ans.innerHTML = scrPicked.length
+    ? scrPicked.map((w, i) => `<button class="word-chip picked" onclick="unpickScr(${i})">${w.text}</button>`).join('')
+    : `<span style="font-size:12.5px; color:var(--text-muted);">Tap words below to build the sentence...</span>`;
+  document.getElementById('scr-bank').innerHTML = scrBank.map((w, i) => `<button class="word-chip" onclick="pickScr(${i})">${w.text}</button>`).join('');
+}
+
+function pickScr(i) { scrPicked.push(scrBank.splice(i, 1)[0]); renderScramble(); }
+function unpickScr(i) { scrBank.push(scrPicked.splice(i, 1)[0]); renderScramble(); }
+function undoScramble() { if (scrPicked.length) { scrBank.push(scrPicked.pop()); renderScramble(); } }
+function resetScramble() { loadScramble(); }
+
+function showScrambleHint() {
+  const h = document.getElementById('scr-hint');
+  h.textContent = `💡 Hint: Starts with "${SCRAMBLE[scrIdx][0]} ${SCRAMBLE[scrIdx][1]}..."`;
+  h.style.display = 'block';
+}
+
+function checkScramble() {
+  const target = SCRAMBLE[scrIdx].join(' ');
+  const attempt = scrPicked.map(w => w.text).join(' ');
+  const fb = document.getElementById('scr-fb');
+  if (attempt === target) {
+    fb.style.color = 'var(--emerald)';
+    fb.textContent = '✅ Perfect sentence! (+10 ⭐)';
+    SFX.correct();
+    addScore(10, `scr-${scrIdx}`);
+    SpeechManager.speak(target, 0.92);
+  } else {
+    fb.style.color = 'var(--rose)';
+    fb.textContent = '❌ Check the word order and try again!';
+    SFX.wrong();
+  }
+}
+
+function nextScramble() { scrIdx = (scrIdx + 1) % SCRAMBLE.length; loadScramble(); }
+
+/* =========================================================
+   8. SECTION 4: SPELLING & PRONUNCIATION (Page 29)
+========================================================= */
+const PHONICS_DIALOGUE = [
+  { sp:'Student 1', en:'Excuse me, I have a question.', fa:'ببخشید، من یک سوال دارم.' },
+  { sp:'Teacher', en:'Yes?', fa:'بله؟' },
+  { sp:'Student 1', en:"How do you say O-O in the words 'football' and 'afternoon'?", fa:'حروف O-O در کلمات football و afternoon چگونه تلفظ می‌شوند؟' },
+  { sp:'Teacher', en:"Say double O. Well, the sound is short in 'football' and long in 'afternoon'.", fa:'بگو دابل اُ. خب، صدا در football کوتاه و در afternoon کشیده است.' },
+  { sp:'Student 1', en:'Thank you.', fa:'ممنونم.' },
+  { sp:'Student 2', en:"Excuse me, I have a question, too. We write P-L-A-Y, how do we say 'play'?", fa:'ببخشید، من هم یک سوال دارم. ما P-L-A-Y می‌نویسیم، چطور play را تلفظ کنیم؟' },
+  { sp:'Teacher', en:"Well, that's 'play'. There's no /e/ between P and L, 'play'!", fa:'خب، تلفظش play است. هیچ صدای اضافه‌ای بین P و L نیست!' },
+  { sp:'Student 2', en:"Thanks. And how do you say S-W in 'swimming'?", fa:'ممنون. و S-W در swimming چگونه تلفظ می‌شود؟' },
+  { sp:'Teacher', en:"Swimming. Say 'swimming'.", fa:'Swimming. بگو swimming.' }
+];
+
+let showPhFa = false;
+
+function renderPhonicsDialogue() {
+  const wrap = document.getElementById('phonics-dialogue-list');
+  wrap.className = showPhFa ? 'show-fa' : '';
+  wrap.innerHTML = PHONICS_DIALOGUE.map((l, i) => `
+    <div class="chat-line">
+      <div>
+        <div style="font-size:13.5px; font-weight:700;"><strong style="color:${l.sp==='Teacher'?'var(--teal)':'var(--primary)'};">${l.sp}:</strong> ${l.en}</div>
+        <div class="chat-fa fa">${l.fa}</div>
+      </div>
+      <div style="display:flex; gap:4px; flex-shrink:0;">
+        <button class="btn btn-sm btn-soft" onclick="playSingleLine('#phonics-dialogue-list', PHONICS_DIALOGUE, ${i}, 0.95, this)">🔊</button>
+        <button class="btn btn-sm btn-soft" onclick="playSingleLine('#phonics-dialogue-list', PHONICS_DIALOGUE, ${i}, 0.70, this)">🐢</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function playPhonicsDialogue(btn) {
+  SpeechManager.speakSequence(
+    PHONICS_DIALOGUE.map(l => l.en),
+    (idx) => highlightDialogue('#phonics-dialogue-list', idx),
+    () => highlightDialogue('#phonics-dialogue-list', -1),
+    btn,
+    0.92
+  );
+  addScore(5, 'phonics-dlg');
+}
+
+function togglePhonicsFa() {
+  showPhFa = !showPhFa;
+  document.getElementById('ph-fa-btn').textContent = showPhFa ? '👁 Hide Persian' : '👁 Show Persian';
+  document.getElementById('phonics-dialogue-list').className = showPhFa ? 'show-fa' : '';
+}
+
+function renderPhonicsChips() {
+  const makeChips = (words) => words.map(w => `
+    <div class="phonics-chip">
+      <span>${w}</span>
+      <button onclick="speakNow('${w}', 0.95, this)" title="Normal">🔊</button>
+      <button onclick="speakNow('${w}', 0.70, this)" title="Slow">🐢</button>
+    </div>
+  `).join('');
+
+  document.getElementById('ph-short-oo').innerHTML = makeChips(['football','good','book','cook','cooking']);
+  document.getElementById('ph-long-oo').innerHTML = makeChips(['afternoon','food','too','school','room']);
+  document.getElementById('ph-blends').innerHTML = makeChips(['play','playing','please','plane','swim','swimming','sweet','sweater']);
+}
+
+// Part C: Short oo vs Long oo Sorter (8 Rounds)
+const OO_ROUNDS = [
+  { w:'good', type:'short' },
+  { w:'afternoon', type:'long' },
+  { w:'cook', type:'short' },
+  { w:'food', type:'long' },
+  { w:'book', type:'short' },
+  { w:'too', type:'long' },
+  { w:'football', type:'short' },
+  { w:'school', type:'long' }
+];
+let ooIdx = 0, ooRight = 0;
+
+function renderOoSorter() {
+  if (ooIdx >= OO_ROUNDS.length) {
+    document.getElementById('oo-counter').textContent = 'Done!';
+    SFX.win();
+    document.getElementById('oo-sorter-body').innerHTML = `
+      <div style="padding:18px 8px;">
+        <div style="font-size:40px;">🎧🏆</div>
+        <h4 style="margin:6px 0; font-size:17px;">Sorter Complete!</h4>
+        <p style="font-size:14px; font-weight:700; margin-bottom:12px;">Score: <strong style="color:var(--emerald);">${ooRight} / ${OO_ROUNDS.length}</strong></p>
+        <button class="btn btn-primary btn-sm" onclick="ooIdx=0;ooRight=0;renderOoSorter();">🔄 Play Again</button>
+      </div>
+    `;
+    return;
+  }
+  const r = OO_ROUNDS[ooIdx];
+  document.getElementById('oo-counter').textContent = `${ooIdx + 1} / ${OO_ROUNDS.length}`;
+  document.getElementById('oo-sorter-body').innerHTML = `
+    <div style="font-size:28px; font-weight:900; color:var(--primary); margin:8px 0;">${r.w}</div>
+    <div style="display:flex; justify-content:center; gap:8px; margin-bottom:14px;">
+      <button class="btn btn-sm btn-primary" onclick="speakNow('${r.w}', 0.95, this)">🔊 Listen</button>
+      <button class="btn btn-sm btn-soft" onclick="speakNow('${r.w}', 0.70, this)">🐢 Slow</button>
+    </div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <button id="oo-b-short" class="opt-btn" style="text-align:center;" onclick="checkOo('short')">Short oo<br><small>(football)</small></button>
+      <button id="oo-b-long" class="opt-btn" style="text-align:center;" onclick="checkOo('long')">Long oo<br><small>(afternoon)</small></button>
+    </div>
+    <div id="oo-fb" style="font-size:13px; font-weight:800; min-height:20px;"></div>
+  `;
+}
+
+function checkOo(chosen) {
+  const r = OO_ROUNDS[ooIdx];
+  document.getElementById('oo-b-short').disabled = true;
+  document.getElementById('oo-b-long').disabled = true;
+  const fb = document.getElementById('oo-fb');
+  if (chosen === r.type) {
+    ooRight++;
+    document.getElementById(`oo-b-${chosen}`).classList.add('correct');
+    fb.style.color = 'var(--emerald)';
+    fb.textContent = '✅ Correct! (+5 ⭐)';
+    SFX.correct();
+    addScore(5, `oo-${r.w}`);
+  } else {
+    document.getElementById(`oo-b-${chosen}`).classList.add('wrong');
+    document.getElementById(`oo-b-${r.type}`).classList.add('correct');
+    fb.style.color = 'var(--rose)';
+    fb.textContent = `❌ "${r.w}" has a ${r.type} oo sound.`;
+    SFX.wrong();
+  }
+  setTimeout(() => { ooIdx++; renderOoSorter(); }, 1050);
+}
+
+// Part D: Lesson 3 Spelling Bee (10 Words)
+const BEE_WORDS = [
+  { w:'bicycle', ic:'🚲', fa:'دوچرخه' },
+  { w:'football', ic:'⚽', fa:'فوتبال' },
+  { w:'swimming', ic:'🏊', fa:'شنا کردن' },
+  { w:'drawing', ic:'✏️', fa:'نقاشی کشیدن' },
+  { w:'photos', ic:'📷', fa:'عکس‌ها' },
+  { w:'puzzle', ic:'🧩', fa:'پازل / جدول' },
+  { w:'computer', ic:'💻', fa:'کامپیوتر' },
+  { w:'afternoon', ic:'☀️', fa:'بعدازظهر' },
+  { w:'cooking', ic:'🍳', fa:'آشپزی کردن' },
+  { w:'tennis', ic:'🎾', fa:'تنیس' }
+];
+
+let beeIdx = 0, beeTiles = [], beeEntered = [], beeSolved = false;
+
+function loadBee() {
+  if (beeIdx >= BEE_WORDS.length) {
+    document.getElementById('bee-counter').textContent = 'Done!';
+    SFX.win();
+    document.getElementById('bee-body').innerHTML = `
+      <div style="padding:18px 8px;">
+        <div style="font-size:42px;">🐝🏆</div>
+        <h4 style="margin:6px 0; font-size:17px;">Spelling Bee Champion!</h4>
+        <p style="font-size:13.5px; font-weight:700; margin-bottom:12px;">You spelled all 10 Lesson 3 words!</p>
+        <button class="btn btn-primary btn-sm" onclick="beeIdx=0;loadBee();">🔄 Play Again</button>
+      </div>
+    `;
+    return;
+  }
+  beeSolved = false;
+  const item = BEE_WORDS[beeIdx];
+  beeTiles = item.w.split('').map((ch, i) => ({ id: i, ch, used: false })).sort(() => Math.random() - 0.5);
+  beeEntered = [];
+  document.getElementById('bee-counter').textContent = `Word ${beeIdx + 1} / ${BEE_WORDS.length}`;
+  renderBee();
+}
+
+function renderBee() {
+  const item = BEE_WORDS[beeIdx];
+  const slots = item.w.split('').map((_, i) => {
+    const p = beeEntered[i];
+    return `<div class="sp-slot ${p ? 'filled' : ''} ${beeSolved ? 'correct' : ''}">${p ? p.ch : ''}</div>`;
+  }).join('');
+
+  document.getElementById('bee-body').innerHTML = `
+    <div style="font-size:36px; margin-bottom:2px;">${item.ic}</div>
+    <div class="fa" style="font-size:15px; font-weight:800; color:var(--primary); margin-bottom:8px;">${item.fa}</div>
+    <div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap;">
+      <button class="btn btn-sm btn-primary" onclick="speakNow('${item.w}', 0.95, this)">🔊 Listen</button>
+      <button class="btn btn-sm btn-soft" onclick="speakNow('${item.w}', 0.70, this)">🐢 Slow</button>
+      <button class="btn btn-sm btn-amber" onclick="beeHint()" ${beeSolved ? 'disabled' : ''}>💡 Hint</button>
+    </div>
+
+    <div class="sp-slots">${slots}</div>
+
+    <div class="sp-tiles">
+      ${beeTiles.map((t, i) => `<button class="sp-tile" ${t.used || beeSolved ? 'disabled' : ''} onclick="pickBeeTile(${i})">${t.ch}</button>`).join('')}
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+      <button class="btn btn-sm btn-soft" onclick="undoBee()" ${beeSolved ? 'disabled' : ''}>⌫ Undo</button>
+      <button class="btn btn-sm btn-soft" onclick="clearBee()" ${beeSolved ? 'disabled' : ''}>Reset</button>
+      <button class="btn btn-sm btn-teal" style="display:${beeSolved ? 'inline-flex' : 'none'};" onclick="beeIdx++; loadBee();">Next Word →</button>
+    </div>
+    <div id="bee-fb" style="font-size:13px; font-weight:800; min-height:20px;"></div>
+  `;
+}
+
+function pickBeeTile(i) {
+  if (beeSolved) return;
+  const t = beeTiles[i];
+  if (!t || t.used) return;
+  t.used = true;
+  beeEntered.push(t);
+  checkBee();
+}
+
+function undoBee() {
+  if (beeSolved || !beeEntered.length) return;
+  const last = beeEntered.pop();
+  last.used = false;
+  renderBee();
+}
+
+function clearBee() {
+  if (beeSolved) return;
+  beeEntered.forEach(t => t.used = false);
+  beeEntered = [];
+  renderBee();
+}
+
+function beeHint() {
+  if (beeSolved) return;
+  const target = BEE_WORDS[beeIdx].w;
+  let ok = 0;
+  while (ok < beeEntered.length && beeEntered[ok].ch === target[ok]) ok++;
+  while (beeEntered.length > ok) { beeEntered.pop().used = false; }
+  const nextCh = target[beeEntered.length];
+  const idx = beeTiles.findIndex(t => !t.used && t.ch === nextCh);
+  if (idx > -1) pickBeeTile(idx);
+}
+
+function checkBee() {
+  const target = BEE_WORDS[beeIdx].w;
+  const attempt = beeEntered.map(t => t.ch).join('');
+  if (attempt.length === target.length) {
+    if (attempt === target) {
+      beeSolved = true;
+      SFX.correct();
+      addScore(10, `bee-${target}`);
+      renderBee();
+      const fb = document.getElementById('bee-fb');
+      fb.style.color = 'var(--emerald)';
+      fb.textContent = `✅ Correct! "${target}" (+10 ⭐)`;
+      SpeechManager.speak(target, 0.92);
+    } else {
+      SFX.wrong();
+      renderBee();
+      const fb = document.getElementById('bee-fb');
+      fb.style.color = 'var(--rose)';
+      fb.textContent = '❌ Not quite! Tap Undo or Reset and try again.';
+    }
+  } else {
+    renderBee();
+  }
+}
+
+// Physical keyboard support for Spelling Bee
+window.addEventListener('keydown', (e) => {
+  if (activeSection !== 'phonics' || beeSolved) return;
+  if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+  if (e.key === 'Backspace') { e.preventDefault(); undoBee(); return; }
+  if (/^[a-zA-Z]$/.test(e.key)) {
+    const ch = e.key.toLowerCase();
+    const idx = beeTiles.findIndex(t => !t.used && t.ch === ch);
+    if (idx > -1) pickBeeTile(idx);
+  }
+});
+
+/* =========================================================
+   9. INITIALIZATION ON WINDOW LOAD
+========================================================= */
+window.onload = function () {
+  document.getElementById('score-val').textContent = totalScore;
+  SpeechManager.init();
+  updateLearnedUI();
+  renderDict();
+  renderMainDialogue();
+  initBuilder();
+  renderRolePlayQuestions();
+  startQuiz();
+  renderTrainer();
+  renderListening();
+  loadScramble();
+  renderPhonicsDialogue();
+  renderPhonicsChips();
+  renderOoSorter();
+  loadBee();
+};
+</script>
+
+<!-- prospect-sync-bar -->
+<div id="prospect-sync-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  <a href="https://aminfallah801-a11y.github.io/prospect2/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);">📚 Grade 8</a>
+  <a href="https://aminfallah801-a11y.github.io/" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:#0D9488;color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22);">🏠 Hub</a>
+</div>
+<div style="text-align:center;padding:10px 12px 64px;font-size:11.5px;color:#64748B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;">
+  Prospect 2 • Lesson 3: My Abilities • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan
+</div>
+</body>
+</html>
