@@ -147,18 +147,22 @@ button { cursor: pointer; border: none; background: none; }
 
   const SECTIONS = [
     {
-      title: '📖 Lessons', fa: 'درس‌ها',
+      title: '📖 Lessons (L1–L7 Complete!)', fa: 'همه درس‌های پایه هشتم',
       items: [
-        { repo: 'prospect2-lesson1', icon: '🌍', badge: 'Lesson 1', cls: '', isNew: true, title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
-        { repo: 'prospect2-lesson2', icon: '📅', badge: 'Lesson 2', cls: '', isNew: true, title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
+        { repo: 'prospect2-lesson1', icon: '🌍', badge: 'Lesson 1', cls: '', title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
+        { repo: 'prospect2-lesson2', icon: '📅', badge: 'Lesson 2', cls: '', title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
         { repo: 'prospect2-lesson3', icon: '⚽', badge: 'Lesson 3', cls: '', title: 'My Abilities', fa: 'درس ۳: توانایی‌های من', desc: "Can / can't abilities, flashcards, conversation & phonics." },
         { repo: 'prospect2-lesson4', icon: '🩺', badge: 'Lesson 4', cls: '', title: 'My Health', fa: 'درس ۴: سلامتی من', desc: 'Aches & symptoms, doctor advice lab, st- clinic & 3-level quiz.' },
-        { repo: 'prospect2-lesson5', icon: '🕌', badge: 'Lesson 5', cls: '', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' }
+        { repo: 'prospect2-lesson5', icon: '🕌', badge: 'Lesson 5', cls: '', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
+        { repo: 'prospect2-lesson6', icon: '⛰️', badge: 'Lesson 6', cls: '', isNew: true, title: 'My Village', fa: 'درس ۶: روستای من', desc: 'Mountain village, weather & seasons lab & 3-level quiz.' },
+        { repo: 'prospect2-lesson7', icon: '🎨', badge: 'Lesson 7', cls: '', isNew: true, title: 'My Hobbies', fa: 'درس ۷: سرگرمی‌های من', desc: 'Free time, love/enjoy + -ing lab, any & 3-level quiz.' }
       ]
     },
     {
-      title: '📘 Grammar Reviews', fa: 'مرور گرامرها',
+      title: '🎮 Game Arcades & Reviews', fa: 'بازی‌ها و مرور گرامرها',
       items: [
+        { repo: 'prospect2-vocab-arcade', icon: '🎮', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Vocab Match & Memory (L1–7)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+        { repo: 'prospect2-quiz-challenge', icon: '⚡', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Speed Quiz & Blitz (L1–7)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
         { repo: 'prospect2-grammar2', icon: '📗', badge: 'Grammar v2', cls: 'badge-review', title: 'Grammar Review (L1–3) v2', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه جدید)', desc: 'Updated guide, interactive lab, practice drills & games.' },
         { repo: 'prospect2-grammar', icon: '📓', badge: 'Grammar v1', cls: 'badge-review', title: 'Grammar Review (L1–3) v1', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه اول)', desc: 'Original grammar guide, practice exercises & mini-games.' }
       ]
