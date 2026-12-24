@@ -160,8 +160,8 @@ button { cursor: pointer; border: none; background: none; }
     {
       title: '🎮 Game Arcades & Reviews', fa: 'بازی‌ها و مرور گرامرها',
       items: [
-        { repo: 'prospect3-vocab-arcade', icon: '🎮', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-        { repo: 'prospect3-quiz-challenge', icon: '⚡', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
+        { repo: 'prospect3-vocab-arcade', codeUrl: 'https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-vocab-arcade', icon: '🎮', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+        { repo: 'prospect3-quiz-challenge', codeUrl: 'https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-quiz-challenge', icon: '⚡', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
         { repo: 'prospect3-grammer-review', icon: '📙', badge: 'Grammar', cls: 'badge-review', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
       ]
     }
@@ -192,7 +192,7 @@ button { cursor: pointer; border: none; background: none; }
             </div>
             <div class="card-actions">
               <a class="open-btn" href="${BASE}${a.repo}/" target="_blank" rel="noopener">Open App →</a>
-              <a class="repo-link" href="${GH}${a.repo}" target="_blank" rel="noopener">Code</a>
+              <a class="repo-link" href="${a.codeUrl || (GH + a.repo)}" target="_blank" rel="noopener">Code</a>
             </div>
           </article>`).join('')}
         </div>
