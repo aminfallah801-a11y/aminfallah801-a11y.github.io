@@ -4,8 +4,7 @@ Interactive bilingual (English / Persian) offline-ready web apps for **ALL 21 le
 
 **Made by Mohammad Amin Fallah — EFL Teacher, Ardakan**
 
-👉 **Live Portal:** https://aminfallah801-a11y.github.io/  
-🎙️ **Natural Voice Studio (Human MP3 + Neural + Kokoro-82M AI):** https://aminfallah801-a11y.github.io/voice-studio/
+👉 **Live Portal:** https://aminfallah801-a11y.github.io/
 
 ### Grade Home Pages
 - **Prospect 1 (Grade 7 — پایه هفتم):** https://aminfallah801-a11y.github.io/prospect1/
