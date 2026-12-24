@@ -7,7 +7,7 @@ Complete bilingual (English / Persian) **offline-ready PWA** web apps for **ALL 
 👉 **Live Portal:** https://aminfallah801-a11y.github.io/
 
 ### Key Upgrades
-- 🎙️ **Pre-generated Studio Neural Audio (`en-US-AvaNeural`)** — 428 MP3 clips hosted in `/audio/` with `manifest.json` and shared `assets/audio-player.js` (automatic fallback to browser `speechSynthesis`).
+- 🎙️ **Pre-generated Studio Neural Audio (`en-US-AvaNeural`)** — 1,301 MP3 clips hosted in `/audio/` with `manifest.json` and shared `assets/audio-player.js` (automatic `speechSynthesis` interception & fallback across all 21 lessons, 6 arcades, and 6 reviews/games).
 - 🗂️ **Unified Monorepo Structure** — `/prospect1/`, `/prospect2/`, `/prospect3/`, `/assets/`, `/audio/`, and `/print-exam/` under one same-origin portal. Legacy standalone repos remain intact for backward compatibility.
 - 📊 **Live Student Progress Dashboard** — Shared same-origin `localStorage` stars, learned words, quiz best scores, and per-grade progress bars on the Hub and each Grade Home Page.
 - 📲 **Installable PWA** — `manifest.json`, vector app icon, and `sw.js` service worker caching MP3 clips cache-first for offline replay.
@@ -32,7 +32,7 @@ Complete bilingual (English / Persian) **offline-ready PWA** web apps for **ALL 
 │   ├── audio-player.js # window.StudioAudio shared MP3 player
 │   └── icon.svg        # PWA vector icon
 ├── audio/
-│   ├── manifest.json   # Normalized phrase -> MP3 filename map (428 clips)
+│   ├── manifest.json   # Normalized phrase -> MP3 filename map (1,301 clips)
 │   └── *.mp3           # Pre-generated en-US-AvaNeural audio clips
 ├── print-exam/         # Teacher Print & Exam Worksheet Generator
 ├── prospect1/          # Grade 7 Home + lesson1..8 + arcades + reviews

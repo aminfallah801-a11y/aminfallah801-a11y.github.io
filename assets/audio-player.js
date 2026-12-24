@@ -2,12 +2,18 @@
    StudioAudio — Pre-generated Neural MP3 Player for Prospect English
    Made by Mohammad Amin Fallah — EFL Teacher, Ardakan
    Plays studio-quality Microsoft Neural MP3s (en-US-AvaNeural) hosted
-   locally in /audio/, with safe fallback to window.speechSynthesis.
+   locally in /audio/, with safe fallback to browser speechSynthesis.
+   Also intercepts window.speechSynthesis.speak() so older lessons,
+   conversations, and games automatically upgrade to studio neural audio.
    ===================================================================== */
 (function (global) {
   'use strict';
 
   const BASE = 'https://aminfallah801-a11y.github.io/audio/';
+  const ss = global.speechSynthesis || null;
+  const origSpeak = ss && ss.speak ? ss.speak.bind(ss) : null;
+  const origCancel = ss && ss.cancel ? ss.cancel.bind(ss) : null;
+
   let manifest = null;
   let manifestPromise = null;
   let curAudio = null;
@@ -40,20 +46,24 @@
     try { if (curBtn) curBtn.classList.add('speaking'); } catch (e) {}
   }
 
-  function stop() {
+  function stopAudioOnly() {
     seqTok++;
     try {
       if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; curAudio = null; }
     } catch (e) {}
-    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
     setBtn(null);
+  }
+
+  function stop() {
+    stopAudioOnly();
+    try { if (origCancel) origCancel(); } catch (e) {}
   }
 
   function fallbackSpeak(txt, slow, onEnd) {
     try {
-      if (!('speechSynthesis' in window) || !txt) { if (onEnd) onEnd(); return; }
+      if (!origSpeak || !ss || !txt) { if (onEnd) onEnd(); return; }
       const u = new SpeechSynthesisUtterance(String(txt));
-      const vs = (speechSynthesis.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const vs = (ss.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('en'));
       const best = vs.find(v => /online.*natural|neural/i.test(v.name)) ||
                    vs.find(v => /google us english|samantha/i.test(v.name)) ||
                    vs.find(v => v.lang === 'en-US') || vs[0];
@@ -61,15 +71,45 @@
       u.rate = slow ? 0.72 : 0.94;
       u.onend = () => { if (onEnd) onEnd(); };
       u.onerror = () => { if (onEnd) onEnd(); };
-      if (speechSynthesis.paused) speechSynthesis.resume();
-      speechSynthesis.speak(u);
+      if (ss.paused) ss.resume();
+      origSpeak(u);
     } catch (e) { if (onEnd) onEnd(); }
   }
 
   function lookup(txt) {
     if (!manifest) return null;
     const k = norm(txt);
-    return manifest[k] || null;
+    if (!k) return null;
+    if (manifest[k]) return manifest[k];
+    // Handle slash variants like "eraser / rubber"
+    const raw = String(txt || '');
+    if (raw.includes('/')) {
+      const p0 = norm(raw.split('/')[0]);
+      if (p0 && manifest[p0]) return manifest[p0];
+    }
+    return null;
+  }
+
+  function playClip(file, slow, myTok, onOk, onErr) {
+    try {
+      const a = new Audio(BASE + file);
+      a.playbackRate = slow ? 0.78 : 1.0;
+      curAudio = a;
+      let done = false;
+      const fin = (err) => {
+        if (done) return;
+        done = true;
+        if (curAudio === a) curAudio = null;
+        if (myTok !== seqTok) return;
+        if (err) onErr(); else onOk();
+      };
+      a.onended = () => fin(false);
+      a.onerror = () => fin(true);
+      const p = a.play();
+      if (p && p.catch) p.catch(() => fin(true));
+    } catch (e) {
+      if (myTok === seqTok) onErr();
+    }
   }
 
   async function play(txt, opts) {
@@ -78,28 +118,17 @@
     const myTok = seqTok;
     setBtn(opts.btn);
     if (!manifest) await loadManifest();
-    if (myTok !== seqTok) return;
+    if (myTok !== seqTok) return false;
     const file = lookup(txt);
     if (file) {
-      try {
-        const a = new Audio(BASE + file);
-        a.playbackRate = opts.slow ? 0.76 : 1.0;
-        curAudio = a;
-        let done = false;
-        const finish = (err) => {
-          if (done) return;
-          done = true;
-          if (curAudio === a) curAudio = null;
-          if (myTok !== seqTok) return;
-          if (err) fallbackSpeak(txt, opts.slow, () => { setBtn(null); if (opts.onEnd) opts.onEnd(); });
-          else { setBtn(null); if (opts.onEnd) opts.onEnd(); }
-        };
-        a.onended = () => finish(false);
-        a.onerror = () => finish(true);
-        const p = a.play();
-        if (p && p.catch) p.catch(() => finish(true));
-        return true;
-      } catch (e) {}
+      playClip(
+        file,
+        !!opts.slow,
+        myTok,
+        () => { setBtn(null); if (opts.onEnd) opts.onEnd(); },
+        () => { fallbackSpeak(txt, opts.slow, () => { if (myTok === seqTok) { setBtn(null); if (opts.onEnd) opts.onEnd(); } }); }
+      );
+      return true;
     }
     fallbackSpeak(txt, opts.slow, () => { if (myTok === seqTok) { setBtn(null); if (opts.onEnd) opts.onEnd(); } });
     return false;
@@ -118,23 +147,76 @@
       const file = lookup(txt);
       const next = () => { if (myTok === seqTok) setTimeout(() => step(i + 1), 220); };
       if (file) {
-        try {
-          const a = new Audio(BASE + file);
-          curAudio = a;
-          let fb = false;
-          a.onended = () => { if (curAudio === a) curAudio = null; next(); };
-          a.onerror = () => { if (fb) return; fb = true; fallbackSpeak(txt, false, next); };
-          const p = a.play();
-          if (p && p.catch) p.catch(() => { if (fb) return; fb = true; fallbackSpeak(txt, false, next); });
-          return;
-        } catch (e) {}
+        playClip(file, false, myTok, next, () => fallbackSpeak(txt, false, next));
+        return;
       }
       fallbackSpeak(txt, false, next);
     };
     step(0);
   }
 
-  // Preload manifest silently
+  function fireEnd(utter) {
+    try {
+      const ev = { type: 'end', target: utter, utterance: utter };
+      if (typeof utter.onend === 'function') utter.onend(ev);
+      if (typeof utter.dispatchEvent === 'function' && typeof Event === 'function') {
+        try { utter.dispatchEvent(new Event('end')); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  // Upgrade any app that calls window.speechSynthesis.speak() directly!
+  if (ss && origSpeak && origCancel) {
+    ss.cancel = function () {
+      stopAudioOnly();
+      return origCancel();
+    };
+    ss.speak = function (utter) {
+      try {
+        const txt = utter && utter.text ? String(utter.text) : '';
+        if (!txt) return origSpeak(utter);
+        const slow = !!(utter && typeof utter.rate === 'number' && utter.rate <= 0.8);
+
+        // If manifest is already loaded, check synchronously for zero lag!
+        if (manifest) {
+          const file = lookup(txt);
+          if (!file) return origSpeak(utter);
+          stopAudioOnly();
+          try { origCancel(); } catch (e) {}
+          const myTok = seqTok;
+          playClip(
+            file,
+            slow,
+            myTok,
+            () => fireEnd(utter),
+            () => { if (myTok === seqTok) origSpeak(utter); }
+          );
+          return;
+        }
+
+        // Manifest still loading — await it briefly before speaking
+        stopAudioOnly();
+        try { origCancel(); } catch (e) {}
+        const myTok = seqTok;
+        loadManifest().then(() => {
+          if (myTok !== seqTok) return;
+          const file = lookup(txt);
+          if (!file) { origSpeak(utter); return; }
+          playClip(
+            file,
+            slow,
+            myTok,
+            () => fireEnd(utter),
+            () => { if (myTok === seqTok) origSpeak(utter); }
+          );
+        });
+      } catch (e) {
+        return origSpeak(utter);
+      }
+    };
+  }
+
+  // Preload manifest immediately
   loadManifest();
 
   global.StudioAudio = { play, playSeq, stop, norm, loadManifest, hasClip: (t) => !!lookup(t) };

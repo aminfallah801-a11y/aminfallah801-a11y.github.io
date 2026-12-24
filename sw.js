@@ -1,4 +1,4 @@
-const CACHE = 'prospect-hub-v1';
+const CACHE = 'prospect-hub-v2';
 const CORE = [
   './',
   './index.html',
