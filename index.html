@@ -247,8 +247,8 @@ button { cursor: pointer; border: none; background: none; }
     { g: 3, repo: 'prospect3-lesson4', icon: '🛠️', kind: 'lesson', label: 'Lesson 4', title: 'Services', fa: 'درس ۴: خدمات', desc: 'Services dictionary, conversation, grammar melody & quiz.' },
     { g: 3, repo: 'prospect3-lesson5', icon: '📺', kind: 'lesson', label: 'Lesson 5', title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' },
     { g: 3, repo: 'prospect3-lesson6', icon: '🩹', kind: 'lesson', label: 'Lesson 6', isNew: true, title: 'Health and Injuries', fa: 'درس ۶: سلامت و جراحات', desc: 'Irregular past verbs, Wh- questions, First Aid & 3-level quiz.' },
-    { g: 3, repo: 'prospect3-vocab-arcade', icon: '🎮', kind: 'game', label: 'Games', isNew: true, title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-    { g: 3, repo: 'prospect3-quiz-challenge', icon: '⚡', kind: 'game', label: 'Games', isNew: true, title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
+    { g: 3, repo: 'prospect3-vocab-arcade', codeUrl: 'https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-vocab-arcade', icon: '🎮', kind: 'game', label: 'Games', isNew: true, title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+    { g: 3, repo: 'prospect3-quiz-challenge', codeUrl: 'https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-quiz-challenge', icon: '⚡', kind: 'game', label: 'Games', isNew: true, title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
     { g: 3, repo: 'prospect3-grammer-review', icon: '📙', kind: 'review', label: 'Grammar', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
   ];
 
@@ -297,7 +297,7 @@ button { cursor: pointer; border: none; background: none; }
                   </div>
                   <div class="card-actions">
                     <a class="open-btn" href="${BASE}${a.repo}/" target="_blank" rel="noopener">Open App →</a>
-                    <a class="repo-link" href="${GH}${a.repo}" target="_blank" rel="noopener">Code</a>
+                    <a class="repo-link" href="${a.codeUrl || (GH + a.repo)}" target="_blank" rel="noopener">Code</a>
                   </div>
                 </article>`;
             }).join('')}
