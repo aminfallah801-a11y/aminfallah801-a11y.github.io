@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Prospect 3 — Grade 9 Home | Amin Fallah</title>
+<style>
+:root {
+  --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
+  --text: #0F172A; --text-muted: #475569; --text-soft: #64748B; --border: #E2E8F0;
+  --accent: #7C3AED; --accent-hover: #6D28D9; --accent-soft: #F5F3FF;
+  --indigo: #0284C7; --indigo-soft: #F0F9FF;
+  --amber: #D97706; --amber-soft: #FFFBEB;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  --radius: 18px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  --bg: #0B1120; --surface: #111827; --surface-2: #1E293B;
+  --text: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B; --border: #1E293B;
+  --accent: #A78BFA; --accent-hover: #8B5CF6; --accent-soft: rgba(167, 139, 250, 0.15);
+  --indigo: #38BDF8; --indigo-soft: rgba(56, 189, 248, 0.14);
+  --amber: #FBBF24; --amber-soft: rgba(245, 158, 11, 0.15);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Tahoma, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; transition: background 0.25s var(--ease), color 0.25s var(--ease); }
+.rtl { direction: rtl; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+[data-theme="dark"] .topbar { background: rgba(17,24,39,0.88); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #7C3AED, #0284C7); color: #fff; font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.brand-title { font-size: 15px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.pill-btn { min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 12.5px; font-weight: 700; transition: all 0.16s var(--ease); }
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.icon-btn { width: 38px; padding: 0; }
+
+.container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 22px 16px 40px; flex: 1; }
+.grade-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.g-link { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--text-muted); transition: all 0.16s var(--ease); }
+.g-link:hover { border-color: var(--accent); color: var(--accent); }
+.g-link.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.hero { background: linear-gradient(135deg, rgba(124,58,237,0.11), rgba(2,132,199,0.08)); border: 1px solid var(--border); border-radius: 24px; padding: 26px 24px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.hero h1 { font-size: clamp(22px, 3.6vw, 30px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 6px; }
+.hero p { color: var(--text-muted); font-size: 14px; max-width: 600px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cta-btn { min-height: 42px; padding: 8px 16px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: background 0.16s; }
+.cta-btn:hover { background: var(--accent-hover); }
+.ghost-btn { min-height: 42px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.search-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 22px; }
+.search-inp { flex: 1 1 260px; max-width: 380px; min-height: 42px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 600; outline: none; }
+.search-inp:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.count-lbl { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+
+.section-block { margin-bottom: 28px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+.section-head h2 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.app-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease); }
+.app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card-icon { width: 44px; height: 44px; border-radius: 13px; background: var(--accent-soft); font-size: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.badge { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+.badge-new { background: var(--amber-soft); color: var(--amber); }
+.badge-review { background: var(--indigo-soft); color: var(--indigo); }
+.card-title { font-size: 16.5px; font-weight: 800; line-height: 1.3; margin-bottom: 3px; }
+.card-fa { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+.card-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 5px; }
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.open-btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 700; }
+.open-btn:hover { background: var(--accent-hover); }
+.repo-link { font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-radius: 8px; }
+.repo-link:hover { color: var(--text); background: var(--surface-2); }
+
+.empty { text-align: center; padding: 40px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 18px; }
+.footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 16px; font-size: 12.5px; font-weight: 600; margin-top: auto; }
+.footer a { color: var(--accent); font-weight: 700; }
+@media (max-width: 600px) { .hero { padding: 20px 16px; } .search-inp { max-width: 100%; width: 100%; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">P3</div>
+      <div>
+        <div class="brand-title">Prospect 3 — Grade 9</div>
+        <div class="brand-sub rtl">پایه نهم • Amin Fallah</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="../">🏠 All Grades</a>
+      <button type="button" class="pill-btn icon-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="grade-switch" aria-label="Switch grade">
+    <a class="g-link" href="../prospect1/">Prospect 1 (Grade 7)</a>
+    <a class="g-link" href="../prospect2/">Prospect 2 (Grade 8)</a>
+    <a class="g-link active" href="../prospect3/">Prospect 3 (Grade 9)</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Prospect 3 <span style="color:var(--accent);">Grade 9</span> <span class="rtl" style="font-size:0.75em;color:var(--text-muted);">(پایه نهم)</span></h1>
+      <p>Interactive bilingual lessons, intonation guides, and grammar reviews for 9th-grade English. Pick any lesson below to start practicing.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="cta-btn" href="https://aminfallah801-a11y.github.io/prospect3-lesson5/">Start Lesson 5 →</a>
+      <button type="button" class="ghost-btn" id="copy-btn">🔗 Copy Grade Link</button>
+    </div>
+  </section>
+
+  <div class="search-row">
+    <input id="search-box" class="search-inp" type="search" autocomplete="off" placeholder="Search Grade 9 lessons or فارسی...">
+    <span class="count-lbl" id="count-lbl"></span>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<footer class="footer">
+  <strong>Prospect 3 (Grade 9)</strong> • By Mohammad Amin Fallah • <a href="../">← Back to Hub</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const BASE = 'https://aminfallah801-a11y.github.io/';
+  const GH = 'https://github.com/aminfallah801-a11y/';
+
+  const SECTIONS = [
+    {
+      title: '📖 Lessons', fa: 'درس‌ها',
+      items: [
+        { repo: 'prospect3-lesson3', icon: '🎉', badge: 'Lesson 3', cls: '', title: 'Festivals & Ceremonies', fa: 'درس ۳: جشنواره‌ها و مراسم', desc: 'Cultural vocab, grammar, dialogue, festivals & games.' },
+        { repo: 'prospect3-lesson4', icon: '🛠️', badge: 'Lesson 4', cls: '', title: 'Services', fa: 'درس ۴: خدمات', desc: 'Services dictionary, conversation, grammar melody & quiz.' },
+        { repo: 'prospect3-lesson5', icon: '📺', badge: 'Lesson 5', cls: '', isNew: true, title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' }
+      ]
+    },
+    {
+      title: '📘 Grammar Reviews', fa: 'مرور گرامرها',
+      items: [
+        { repo: 'prospect3-grammer-review', icon: '📙', badge: 'Grammar', cls: 'badge-review', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
+      ]
+    }
+  ];
+
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  function render() {
+    const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
+    let total = 0;
+    const html = SECTIONS.map(sec => {
+      const items = sec.items.filter(a => !q || (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.badge + ' ' + a.repo).toLowerCase().includes(q));
+      total += items.length;
+      if (!items.length) return '';
+      return `<section class="section-block">
+        <div class="section-head"><h2>${sec.title} <span class="rtl" style="font-size:13.5px;color:var(--text-muted);font-weight:700;">(${sec.fa})</span></h2><span class="count-lbl">${items.length}</span></div>
+        <div class="cards-grid">${items.map(a => `
+          <article class="app-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon">${a.icon}</div>
+                <div class="badges">${a.isNew ? '<span class="badge badge-new">New ✨</span>' : ''}<span class="badge ${a.cls}">${esc(a.badge)}</span></div>
+              </div>
+              <div style="margin-top:12px;">
+                <h3 class="card-title">${esc(a.title)}</h3>
+                <div class="card-fa rtl">${esc(a.fa)}</div>
+                <p class="card-desc">${esc(a.desc)}</p>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="open-btn" href="${BASE}${a.repo}/" target="_blank" rel="noopener">Open App →</a>
+              <a class="repo-link" href="${GH}${a.repo}" target="_blank" rel="noopener">Code</a>
+            </div>
+          </article>`).join('')}
+        </div>
+      </section>`;
+    }).filter(Boolean);
+    document.getElementById('count-lbl').textContent = `Showing ${total} app${total === 1 ? '' : 's'}`;
+    document.getElementById('content').innerHTML = html.length ? html.join('') : '<div class="empty">No matching Grade 9 apps found.</div>';
+  }
+
+  document.getElementById('search-box').addEventListener('input', render);
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    const btn = this;
+    const url = location.href;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+    btn.textContent = '✅ Link Copied!';
+    setTimeout(() => { btn.textContent = '🔗 Copy Grade Link'; }, 1800);
+  });
+  const saved = (() => { try { return localStorage.getItem('prospect_hub_theme') || 'light'; } catch (e) { return 'light'; } })();
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('theme-btn').textContent = saved === 'dark' ? '☀️' : '🌙';
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    document.getElementById('theme-btn').textContent = n === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('prospect_hub_theme', n); } catch (e) {}
+  });
+  render();
+})();
+</script>
+</body>
+</html>
