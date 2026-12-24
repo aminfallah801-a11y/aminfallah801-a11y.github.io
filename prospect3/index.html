@@ -147,18 +147,21 @@ button { cursor: pointer; border: none; background: none; }
 
   const SECTIONS = [
     {
-      title: '📖 Lessons', fa: 'درس‌ها',
+      title: '📖 Lessons (L1–L6 Complete!)', fa: 'همه درس‌های پایه نهم',
       items: [
-        { repo: 'prospect3-lesson1', icon: '🧠', badge: 'Lesson 1', cls: '', isNew: true, title: 'Personality', fa: 'درس ۱: شخصیت', desc: 'Personality traits, always lab, falling intonation ↘ & 3-level quiz.' },
-        { repo: 'prospect3-lesson2', icon: '✈️', badge: 'Lesson 2', cls: '', isNew: true, title: 'Travel', fa: 'درس ۲: سفر', desc: 'Hotel & airport vocab, Present Continuous lab, rising tone ↗ & quiz.' },
+        { repo: 'prospect3-lesson1', icon: '🧠', badge: 'Lesson 1', cls: '', title: 'Personality', fa: 'درس ۱: شخصیت', desc: 'Personality traits, always lab, falling intonation ↘ & 3-level quiz.' },
+        { repo: 'prospect3-lesson2', icon: '✈️', badge: 'Lesson 2', cls: '', title: 'Travel', fa: 'درس ۲: سفر', desc: 'Hotel & airport vocab, Present Continuous lab, rising tone ↗ & quiz.' },
         { repo: 'prospect3-lesson3', icon: '🎉', badge: 'Lesson 3', cls: '', title: 'Festivals & Ceremonies', fa: 'درس ۳: جشنواره‌ها و مراسم', desc: 'Cultural vocab, grammar, dialogue, festivals & games.' },
         { repo: 'prospect3-lesson4', icon: '🛠️', badge: 'Lesson 4', cls: '', title: 'Services', fa: 'درس ۴: خدمات', desc: 'Services dictionary, conversation, grammar melody & quiz.' },
-        { repo: 'prospect3-lesson5', icon: '📺', badge: 'Lesson 5', cls: '', title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' }
+        { repo: 'prospect3-lesson5', icon: '📺', badge: 'Lesson 5', cls: '', title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' },
+        { repo: 'prospect3-lesson6', icon: '🩹', badge: 'Lesson 6', cls: '', isNew: true, title: 'Health and Injuries', fa: 'درس ۶: سلامت و جراحات', desc: 'Irregular past verbs, Wh- questions, First Aid & 3-level quiz.' }
       ]
     },
     {
-      title: '📘 Grammar Reviews', fa: 'مرور گرامرها',
+      title: '🎮 Game Arcades & Reviews', fa: 'بازی‌ها و مرور گرامرها',
       items: [
+        { repo: 'prospect3-vocab-arcade', icon: '🎮', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+        { repo: 'prospect3-quiz-challenge', icon: '⚡', badge: 'Arcade', cls: 'badge-review', isNew: true, title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
         { repo: 'prospect3-grammer-review', icon: '📙', badge: 'Grammar', cls: 'badge-review', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
       ]
     }
