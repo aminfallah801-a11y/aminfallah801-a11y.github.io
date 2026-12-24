@@ -58,6 +58,6 @@ Interactive bilingual (English / Persian) offline-ready web apps for **ALL 21 le
 | Lesson 4 | Services | [Open](https://aminfallah801-a11y.github.io/prospect3-lesson4/) | [Repo](https://github.com/aminfallah801-a11y/prospect3-lesson4) |
 | Lesson 5 | Media | [Open](https://aminfallah801-a11y.github.io/prospect3-lesson5/) | [Repo](https://github.com/aminfallah801-a11y/prospect3-lesson5) |
 | **Lesson 6** ✨ | Health and Injuries | [Open](https://aminfallah801-a11y.github.io/prospect3-lesson6/) | [Repo](https://github.com/aminfallah801-a11y/prospect3-lesson6) |
-| **Arcade** 🎮 | Vocab Match & Memory (L1–6) | [Open](https://aminfallah801-a11y.github.io/prospect3-vocab-arcade/) | [Repo](https://github.com/aminfallah801-a11y/prospect3-vocab-arcade) |
-| **Arcade** ⚡ | Speed Quiz & Blitz (L1–6) | [Open](https://aminfallah801-a11y.github.io/prospect3-quiz-challenge/) | [Repo](https://github.com/aminfallah801-a11y/prospect3-quiz-challenge) |
+| **Arcade** 🎮 | Vocab Match & Memory (L1–6) | [Open](https://aminfallah801-a11y.github.io/prospect3-vocab-arcade/) | [Folder](https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-vocab-arcade) |
+| **Arcade** ⚡ | Speed Quiz & Blitz (L1–6) | [Open](https://aminfallah801-a11y.github.io/prospect3-quiz-challenge/) | [Folder](https://github.com/aminfallah801-a11y/aminfallah801-a11y.github.io/tree/main/prospect3-quiz-challenge) |
 | Grammar | Grammar Review (L1–3) | [Open](https://aminfallah801-a11y.github.io/prospect3-grammer-review/) | [Repo](https://github.com/aminfallah801-a11y/prospect3-grammer-review) |
