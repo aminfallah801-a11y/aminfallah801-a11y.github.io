@@ -141,9 +141,9 @@ button { cursor: pointer; border: none; background: none; }
       <p>Organized directory of bilingual (English / Persian) offline-ready web apps for Iran's junior high school English textbooks. Pick your grade and lesson below to launch vocabulary flashcards, conversations, grammar labs, quizzes, and spelling games.</p>
     </div>
     <div class="stats-row">
-      <div class="stat-chip"><div class="stat-num" id="st-total">17</div><div class="stat-lbl">Web Apps</div></div>
+      <div class="stat-chip"><div class="stat-num" id="st-total">22</div><div class="stat-lbl">Web Apps</div></div>
       <div class="stat-chip"><div class="stat-num">3</div><div class="stat-lbl">Grades (7–9)</div></div>
-      <div class="stat-chip"><div class="stat-num" style="color:var(--amber);">4</div><div class="stat-lbl">New Lessons</div></div>
+      <div class="stat-chip"><div class="stat-num" style="color:var(--amber);">L1–5</div><div class="stat-lbl">All Complete</div></div>
     </div>
   </section>
 
@@ -153,7 +153,7 @@ button { cursor: pointer; border: none; background: none; }
         <div class="gh-badge">P1</div>
         <div style="min-width:0;">
           <div style="font-size:15px;font-weight:800;">Prospect 1 Home</div>
-          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هفتم (8 app)</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هفتم (9 app)</div>
         </div>
       </div>
       <span class="gh-arrow">Open →</span>
@@ -163,7 +163,7 @@ button { cursor: pointer; border: none; background: none; }
         <div class="gh-badge">P2</div>
         <div style="min-width:0;">
           <div style="font-size:15px;font-weight:800;">Prospect 2 Home</div>
-          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هشتم (5 app)</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هشتم (7 app)</div>
         </div>
       </div>
       <span class="gh-arrow">Open →</span>
@@ -173,7 +173,7 @@ button { cursor: pointer; border: none; background: none; }
         <div class="gh-badge">P3</div>
         <div style="min-width:0;">
           <div style="font-size:15px;font-weight:800;">Prospect 3 Home</div>
-          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه نهم (4 app)</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه نهم (6 app)</div>
         </div>
       </div>
       <span class="gh-arrow">Open →</span>
@@ -194,7 +194,8 @@ button { cursor: pointer; border: none; background: none; }
 </main>
 
 <footer class="footer">
-  Created by <strong>Mohammad Amin Fallah</strong> • <a href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">github.com/aminfallah801-a11y</a> • 100% Free &amp; Offline-Ready GitHub Pages Apps
+  Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan<br>
+  <a href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">github.com/aminfallah801-a11y</a> • 100% Free &amp; Offline-Ready GitHub Pages Apps
 </footer>
 
 <script>
@@ -211,26 +212,31 @@ button { cursor: pointer; border: none; background: none; }
 
   const APPS = [
     // Prospect 1
+    { g: 1, repo: 'prospect1-lesson1', icon: '👋', kind: 'lesson', label: 'Lesson 1', isNew: true, title: 'My Name', fa: 'درس ۱: نام من', desc: 'Greetings, Mr./Mrs./Miss, spelling names, alphabet lab & 3-level quiz.' },
     { g: 1, repo: 'prospect1-lesson2', icon: '🤝', kind: 'lesson', label: 'Lesson 2', title: 'My Classmates', fa: 'درس ۲: همکلاسی‌های من', desc: 'Photo dictionary, classroom conversation, practices & sounds.' },
     { g: 1, repo: 'prospect1-lesson3', icon: '🎂', kind: 'lesson', label: 'Lesson 3', title: 'My Age', fa: 'درس ۳: سن من', desc: 'Asking age, numbers, birthday conversation & pronunciation.' },
     { g: 1, repo: 'prospect1-lesson3-games', icon: '🎈', kind: 'game', label: 'Games', title: 'Lesson 3: Numbers Games', fa: 'بازی‌های اعداد (درس ۳)', desc: 'Listen, balloon pop, spelling, memory match & quiz.' },
-    { g: 1, repo: 'prospect1-lesson4', icon: '👨‍👩‍👧‍👦', kind: 'lesson', label: 'Lesson 4', isNew: true, title: 'My Family', fa: 'درس ۴: خانواده من', desc: 'Family & jobs flashcards, age/job lab, Uu/Ss/Gg & 3-level quiz.' },
-    { g: 1, repo: 'prospect1-lesson5', icon: '👕', kind: 'lesson', label: 'Lesson 5', isNew: true, title: 'My Appearance', fa: 'درس ۵: ظاهر من', desc: 'Clothes & height, wearing lab, spelling guide & 3-level quiz.' },
+    { g: 1, repo: 'prospect1-lesson4', icon: '👨‍👩‍👧‍👦', kind: 'lesson', label: 'Lesson 4', title: 'My Family', fa: 'درس ۴: خانواده من', desc: 'Family & jobs flashcards, age/job lab, Uu/Ss/Gg & 3-level quiz.' },
+    { g: 1, repo: 'prospect1-lesson5', icon: '👕', kind: 'lesson', label: 'Lesson 5', title: 'My Appearance', fa: 'درس ۵: ظاهر من', desc: 'Clothes & height, wearing lab, spelling guide & 3-level quiz.' },
     { g: 1, repo: 'prospect1-grammar2', icon: '📘', kind: 'review', label: 'Grammar', title: 'Practices & Grammar (L1–3)', fa: 'مرور گرامر و تمرین (درس ۱ تا ۳)', desc: 'Consolidated grammar lessons, hub exercises & review quiz.' },
     { g: 1, repo: 'prospect1-review', icon: '🗂️', kind: 'review', label: 'Review', title: 'Review (L1–3) & Photo Dict', fa: 'مرور کامل و فرهنگ تصویری (درس ۱ تا ۳)', desc: 'Study guide, interactive lab, full dictionary & exam.' },
     { g: 1, repo: 'PROSPECT1-REVIEW1', icon: '🧭', kind: 'game', label: 'Quest', title: 'Prospect 1 Quest (L1–3)', fa: 'ماجراجویی مرور درس ۱ تا ۳', desc: 'Quest map, studio, vault, arena & final review exam.' },
 
     // Prospect 2
+    { g: 2, repo: 'prospect2-lesson1', icon: '🌍', kind: 'lesson', label: 'Lesson 1', isNew: true, title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
+    { g: 2, repo: 'prospect2-lesson2', icon: '📅', kind: 'lesson', label: 'Lesson 2', isNew: true, title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
     { g: 2, repo: 'prospect2-lesson3', icon: '⚽', kind: 'lesson', label: 'Lesson 3', title: 'My Abilities', fa: 'درس ۳: توانایی‌های من', desc: 'Can / can\'t abilities, flashcards, conversation & phonics.' },
     { g: 2, repo: 'prospect2-lesson4', icon: '🩺', kind: 'lesson', label: 'Lesson 4', title: 'My Health', fa: 'درس ۴: سلامتی من', desc: 'Aches & symptoms, doctor advice lab, st- clinic & 3-level quiz.' },
-    { g: 2, repo: 'prospect2-lesson5', icon: '🕌', kind: 'lesson', label: 'Lesson 5', isNew: true, title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
+    { g: 2, repo: 'prospect2-lesson5', icon: '🕌', kind: 'lesson', label: 'Lesson 5', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
     { g: 2, repo: 'prospect2-grammar2', icon: '📗', kind: 'review', label: 'Grammar v2', title: 'Grammar Review (L1–3) v2', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه جدید)', desc: 'Updated guide, interactive lab, practice drills & games.' },
     { g: 2, repo: 'prospect2-grammar', icon: '📓', kind: 'review', label: 'Grammar v1', title: 'Grammar Review (L1–3) v1', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه اول)', desc: 'Original grammar guide, practice exercises & mini-games.' },
 
     // Prospect 3
+    { g: 3, repo: 'prospect3-lesson1', icon: '🧠', kind: 'lesson', label: 'Lesson 1', isNew: true, title: 'Personality', fa: 'درس ۱: شخصیت', desc: 'Personality traits, always lab, falling intonation ↘ & 3-level quiz.' },
+    { g: 3, repo: 'prospect3-lesson2', icon: '✈️', kind: 'lesson', label: 'Lesson 2', isNew: true, title: 'Travel', fa: 'درس ۲: سفر', desc: 'Hotel & airport vocab, Present Continuous lab, rising tone ↗ & quiz.' },
     { g: 3, repo: 'prospect3-lesson3', icon: '🎉', kind: 'lesson', label: 'Lesson 3', title: 'Festivals & Ceremonies', fa: 'درس ۳: جشنواره‌ها و مراسم', desc: 'Cultural vocab, grammar, dialogue, festivals & games.' },
     { g: 3, repo: 'prospect3-lesson4', icon: '🛠️', kind: 'lesson', label: 'Lesson 4', title: 'Services', fa: 'درس ۴: خدمات', desc: 'Services dictionary, conversation, grammar melody & quiz.' },
-    { g: 3, repo: 'prospect3-lesson5', icon: '📺', kind: 'lesson', label: 'Lesson 5', isNew: true, title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' },
+    { g: 3, repo: 'prospect3-lesson5', icon: '📺', kind: 'lesson', label: 'Lesson 5', title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' },
     { g: 3, repo: 'prospect3-grammer-review', icon: '📙', kind: 'review', label: 'Grammar', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
   ];
 
