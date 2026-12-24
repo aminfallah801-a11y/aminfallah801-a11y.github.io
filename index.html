@@ -77,6 +77,14 @@ button { cursor: pointer; border: none; background: none; }
 .grade-title { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
 .grade-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
 .grade-meta { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+.grade-home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+@media (max-width: 720px) { .grade-home-cards { grid-template-columns: 1fr; } }
+.gh-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease); }
+.gh-card:hover { transform: translateY(-2px); border-color: var(--gc); box-shadow: var(--shadow-md); }
+.gh-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--gc-soft); color: var(--gc); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.gh-arrow { font-size: 13px; font-weight: 800; color: var(--gc); white-space: nowrap; }
+.grade-page-link { font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--gc-soft); color: var(--gc); transition: opacity 0.16s; }
+.grade-page-link:hover { opacity: 0.85; }
 
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
 .app-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease); }
@@ -137,6 +145,39 @@ button { cursor: pointer; border: none; background: none; }
       <div class="stat-chip"><div class="stat-num">3</div><div class="stat-lbl">Grades (7–9)</div></div>
       <div class="stat-chip"><div class="stat-num" style="color:var(--amber);">4</div><div class="stat-lbl">New Lessons</div></div>
     </div>
+  </section>
+
+  <section class="grade-home-cards" aria-label="Grade home pages">
+    <a class="gh-card" href="./prospect1/" style="--gc:var(--p1);--gc-soft:var(--p1-soft);">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+        <div class="gh-badge">P1</div>
+        <div style="min-width:0;">
+          <div style="font-size:15px;font-weight:800;">Prospect 1 Home</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هفتم (8 app)</div>
+        </div>
+      </div>
+      <span class="gh-arrow">Open →</span>
+    </a>
+    <a class="gh-card" href="./prospect2/" style="--gc:var(--p2);--gc-soft:var(--p2-soft);">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+        <div class="gh-badge">P2</div>
+        <div style="min-width:0;">
+          <div style="font-size:15px;font-weight:800;">Prospect 2 Home</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هشتم (5 app)</div>
+        </div>
+      </div>
+      <span class="gh-arrow">Open →</span>
+    </a>
+    <a class="gh-card" href="./prospect3/" style="--gc:var(--p3);--gc-soft:var(--p3-soft);">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+        <div class="gh-badge">P3</div>
+        <div style="min-width:0;">
+          <div style="font-size:15px;font-weight:800;">Prospect 3 Home</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه نهم (4 app)</div>
+        </div>
+      </div>
+      <span class="gh-arrow">Open →</span>
+    </a>
   </section>
 
   <section class="controls">
@@ -210,9 +251,12 @@ button { cursor: pointer; border: none; background: none; }
       if (!items.length) return '';
       return `
         <section class="grade-block">
-          <div class="grade-head">
+          <div class="grade-head" style="--gc:${gr.color};--gc-soft:${gr.soft};">
             <h2 class="grade-title"><span class="grade-dot" style="background:${gr.color};"></span>${gr.title} <span class="rtl" style="font-size:14px;color:var(--text-muted);font-weight:700;">(${gr.fa})</span></h2>
-            <span class="grade-meta">${items.length} app${items.length > 1 ? 's' : ''}</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="grade-meta">${items.length} app${items.length > 1 ? 's' : ''}</span>
+              <a class="grade-page-link" href="./prospect${gr.id}/">Grade Page →</a>
+            </div>
           </div>
           <div class="cards-grid">
             ${items.map(a => {
