@@ -150,18 +150,23 @@ button { cursor: pointer; border: none; background: none; }
 
   const SECTIONS = [
     {
-      title: '📖 Lessons', fa: 'درس‌ها',
+      title: '📖 Lessons (L1–L8 Complete!)', fa: 'همه درس‌های پایه هفتم',
       items: [
-        { repo: 'prospect1-lesson1', icon: '👋', badge: 'Lesson 1', cls: '', isNew: true, title: 'My Name', fa: 'درس ۱: نام من', desc: 'Greetings, Mr./Mrs./Miss, spelling names, alphabet lab & 3-level quiz.' },
+        { repo: 'prospect1-lesson1', icon: '👋', badge: 'Lesson 1', cls: '', title: 'My Name', fa: 'درس ۱: نام من', desc: 'Greetings, Mr./Mrs./Miss, spelling names, alphabet lab & 3-level quiz.' },
         { repo: 'prospect1-lesson2', icon: '🤝', badge: 'Lesson 2', cls: '', title: 'My Classmates', fa: 'درس ۲: همکلاسی‌های من', desc: 'Photo dictionary, classroom conversation, practices & sounds.' },
         { repo: 'prospect1-lesson3', icon: '🎂', badge: 'Lesson 3', cls: '', title: 'My Age', fa: 'درس ۳: سن من', desc: 'Asking age, numbers, birthday conversation & pronunciation.' },
         { repo: 'prospect1-lesson4', icon: '👨‍👩‍👧‍👦', badge: 'Lesson 4', cls: '', title: 'My Family', fa: 'درس ۴: خانواده من', desc: 'Family & jobs flashcards, age/job lab, Uu/Ss/Gg & 3-level quiz.' },
-        { repo: 'prospect1-lesson5', icon: '👕', badge: 'Lesson 5', cls: '', title: 'My Appearance', fa: 'درس ۵: ظاهر من', desc: 'Clothes & height, wearing lab, spelling guide & 3-level quiz.' }
+        { repo: 'prospect1-lesson5', icon: '👕', badge: 'Lesson 5', cls: '', title: 'My Appearance', fa: 'درس ۵: ظاهر من', desc: 'Clothes & height, wearing lab, spelling guide & 3-level quiz.' },
+        { repo: 'prospect1-lesson6', icon: '🏠', badge: 'Lesson 6', cls: '', isNew: true, title: 'My House', fa: 'درس ۶: خانه من', desc: 'Rooms, Present Continuous, My House Lab & 3-level quiz.' },
+        { repo: 'prospect1-lesson7', icon: '📍', badge: 'Lesson 7', cls: '', isNew: true, title: 'My Address', fa: 'درس ۷: آدرس من', desc: 'Addresses, phone numbers, Address Builder Lab & 3-level quiz.' },
+        { repo: 'prospect1-lesson8', icon: '🍽️', badge: 'Lesson 8', cls: '', isNew: true, title: 'My Favorite Food', fa: 'درس ۸: غذای مورد علاقه من', desc: 'Foods & drinks, hungry/thirsty, Favorite Food Lab & 3-level quiz.' }
       ]
     },
     {
-      title: '🎮 Games & Reviews', fa: 'بازی‌ها و مرورها',
+      title: '🎮 Game Arcades & Reviews', fa: 'بازی‌ها و مرورها',
       items: [
+        { repo: 'prospect1-vocab-arcade', icon: '🎮', badge: 'Arcade', cls: 'badge-game', isNew: true, title: 'Vocab Match & Memory (L1–8)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
+        { repo: 'prospect1-quiz-challenge', icon: '⚡', badge: 'Arcade', cls: 'badge-game', isNew: true, title: 'Speed Quiz & Builder (L1–8)', fa: 'مسابقه سرعتی و جمله‌سازی (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
         { repo: 'prospect1-lesson3-games', icon: '🎈', badge: 'Games', cls: 'badge-game', title: 'Lesson 3: Numbers Games', fa: 'بازی‌های اعداد (درس ۳)', desc: 'Listen, balloon pop, spelling, memory match & quiz.' },
         { repo: 'prospect1-grammar2', icon: '📘', badge: 'Grammar', cls: 'badge-review', title: 'Practices & Grammar (L1–3)', fa: 'مرور گرامر و تمرین (درس ۱ تا ۳)', desc: 'Consolidated grammar lessons, hub exercises & review quiz.' },
         { repo: 'prospect1-review', icon: '🗂️', badge: 'Review', cls: 'badge-review', title: 'Review (L1–3) & Photo Dict', fa: 'مرور کامل و فرهنگ تصویری (درس ۱ تا ۳)', desc: 'Study guide, interactive lab, full dictionary & exam.' },
