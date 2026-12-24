@@ -4,6 +4,11 @@ Interactive bilingual (English / Persian) offline-ready web apps for Iran's *Pro
 
 👉 **Live Portal:** https://aminfallah801-a11y.github.io/
 
+### Grade Home Pages
+- **Prospect 1 (Grade 7 — پایه هفتم):** https://aminfallah801-a11y.github.io/prospect1/
+- **Prospect 2 (Grade 8 — پایه هشتم):** https://aminfallah801-a11y.github.io/prospect2/
+- **Prospect 3 (Grade 9 — پایه نهم):** https://aminfallah801-a11y.github.io/prospect3/
+
 ---
 
 ## Grade 7 — Prospect 1 (پایه هفتم)
