@@ -1,4 +1,4 @@
-const CACHE = 'prospect-hub-v5';
+const CACHE = 'prospect-hub-v6';
 const CORE = [
   './',
   './index.html',
@@ -9,6 +9,9 @@ const CORE = [
   './assets/hub-core.js',
   './assets/qr.js',
   './assets/audio-player.js',
+  './assets/lesson-studio.css',
+  './assets/lesson-content.js',
+  './assets/lesson-studio.js',
   './prospect1/',
   './prospect2/',
   './prospect3/',
