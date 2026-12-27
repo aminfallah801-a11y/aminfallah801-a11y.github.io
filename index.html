@@ -4,232 +4,127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0D9488">
-<meta name="description" content="Complete bilingual (EN/FA) interactive web apps for Iran's Prospect 1, 2, and 3 English textbooks with studio neural audio, student progress tracking, game arcades, and printable exams.">
+<meta name="description" content="Complete bilingual (EN/FA) interactive web apps for Iran's Prospect 1, 2, and 3 English textbooks with multi-voice neural audio, dictation studio, progress dashboard, badges, and printable 20-point exams.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/icon.svg">
 <title>Prospect English Hub (Grades 7–9) | Mohammad Amin Fallah</title>
-<style>
-:root {
-  --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
-  --text: #0F172A; --text-muted: #475569; --text-soft: #64748B; --border: #E2E8F0;
-  --accent: #0D9488; --accent-hover: #0F766E; --accent-soft: #F0FDFA;
-  --indigo: #4F46E5; --indigo-soft: #EEF2FF;
-  --p1: #2563EB; --p1-soft: #EFF6FF;
-  --p2: #059669; --p2-soft: #ECFDF5;
-  --p3: #7C3AED; --p3-soft: #F5F3FF;
-  --amber: #D97706; --amber-soft: #FFFBEB;
-  --rose: #E11D48; --rose-soft: #FFF1F2;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
-  --radius: 18px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-[data-theme="dark"] {
-  --bg: #0B1120; --surface: #111827; --surface-2: #1E293B;
-  --text: #F8FAFC; --text-muted: #94A3B8; --text-soft: #64748B; --border: #1E293B;
-  --accent: #2DD4BF; --accent-hover: #14B8A6; --accent-soft: rgba(45, 212, 191, 0.14);
-  --indigo: #818CF8; --indigo-soft: rgba(129, 140, 248, 0.15);
-  --p1: #60A5FA; --p1-soft: rgba(96, 165, 250, 0.14);
-  --p2: #34D399; --p2-soft: rgba(52, 211, 153, 0.14);
-  --p3: #A78BFA; --p3-soft: rgba(167, 139, 250, 0.15);
-  --amber: #FBBF24; --amber-soft: rgba(245, 158, 11, 0.15);
-  --rose: #FB7185; --rose-soft: rgba(244, 63, 94, 0.15);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Tahoma, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; transition: background 0.25s var(--ease), color 0.25s var(--ease); }
-.rtl { direction: rtl; unicode-bidi: isolate; font-family: Tahoma, "Segoe UI", system-ui, sans-serif; }
-a { color: inherit; text-decoration: none; }
-button, input { font-family: inherit; color: inherit; }
-button { cursor: pointer; border: none; background: none; }
-
-.topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-[data-theme="dark"] .topbar { background: rgba(17,24,39,0.88); }
-.topbar-inner { max-width: 1140px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-.brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--indigo)); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(13,148,136,0.28); }
-.brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-.brand-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
-.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-.icon-btn { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; transition: all 0.16s var(--ease); }
-.icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.icon-btn.accent-pill { background: var(--accent); border-color: var(--accent); color: #fff; }
-.icon-btn.accent-pill:hover { background: var(--accent-hover); color: #fff; }
-#install-btn { display: none; }
-
-.container { max-width: 1140px; width: 100%; margin: 0 auto; padding: 24px 16px 40px; flex: 1; }
-
-.hero { background: linear-gradient(135deg, rgba(13,148,136,0.10), rgba(79,70,229,0.09)); border: 1px solid var(--border); border-radius: 24px; padding: 28px 24px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-.hero h1 { font-size: clamp(22px, 3.6vw, 31px); font-weight: 900; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 6px; }
-.hero p { color: var(--text-muted); font-size: 14.5px; max-width: 620px; }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.hbadge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
-.stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.stat-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; min-width: 98px; text-align: center; box-shadow: var(--shadow-sm); }
-.stat-num { font-size: 20px; font-weight: 900; color: var(--accent); line-height: 1.2; }
-.stat-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
-
-/* Live Student Progress Dashboard */
-.prog-dash { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
-.prog-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.prog-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-.prog-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-.prog-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-@media (max-width: 680px) { .prog-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.pm-box { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; }
-.pm-val { font-size: 19px; font-weight: 900; color: var(--text); line-height: 1.2; }
-.pm-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
-.prog-grades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 720px) { .prog-grades { grid-template-columns: 1fr; } }
-.pg-row { display: flex; flex-direction: column; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; transition: border-color 0.16s; }
-.pg-row:hover { border-color: var(--gc); }
-.pg-top { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 800; }
-.pg-bar { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-.pg-fill { height: 100%; border-radius: 999px; background: var(--gc); width: 0%; transition: width 0.5s var(--ease); }
-.reset-btn { font-size: 11.5px; font-weight: 700; color: var(--text-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
-.reset-btn:hover { color: var(--rose); border-color: var(--rose); background: var(--rose-soft); }
-
-.grade-home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-@media (max-width: 720px) { .grade-home-cards { grid-template-columns: 1fr; } }
-.gh-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease); }
-.gh-card:hover { transform: translateY(-2px); border-color: var(--gc); box-shadow: var(--shadow-md); }
-.gh-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--gc-soft); color: var(--gc); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.gh-arrow { font-size: 13px; font-weight: 800; color: var(--gc); white-space: nowrap; }
-
-.quick-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 22px; }
-.qt-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.16s var(--ease), border-color 0.16s; }
-.qt-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-.qt-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-
-.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.fpill { min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--text-muted); transition: all 0.16s var(--ease); }
-.fpill:hover { border-color: var(--accent); color: var(--accent); }
-.fpill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.fpill[data-g="1"].active { background: var(--p1); border-color: var(--p1); }
-.fpill[data-g="2"].active { background: var(--p2); border-color: var(--p2); }
-.fpill[data-g="3"].active { background: var(--p3); border-color: var(--p3); }
-.search-inp { flex: 1 1 240px; max-width: 340px; min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 600; outline: none; }
-.search-inp:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-
-.grade-block { margin-bottom: 28px; }
-.grade-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
-.grade-title { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
-.grade-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
-.grade-meta { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
-.grade-page-link { font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--gc-soft); color: var(--gc); transition: opacity 0.16s; }
-.grade-page-link:hover { opacity: 0.85; }
-
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.app-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease); }
-.app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--card-accent, var(--accent)); }
-.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.card-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--card-soft, var(--accent-soft)); font-size: 21px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
-.badge { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
-.badge-new { background: var(--amber-soft); color: var(--amber); }
-.badge-lesson { background: var(--card-soft); color: var(--card-accent); }
-.badge-review { background: var(--indigo-soft); color: var(--indigo); }
-.badge-game { background: var(--rose-soft); color: var(--rose); }
-.badge-prog { background: var(--accent-soft); color: var(--accent); text-transform: none; }
-.card-title { font-size: 16px; font-weight: 800; line-height: 1.3; margin-bottom: 3px; }
-.card-fa { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
-.card-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 4px; }
-.card-prog-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
-.open-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 10px; background: var(--card-accent, var(--accent)); color: #fff; font-size: 12.5px; font-weight: 700; transition: opacity 0.16s; }
-.open-btn:hover { opacity: 0.9; }
-.repo-link { font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; border-radius: 8px; }
-.repo-link:hover { color: var(--text); background: var(--surface-2); }
-
-.empty { text-align: center; padding: 48px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 20px; }
-.footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 18px 16px; font-size: 12.5px; font-weight: 600; margin-top: auto; }
-.footer a { color: var(--accent); font-weight: 700; }
-@media (max-width: 640px) {
-  .hero { padding: 20px 16px; }
-  .search-inp { max-width: 100%; width: 100%; }
-  .top-actions .btn-lbl { display: none; }
-}
-</style>
+<link rel="stylesheet" href="./assets/hub.css">
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
       <div class="brand-mark">📚</div>
       <div>
-        <div class="brand-title">Prospect English Hub</div>
-        <div class="brand-sub">Grades 7–9 • Mohammad Amin Fallah</div>
+        <div class="brand-title" id="t-brand">Prospect English Hub</div>
+        <div class="brand-sub" id="t-sub">Grades 7–9 • Mohammad Amin Fallah</div>
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn accent-pill" id="install-btn">📲 <span class="btn-lbl">Install</span></button>
-      <a class="icon-btn" href="./print-exam/">🖨️ <span class="btn-lbl">Print Exam</span></a>
-      <a class="icon-btn" href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">GitHub <span class="btn-lbl">↗</span></a>
-      <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+      <button type="button" class="pill-btn spd" data-prospect-speed-btn id="spd-btn" title="Audio speed">🔊 1×</button>
+      <button type="button" class="pill-btn" data-lang-btn id="lang-btn" title="Switch language">فا</button>
+      <button type="button" class="pill-btn primary" id="install-btn" style="display:none;">📲 <span class="lbl">Install</span></button>
+      <a class="pill-btn" href="./print-exam/">🖨️ <span class="lbl" id="t-nav-exam">Exam</span></a>
+      <button type="button" class="pill-btn icon-only" id="hub-qr-btn" title="QR Code">📱</button>
+      <button type="button" class="pill-btn icon-only" data-theme-btn id="theme-btn" aria-label="Toggle theme">🌙</button>
     </div>
   </div>
 </header>
 
 <main class="container">
   <section class="hero">
-    <div>
-      <h1>Prospect 1, 2 &amp; 3 <span style="color:var(--accent);">Interactive Library</span></h1>
-      <p>Complete bilingual (English / Persian) offline-ready web apps for Iran's junior high school English textbooks. All 21 lessons, game arcades, grammar reviews, neural studio pronunciation, and printable quizzes — together in one fast app.</p>
-      <div class="hero-badges">
-        <span class="hbadge">🎙️ Studio Neural Audio (MP3)</span>
-        <span class="hbadge">📊 Live Progress Sync</span>
-        <span class="hbadge">📲 Installable Offline (PWA)</span>
-        <span class="hbadge">🖨️ Teacher Exam Generator</span>
+    <div class="hero-content">
+      <div class="hero-kicker" id="t-kicker">✨ All 21 Lessons • Multi-Voice Neural Audio</div>
+      <h1 id="t-hero-h1">Prospect 1, 2 &amp; 3 <span style="color:var(--accent);">Interactive Library</span></h1>
+      <p id="t-hero-p">Bilingual (English / Persian) offline-ready web apps for Iran's junior high school English textbooks — featuring multi-voice conversations, dictation studio, mistakes deck, progress badges, and printable 20-point exams.</p>
+      <div class="hero-chips">
+        <span class="hchip" id="hc-audio">🎙️ 4 Neural Voices</span>
+        <span class="hchip">🎧 Dictation Studio</span>
+        <span class="hchip">🏅 Badges &amp; Streaks</span>
+        <span class="hchip">📱 Offline QR Cards</span>
       </div>
     </div>
     <div class="stats-row">
-      <div class="stat-chip"><div class="stat-num" id="st-total">34</div><div class="stat-lbl">Web Apps</div></div>
-      <div class="stat-chip"><div class="stat-num">21/21</div><div class="stat-lbl">All Lessons</div></div>
-      <div class="stat-chip"><div class="stat-num" style="color:var(--amber);">7</div><div class="stat-lbl">Game Arcades</div></div>
+      <div class="stat-chip"><div class="stat-num" id="st-total">34</div><div class="stat-lbl" id="t-st-apps">Web Apps</div></div>
+      <div class="stat-chip"><div class="stat-num">21/21</div><div class="stat-lbl" id="t-st-lessons">Lessons</div></div>
+      <div class="stat-chip"><div class="stat-num" style="color:var(--amber);" id="st-clips">1,301+</div><div class="stat-lbl" id="t-st-clips">MP3 Clips</div></div>
     </div>
   </section>
 
-  <section class="prog-dash" id="prog-dash" aria-label="Student Progress Dashboard">
-    <div class="prog-head">
+  <!-- Continue Where You Left Off -->
+  <section class="continue-card" id="cont-card" aria-label="Continue last lesson">
+    <div class="cont-left">
+      <div class="cont-ic">▶️</div>
       <div>
-        <div class="prog-title">📊 My Progress Dashboard <span class="rtl" style="font-size:12.5px;color:var(--text-muted);font-weight:700;">(پیشرفت من)</span></div>
-        <div class="prog-sub">Saved automatically on this device across all lessons &amp; games in this hub.</div>
+        <div class="cont-kicker" id="t-cont-k">Continue Where You Left Off</div>
+        <div class="cont-title" id="cont-title">Lesson</div>
       </div>
-      <button type="button" class="reset-btn" id="reset-prog-btn">Reset Progress</button>
     </div>
-    <div class="prog-metrics">
-      <div class="pm-box"><div class="pm-val" id="pm-stars" style="color:var(--amber);">⭐ 0</div><div class="pm-lbl">Total Stars</div></div>
-      <div class="pm-box"><div class="pm-val" id="pm-lessons" style="color:var(--accent);">0 / 21</div><div class="pm-lbl">Lessons Started</div></div>
-      <div class="pm-box"><div class="pm-val" id="pm-words" style="color:var(--indigo);">0</div><div class="pm-lbl">Words Learned</div></div>
-      <div class="pm-box"><div class="pm-val" id="pm-arcade" style="color:var(--rose);">0</div><div class="pm-lbl">Arcade Stars</div></div>
+    <a class="cont-btn" id="cont-link" href="./">Resume →</a>
+  </section>
+
+  <!-- Upgraded Progress Dashboard -->
+  <section class="prog-dash" aria-label="Student Progress Dashboard">
+    <div class="prog-top-row">
+      <div>
+        <div class="prog-title" id="t-prog-h">📊 My Progress Dashboard</div>
+        <div class="prog-sub" id="t-prog-sub">Saved automatically on this device across all 21 lessons, arcades &amp; dictation.</div>
+      </div>
+      <div class="prog-actions">
+        <button type="button" class="mini-btn gold" id="btn-share">📸 <span id="t-share">Report Card</span></button>
+        <button type="button" class="mini-btn" id="btn-export">💾 <span id="t-exp">Backup</span></button>
+        <button type="button" class="mini-btn" id="btn-import">📂 <span id="t-imp">Restore</span></button>
+        <input type="file" id="imp-file" accept=".json,application/json" style="display:none;">
+        <button type="button" class="mini-btn danger" id="reset-prog-btn">↺ <span id="t-rst">Reset</span></button>
+      </div>
     </div>
+
+    <div class="prog-body">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 108 108">
+          <circle class="ring-bg" cx="54" cy="54" r="46"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="54" cy="54" r="46"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-pct" id="ring-pct">0%</div>
+          <div class="ring-lbl" id="t-ring-lbl">Complete</div>
+        </div>
+      </div>
+      <div class="prog-metrics">
+        <div class="pm-box"><div class="pm-val" id="pm-stars" style="color:var(--amber);">⭐ 0</div><div class="pm-lbl" id="t-pm-stars">Total Stars</div></div>
+        <div class="pm-box"><div class="pm-val" id="pm-lessons" style="color:var(--accent);">0 / 21</div><div class="pm-lbl" id="t-pm-lessons">Lessons Started</div></div>
+        <div class="pm-box"><div class="pm-val" id="pm-words" style="color:var(--indigo);">0</div><div class="pm-lbl" id="t-pm-words">Words Learned</div></div>
+        <div class="pm-box"><div class="pm-val" id="pm-streak" style="color:var(--rose);"><span class="streak-flame">🔥</span> 0d</div><div class="pm-lbl" id="t-pm-streak">Daily Streak</div></div>
+      </div>
+    </div>
+
     <div class="prog-grades">
       <a class="pg-row" href="./prospect1/" style="--gc:var(--p1);">
-        <div class="pg-top"><span>Prospect 1 (Grade 7)</span><span id="pg-txt-1">0/8 lessons</span></div>
+        <div class="pg-top"><span>Prospect 1 (Grade 7)</span><span id="pg-txt-1">0/8</span></div>
         <div class="pg-bar"><div class="pg-fill" id="pg-fill-1"></div></div>
       </a>
       <a class="pg-row" href="./prospect2/" style="--gc:var(--p2);">
-        <div class="pg-top"><span>Prospect 2 (Grade 8)</span><span id="pg-txt-2">0/7 lessons</span></div>
+        <div class="pg-top"><span>Prospect 2 (Grade 8)</span><span id="pg-txt-2">0/7</span></div>
         <div class="pg-bar"><div class="pg-fill" id="pg-fill-2"></div></div>
       </a>
       <a class="pg-row" href="./prospect3/" style="--gc:var(--p3);">
-        <div class="pg-top"><span>Prospect 3 (Grade 9)</span><span id="pg-txt-3">0/6 lessons</span></div>
+        <div class="pg-top"><span>Prospect 3 (Grade 9)</span><span id="pg-txt-3">0/6</span></div>
         <div class="pg-bar"><div class="pg-fill" id="pg-fill-3"></div></div>
       </a>
     </div>
+
+    <div class="badges-strip" id="badges-strip"></div>
   </section>
 
+  <!-- Grade Home Cards -->
   <section class="grade-home-cards" aria-label="Grade home pages">
     <a class="gh-card" href="./prospect1/" style="--gc:var(--p1);--gc-soft:var(--p1-soft);">
       <div style="display:flex;align-items:center;gap:12px;min-width:0;">
         <div class="gh-badge">P1</div>
         <div style="min-width:0;">
           <div style="font-size:15px;font-weight:800;">Prospect 1 Home</div>
-          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هفتم (14 app)</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">پایه هفتم • ۱۴ اپ</div>
         </div>
       </div>
       <span class="gh-arrow">Open →</span>
@@ -239,7 +134,7 @@ button { cursor: pointer; border: none; background: none; }
         <div class="gh-badge">P2</div>
         <div style="min-width:0;">
           <div style="font-size:15px;font-weight:800;">Prospect 2 Home</div>
-          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه هشتم (11 app)</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">پایه هشتم • ۱۱ اپ</div>
         </div>
       </div>
       <span class="gh-arrow">Open →</span>
@@ -249,42 +144,54 @@ button { cursor: pointer; border: none; background: none; }
         <div class="gh-badge">P3</div>
         <div style="min-width:0;">
           <div style="font-size:15px;font-weight:800;">Prospect 3 Home</div>
-          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">صفحه پایه نهم (9 app)</div>
+          <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:600;">پایه نهم • ۹ اپ</div>
         </div>
       </div>
       <span class="gh-arrow">Open →</span>
     </a>
   </section>
 
-  <section class="quick-tools" aria-label="Teacher and study tools">
-    <a class="qt-card" href="./print-exam/">
-      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-        <div class="qt-icon">🖨️</div>
+  <!-- Interactive Study & Teacher Tools -->
+  <section class="quick-tools" aria-label="Study and teacher tools">
+    <a class="qt-card" href="./dictation/">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+        <div class="qt-icon">🎧</div>
         <div style="min-width:0;">
-          <div style="font-size:14.5px;font-weight:800;">Teacher Print &amp; Exam Generator</div>
-          <div style="font-size:12px;color:var(--text-muted);">Create shuffled 10/15/20-question worksheets with PDF print &amp; answer keys.</div>
+          <div style="font-size:14px;font-weight:800;" id="t-qt-dict">Listening Dictation Studio</div>
+          <div style="font-size:11.5px;color:var(--text-muted);" id="t-qt-dict-d">Hear multi-voice MP3s, build or type sentences.</div>
         </div>
       </div>
-      <span style="font-weight:800;color:var(--accent);font-size:13px;white-space:nowrap;">Open →</span>
+      <span style="font-weight:800;color:var(--accent);font-size:13px;">→</span>
     </a>
-    <div class="qt-card">
-      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-        <div class="qt-icon" style="background:var(--indigo-soft);">🎙️</div>
+    <a class="qt-card" href="./mistakes/">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+        <div class="qt-icon" style="background:var(--rose-soft);">🔁</div>
         <div style="min-width:0;">
-          <div style="font-size:14.5px;font-weight:800;">Studio Neural Audio</div>
-          <div style="font-size:12px;color:var(--text-muted);">Real pre-generated MP3 voice clips across lessons &amp; arcades, cached for offline replay.</div>
+          <div style="font-size:14px;font-weight:800;" id="t-qt-mis">Review My Mistakes</div>
+          <div style="font-size:11.5px;color:var(--text-muted);" id="t-qt-mis-d">Spaced practice deck for missed words.</div>
         </div>
       </div>
-      <span class="badge badge-prog" id="audio-status">Ready</span>
-    </div>
+      <span class="badge badge-game" id="mis-cnt">0</span>
+    </a>
+    <a class="qt-card" href="./print-exam/">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+        <div class="qt-icon" style="background:var(--indigo-soft);">🖨️</div>
+        <div style="min-width:0;">
+          <div style="font-size:14px;font-weight:800;" id="t-qt-ex">20-Point Exam Builder</div>
+          <div style="font-size:11.5px;color:var(--text-muted);" id="t-qt-ex-d">Lesson picker, 6 section types &amp; A4 print.</div>
+        </div>
+      </div>
+      <span style="font-weight:800;color:var(--indigo);font-size:13px;">→</span>
+    </a>
   </section>
 
+  <!-- Filter & Search -->
   <section class="controls">
     <div class="filter-pills" id="grade-pills">
-      <button type="button" class="fpill active" data-g="all">All Grades</button>
-      <button type="button" class="fpill" data-g="1">Prospect 1 (Grade 7)</button>
-      <button type="button" class="fpill" data-g="2">Prospect 2 (Grade 8)</button>
-      <button type="button" class="fpill" data-g="3">Prospect 3 (Grade 9)</button>
+      <button type="button" class="fpill active" data-g="all" id="fp-all">All Grades</button>
+      <button type="button" class="fpill" data-g="1">Prospect 1 (G7)</button>
+      <button type="button" class="fpill" data-g="2">Prospect 2 (G8)</button>
+      <button type="button" class="fpill" data-g="3">Prospect 3 (G9)</button>
     </div>
     <input id="search-box" class="search-inp" type="search" autocomplete="off" placeholder="Search lesson, topic, or فارسی...">
   </section>
@@ -294,128 +201,106 @@ button { cursor: pointer; border: none; background: none; }
 
 <footer class="footer">
   Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan<br>
-  <a href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">github.com/aminfallah801-a11y</a> • 100% Free &amp; Offline-Ready PWA
+  <a href="https://github.com/aminfallah801-a11y" target="_blank" rel="noopener">github.com/aminfallah801-a11y</a> • Free &amp; Offline-Ready PWA
 </footer>
 
+<script src="./assets/hub-data.js"></script>
+<script src="./assets/qr.js"></script>
+<script src="./assets/audio-player.js"></script>
+<script src="./assets/hub-core.js"></script>
 <script>
 (function () {
   'use strict';
-  const GH = 'https://github.com/aminfallah801-a11y/';
-  const MONO_TREE = GH + 'aminfallah801-a11y.github.io/tree/main/';
-
+  const D = window.PROSPECT_DATA, H = window.ProspectHub, A = window.StudioAudio;
   const GRADES = [
-    { id: 1, title: 'Prospect 1 — Grade 7', fa: 'پایه هفتم', lessons: 8, color: 'var(--p1)', soft: 'var(--p1-soft)' },
-    { id: 2, title: 'Prospect 2 — Grade 8', fa: 'پایه هشتم', lessons: 7, color: 'var(--p2)', soft: 'var(--p2-soft)' },
-    { id: 3, title: 'Prospect 3 — Grade 9', fa: 'پایه نهم', lessons: 6, color: 'var(--p3)', soft: 'var(--p3-soft)' }
+    { id: 1, title: 'Prospect 1 — Grade 7', fa: 'پایه هفتم', color: 'var(--p1)', soft: 'var(--p1-soft)' },
+    { id: 2, title: 'Prospect 2 — Grade 8', fa: 'پایه هشتم', color: 'var(--p2)', soft: 'var(--p2-soft)' },
+    { id: 3, title: 'Prospect 3 — Grade 9', fa: 'پایه نهم', color: 'var(--p3)', soft: 'var(--p3-soft)' }
   ];
 
-  // Unified monorepo URLs share same-origin localStorage for the live Progress Dashboard & PWA cache
-  const APPS = [
-    // Prospect 1 (Grade 7 — L1–L8 COMPLETE + Games & Reviews)
-    { g: 1, url: './prospect1/lesson1/', code: MONO_TREE + 'prospect1/lesson1', lsKey: 'p1_l1_', lsMode: 'std', icon: '👋', kind: 'lesson', label: 'Lesson 1', title: 'My Name', fa: 'درس ۱: نام من', desc: 'Greetings, Mr./Mrs./Miss, spelling names, alphabet lab & 3-level quiz.' },
-    { g: 1, url: './prospect1/lesson2/', code: MONO_TREE + 'prospect1/lesson2', lsKey: 'p1_l2_', lsMode: 'legacy', icon: '🤝', kind: 'lesson', label: 'Lesson 2', title: 'My Classmates', fa: 'درس ۲: همکلاسی‌های من', desc: 'Photo dictionary, classroom conversation, practices & sounds.' },
-    { g: 1, url: './prospect1/lesson3/', code: MONO_TREE + 'prospect1/lesson3', lsKey: 'p1_l3_', lsMode: 'legacy', icon: '🎂', kind: 'lesson', label: 'Lesson 3', title: 'My Age', fa: 'درس ۳: سن من', desc: 'Asking age, numbers, birthday conversation & pronunciation.' },
-    { g: 1, url: './prospect1/lesson4/', code: MONO_TREE + 'prospect1/lesson4', lsKey: 'p1_l4_', lsMode: 'std', icon: '👨‍👩‍👧‍👦', kind: 'lesson', label: 'Lesson 4', title: 'My Family', fa: 'درس ۴: خانواده من', desc: 'Family & jobs flashcards, age/job lab, Uu/Ss/Gg & 3-level quiz.' },
-    { g: 1, url: './prospect1/lesson5/', code: MONO_TREE + 'prospect1/lesson5', lsKey: 'p1_l5_', lsMode: 'std', icon: '👕', kind: 'lesson', label: 'Lesson 5', title: 'My Appearance', fa: 'درس ۵: ظاهر من', desc: 'Clothes & height, wearing lab, spelling guide & 3-level quiz.' },
-    { g: 1, url: './prospect1/lesson6/', code: MONO_TREE + 'prospect1/lesson6', lsKey: 'p1_l6_', lsMode: 'std', icon: '🏠', kind: 'lesson', label: 'Lesson 6', title: 'My House', fa: 'درس ۶: خانه من', desc: 'Rooms, Present Continuous, My House Lab & 3-level quiz.' },
-    { g: 1, url: './prospect1/lesson7/', code: MONO_TREE + 'prospect1/lesson7', lsKey: 'p1_l7_', lsMode: 'std', icon: '📍', kind: 'lesson', label: 'Lesson 7', title: 'My Address', fa: 'درس ۷: آدرس من', desc: 'Addresses, phone numbers, Address Builder Lab & 3-level quiz.' },
-    { g: 1, url: './prospect1/lesson8/', code: MONO_TREE + 'prospect1/lesson8', lsKey: 'p1_l8_', lsMode: 'std', icon: '🍽️', kind: 'lesson', label: 'Lesson 8', title: 'My Favorite Food', fa: 'درس ۸: غذای مورد علاقه من', desc: 'Foods & drinks, hungry/thirsty, Favorite Food Lab & 3-level quiz.' },
-    { g: 1, url: './prospect1/vocab-arcade/', code: MONO_TREE + 'prospect1/vocab-arcade', lsKey: 'p1_va_', lsMode: 'arcade', icon: '🎮', kind: 'game', label: 'Arcade', title: 'Vocab Match & Memory (L1–8)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-    { g: 1, url: './prospect1/quiz-challenge/', code: MONO_TREE + 'prospect1/quiz-challenge', lsKey: 'p1_qc_', lsMode: 'arcade', icon: '⚡', kind: 'game', label: 'Arcade', title: 'Speed Quiz & Builder (L1–8)', fa: 'مسابقه سرعتی و جمله‌سازی (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
-    { g: 1, url: './prospect1/lesson3-games/', code: MONO_TREE + 'prospect1/lesson3-games', icon: '🎈', kind: 'game', label: 'Games', title: 'Lesson 3: Numbers Games', fa: 'بازی‌های اعداد (درس ۳)', desc: 'Listen, balloon pop, spelling, memory match & quiz.' },
-    { g: 1, url: './prospect1/grammar-l1-3/', code: MONO_TREE + 'prospect1/grammar-l1-3', icon: '📘', kind: 'review', label: 'Grammar', title: 'Practices & Grammar (L1–3)', fa: 'مرور گرامر و تمرین (درس ۱ تا ۳)', desc: 'Consolidated grammar lessons, hub exercises & review quiz.' },
-    { g: 1, url: './prospect1/review-l1-3/', code: MONO_TREE + 'prospect1/review-l1-3', icon: '🗂️', kind: 'review', label: 'Review', title: 'Review (L1–3) & Photo Dict', fa: 'مرور کامل و فرهنگ تصویری (درس ۱ تا ۳)', desc: 'Study guide, interactive lab, full dictionary & exam.' },
-    { g: 1, url: './prospect1/quest-l1-3/', code: MONO_TREE + 'prospect1/quest-l1-3', icon: '🧭', kind: 'game', label: 'Quest', title: 'Prospect 1 Quest (L1–3)', fa: 'ماجراجویی مرور درس ۱ تا ۳', desc: 'Quest map, studio, vault, arena & final review exam.' },
-
-    // Prospect 2 (Grade 8 — L1–L7 COMPLETE + Games & Reviews)
-    { g: 2, url: './prospect2/lesson1/', code: MONO_TREE + 'prospect2/lesson1', lsKey: 'p2_l1_', lsMode: 'std', icon: '🌍', kind: 'lesson', label: 'Lesson 1', title: 'My Nationality', fa: 'درس ۱: ملیت من', desc: 'Countries & nationalities, from lab, spelling check & 3-level quiz.' },
-    { g: 2, url: './prospect2/lesson2/', code: MONO_TREE + 'prospect2/lesson2', lsKey: 'p2_l2_', lsMode: 'std', icon: '📅', kind: 'lesson', label: 'Lesson 2', title: 'My Week', fa: 'درس ۲: هفته من', desc: 'Days & routines, weekly planner lab, on/in/at & 3-level quiz.' },
-    { g: 2, url: './prospect2/lesson3/', code: MONO_TREE + 'prospect2/lesson3', lsKey: 'p2_l3_', lsMode: 'legacy', icon: '⚽', kind: 'lesson', label: 'Lesson 3', title: 'My Abilities', fa: 'درس ۳: توانایی‌های من', desc: "Can / can't abilities, flashcards, conversation & phonics." },
-    { g: 2, url: './prospect2/lesson4/', code: MONO_TREE + 'prospect2/lesson4', lsKey: 'p2_l4_', lsMode: 'std', icon: '🩺', kind: 'lesson', label: 'Lesson 4', title: 'My Health', fa: 'درس ۴: سلامتی من', desc: 'Aches & symptoms, doctor advice lab, st- clinic & 3-level quiz.' },
-    { g: 2, url: './prospect2/lesson5/', code: MONO_TREE + 'prospect2/lesson5', lsKey: 'p2_l5_', lsMode: 'std', icon: '🕌', kind: 'lesson', label: 'Lesson 5', title: 'My City', fa: 'درس ۵: شهر من', desc: 'Iranian cities explorer, Is/Are there, th/ph/qu/wh & 3-level quiz.' },
-    { g: 2, url: './prospect2/lesson6/', code: MONO_TREE + 'prospect2/lesson6', lsKey: 'p2_l6_', lsMode: 'std', icon: '⛰️', kind: 'lesson', label: 'Lesson 6', title: 'My Village', fa: 'درس ۶: روستای من', desc: 'Mountain village, weather & seasons lab & 3-level quiz.' },
-    { g: 2, url: './prospect2/lesson7/', code: MONO_TREE + 'prospect2/lesson7', lsKey: 'p2_l7_', lsMode: 'std', icon: '🎨', kind: 'lesson', label: 'Lesson 7', title: 'My Hobbies', fa: 'درس ۷: سرگرمی‌های من', desc: 'Free time, love/enjoy + -ing lab, any & 3-level quiz.' },
-    { g: 2, url: './prospect2/vocab-arcade/', code: MONO_TREE + 'prospect2/vocab-arcade', lsKey: 'p2_va_', lsMode: 'arcade', icon: '🎮', kind: 'game', label: 'Arcade', title: 'Vocab Match & Memory (L1–7)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-    { g: 2, url: './prospect2/quiz-challenge/', code: MONO_TREE + 'prospect2/quiz-challenge', lsKey: 'p2_qc_', lsMode: 'arcade', icon: '⚡', kind: 'game', label: 'Arcade', title: 'Speed Quiz & Blitz (L1–7)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
-    { g: 2, url: './prospect2/grammar-l1-3/', code: MONO_TREE + 'prospect2/grammar-l1-3', icon: '📗', kind: 'review', label: 'Grammar v2', title: 'Grammar Review (L1–3) v2', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه جدید)', desc: 'Updated guide, interactive lab, practice drills & games.' },
-    { g: 2, url: 'https://aminfallah801-a11y.github.io/prospect2-grammar/', code: GH + 'prospect2-grammar', icon: '📓', kind: 'review', label: 'Grammar v1', title: 'Grammar Review (L1–3) v1', fa: 'مرور گرامر درس ۱ تا ۳ (نسخه اول)', desc: 'Original grammar guide, practice exercises & mini-games.' },
-
-    // Prospect 3 (Grade 9 — L1–L6 COMPLETE + Games & Reviews)
-    { g: 3, url: './prospect3/lesson1/', code: MONO_TREE + 'prospect3/lesson1', lsKey: 'p3_l1_', lsMode: 'std', icon: '🧠', kind: 'lesson', label: 'Lesson 1', title: 'Personality', fa: 'درس ۱: شخصیت', desc: 'Personality traits, always lab, falling intonation ↘ & 3-level quiz.' },
-    { g: 3, url: './prospect3/lesson2/', code: MONO_TREE + 'prospect3/lesson2', lsKey: 'p3_l2_', lsMode: 'std', icon: '✈️', kind: 'lesson', label: 'Lesson 2', title: 'Travel', fa: 'درس ۲: سفر', desc: 'Hotel & airport vocab, Present Continuous lab, rising tone ↗ & quiz.' },
-    { g: 3, url: './prospect3/lesson3/', code: MONO_TREE + 'prospect3/lesson3', icon: '🎉', kind: 'lesson', label: 'Lesson 3', title: 'Festivals & Ceremonies', fa: 'درس ۳: جشنواره‌ها و مراسم', desc: 'Cultural vocab, grammar, dialogue, festivals & games.' },
-    { g: 3, url: './prospect3/lesson4/', code: MONO_TREE + 'prospect3/lesson4', icon: '🛠️', kind: 'lesson', label: 'Lesson 4', title: 'Services', fa: 'درس ۴: خدمات', desc: 'Services dictionary, conversation, grammar melody & quiz.' },
-    { g: 3, url: './prospect3/lesson5/', code: MONO_TREE + 'prospect3/lesson5', lsKey: 'p3_l5_', lsMode: 'std', icon: '📺', kind: 'lesson', label: 'Lesson 5', title: 'Media', fa: 'درس ۵: رسانه‌ها', desc: 'Simple Past lab, surprise intonation ↗, -ed endings & 3-level quiz.' },
-    { g: 3, url: './prospect3/lesson6/', code: MONO_TREE + 'prospect3/lesson6', lsKey: 'p3_l6_', lsMode: 'std', icon: '🩹', kind: 'lesson', label: 'Lesson 6', title: 'Health and Injuries', fa: 'درس ۶: سلامت و جراحات', desc: 'Irregular past verbs, Wh- questions, First Aid & 3-level quiz.' },
-    { g: 3, url: './prospect3/vocab-arcade/', code: MONO_TREE + 'prospect3/vocab-arcade', lsKey: 'p3_va_', lsMode: 'arcade', icon: '🎮', kind: 'game', label: 'Arcade', title: 'Vocab Match & Memory (L1–6)', fa: 'بازی واژگان و حافظه (همه درس‌ها)', desc: 'Speed Match, Memory Flip Cards & Listen & Catch arcade.' },
-    { g: 3, url: './prospect3/quiz-challenge/', code: MONO_TREE + 'prospect3/quiz-challenge', lsKey: 'p3_qc_', lsMode: 'arcade', icon: '⚡', kind: 'game', label: 'Arcade', title: 'Speed Quiz & Blitz (L1–6)', fa: 'مسابقه سرعتی و گرامر (همه درس‌ها)', desc: '60s Blitz Quiz, Sentence Sprint & Error Detective game.' },
-    { g: 3, url: './prospect3/grammar-l1-3/', code: MONO_TREE + 'prospect3/grammar-l1-3', icon: '📙', kind: 'review', label: 'Grammar', title: 'Grammar Review (L1–3)', fa: 'مرور گرامر درس ۱ تا ۳', desc: 'Complete Grade 9 L1–3 guide, lab, practice & games.' }
+  // Unified flat list from hub-data.js (0 external links!)
+  const ALL_APPS = [
+    ...D.lessons.map(l => ({ ...l, kind: 'lesson', badge: `Lesson ${l.n}` })),
+    ...D.arcades.map(a => ({ ...a, kind: 'game' })),
+    ...D.reviews.map(r => ({ ...r }))
   ];
+  let activeGrade = 'all';
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
-  function readNum(k) {
-    try { const v = parseInt(localStorage.getItem(k) || '0', 10); return Number.isFinite(v) && v > 0 ? v : 0; } catch (e) { return 0; }
-  }
-  function readArrLen(k) {
-    try { const raw = localStorage.getItem(k); if (!raw) return 0; const a = JSON.parse(raw); return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; }
-  }
-  function getAppProgress(a) {
-    if (!a.lsKey) return null;
-    if (a.lsMode === 'std') {
-      const stars = readNum(a.lsKey + 'stars');
-      const learned = readArrLen(a.lsKey + 'learned');
-      let best = 0;
-      try { const bp = JSON.parse(localStorage.getItem(a.lsKey + 'best_prac') || '{}'); best = Math.max(bp.easy || 0, bp.normal || 0, bp.hard || 0); } catch (e) {}
-      return { stars, learned, best, started: stars > 0 || learned > 0 || best > 0 };
-    }
-    if (a.lsMode === 'legacy') {
-      const stars = readNum(a.lsKey + 'score');
-      const learned = readArrLen(a.lsKey + 'learned');
-      return { stars, learned, best: 0, started: stars > 0 || learned > 0 };
-    }
-    if (a.lsMode === 'arcade') {
-      const stars = readNum(a.lsKey + 'stars');
-      const bestB = readNum(a.lsKey + 'bestB');
-      return { stars, learned: 0, bestB, started: stars > 0 || bestB > 0 };
-    }
-    return null;
+  function applyLang() {
+    const fa = H.getLang() === 'fa';
+    document.getElementById('t-brand').textContent = fa ? 'مرکز زبان انگلیسی پراسپکت' : 'Prospect English Hub';
+    document.getElementById('t-sub').textContent = fa ? 'پایه‌های هفتم تا نهم • محمد امین فلاح' : 'Grades 7–9 • Mohammad Amin Fallah';
+    document.getElementById('t-nav-exam').textContent = fa ? 'آزمون' : 'Exam';
+    document.getElementById('t-kicker').textContent = fa ? '✨ همه ۲۱ درس • صدای عصبی چندگوینده' : '✨ All 21 Lessons • Multi-Voice Neural Audio';
+    document.getElementById('t-hero-h1').innerHTML = fa ? 'کتابخانه تعاملی <span style="color:var(--accent);">پراسپکت ۱، ۲ و ۳</span>' : 'Prospect 1, 2 &amp; 3 <span style="color:var(--accent);">Interactive Library</span>';
+    document.getElementById('t-hero-p').textContent = fa ? 'مجموعه کامل اپلیکیشن‌های دوزبانه و آفلاین کتاب‌های زبان انگلیسی هفتم، هشتم و نهم با مکالمات چندگوینده، استودیوی دیکته، مرور اشتباهات، نشان‌های پیشرفت و آزمون‌ساز ۲۰ نمره.' : "Bilingual (English / Persian) offline-ready web apps for Iran's junior high school English textbooks — featuring multi-voice conversations, dictation studio, mistakes deck, progress badges, and printable 20-point exams.";
+    document.getElementById('t-st-apps').textContent = fa ? 'وب‌اپ' : 'Web Apps';
+    document.getElementById('t-st-lessons').textContent = fa ? 'درس‌ها' : 'Lessons';
+    document.getElementById('t-st-clips').textContent = fa ? 'فایل صوتی' : 'MP3 Clips';
+    document.getElementById('t-cont-k').textContent = fa ? 'ادامه از آخرین درس' : 'Continue Where You Left Off';
+    document.getElementById('t-prog-h').textContent = fa ? '📊 کارنامه و پیشرفت من' : '📊 My Progress Dashboard';
+    document.getElementById('t-prog-sub').textContent = fa ? 'ذخیره‌سازی خودکار روی همین دستگاه برای همه ۲۱ درس، بازی‌ها و دیکته.' : 'Saved automatically on this device across all 21 lessons, arcades & dictation.';
+    document.getElementById('t-share').textContent = fa ? 'کارنامه تصویری' : 'Report Card';
+    document.getElementById('t-exp').textContent = fa ? 'پشتیبان' : 'Backup';
+    document.getElementById('t-imp').textContent = fa ? 'بازیابی' : 'Restore';
+    document.getElementById('t-rst').textContent = fa ? 'ریست' : 'Reset';
+    document.getElementById('t-ring-lbl').textContent = fa ? 'شروع شده' : 'Complete';
+    document.getElementById('t-pm-stars').textContent = fa ? 'مجموع ستاره‌ها' : 'Total Stars';
+    document.getElementById('t-pm-lessons').textContent = fa ? 'درس‌های شروع‌شده' : 'Lessons Started';
+    document.getElementById('t-pm-words').textContent = fa ? 'واژه‌های یادگرفته' : 'Words Learned';
+    document.getElementById('t-pm-streak').textContent = fa ? 'توالی روزانه' : 'Daily Streak';
+    document.getElementById('t-qt-dict').textContent = fa ? 'استودیوی دیکته و شنیداری' : 'Listening Dictation Studio';
+    document.getElementById('t-qt-dict-d').textContent = fa ? 'پخش صوت چندگوینده، ساختن یا تایپ جمله.' : 'Hear multi-voice MP3s, build or type sentences.';
+    document.getElementById('t-qt-mis').textContent = fa ? 'مرور اشتباهات من' : 'Review My Mistakes';
+    document.getElementById('t-qt-mis-d').textContent = fa ? 'تکرار هوشمند کلمات اشتباه‌شده.' : 'Spaced practice deck for missed words.';
+    document.getElementById('t-qt-ex').textContent = fa ? 'آزمون‌ساز ۲۰ نمره' : '20-Point Exam Builder';
+    document.getElementById('t-qt-ex-d').textContent = fa ? 'انتخاب درس، ۶ نوع سوال و چاپ A4.' : 'Lesson picker, 6 section types & A4 print.';
+    document.getElementById('fp-all').textContent = fa ? 'همه پایه‌ها' : 'All Grades';
+    document.getElementById('search-box').placeholder = fa ? 'جستجوی درس یا موضوع...' : 'Search lesson, topic, or فارسی...';
   }
 
   function renderDashboard() {
-    let totalStars = 0, arcadeStars = 0, startedLessons = 0, wordsLearned = 0;
-    const perG = { 1: 0, 2: 0, 3: 0 };
-    for (const a of APPS) {
-      const p = getAppProgress(a);
-      if (!p) continue;
-      totalStars += p.stars;
-      if (a.lsMode === 'arcade') arcadeStars += p.stars;
-      if (a.kind === 'lesson') {
-        wordsLearned += p.learned;
-        if (p.started) { startedLessons++; perG[a.g]++; }
-      }
+    const p = H.getAllProgress();
+    const pct = Math.round((p.started / p.totalLessons) * 100);
+    H.renderRing(document.getElementById('ring-fg'), pct);
+    document.getElementById('ring-pct').textContent = pct + '%';
+    document.getElementById('pm-stars').textContent = '⭐ ' + p.stars;
+    document.getElementById('pm-lessons').textContent = `${p.started} / ${p.totalLessons}`;
+    document.getElementById('pm-words').textContent = String(p.words);
+    document.getElementById('pm-streak').innerHTML = `<span class="streak-flame">🔥</span> ${p.streak.count}d`;
+    document.getElementById('mis-cnt').textContent = String(p.mistakesCount);
+    for (const g of [1, 2, 3]) {
+      const gp = p.perG[g];
+      document.getElementById(`pg-txt-${g}`).textContent = `${gp.started}/${gp.total} • ⭐ ${gp.stars}`;
+      document.getElementById(`pg-fill-${g}`).style.width = Math.round((gp.started / gp.total) * 100) + '%';
     }
-    document.getElementById('pm-stars').textContent = '⭐ ' + totalStars;
-    document.getElementById('pm-lessons').textContent = startedLessons + ' / 21';
-    document.getElementById('pm-words').textContent = String(wordsLearned);
-    document.getElementById('pm-arcade').textContent = '🎮 ' + arcadeStars;
-    for (const gr of GRADES) {
-      const cnt = perG[gr.id];
-      document.getElementById('pg-txt-' + gr.id).textContent = `${cnt}/${gr.lessons} lessons`;
-      document.getElementById('pg-fill-' + gr.id).style.width = Math.round((cnt / gr.lessons) * 100) + '%';
+    const fa = H.getLang() === 'fa';
+    document.getElementById('badges-strip').innerHTML = p.badges.map(b =>
+      `<span class="ach-badge ${b.ok ? 'unlocked' : ''}" title="${b.ok ? 'Unlocked!' : 'Locked'}">${b.icon} ${fa ? b.fa : b.en}</span>`
+    ).join('');
+
+    const last = H.getLastApp();
+    const cc = document.getElementById('cont-card');
+    if (last && last.url) {
+      cc.classList.add('show');
+      document.getElementById('cont-title').textContent = `P${last.grade} • ${last.title}`;
+      document.getElementById('cont-link').href = last.url;
+      document.getElementById('cont-link').textContent = fa ? 'ادامه ←' : 'Resume →';
+    } else {
+      cc.classList.remove('show');
     }
   }
-
-  let activeGrade = 'all';
-  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
   function render() {
     renderDashboard();
     const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
-    const visible = APPS.filter(a => {
+    const visible = ALL_APPS.filter(a => {
       if (activeGrade !== 'all' && String(a.g) !== activeGrade) return false;
       if (!q) return true;
-      return (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.label + ' ' + a.url + ' ' + a.kind).toLowerCase().includes(q);
+      return (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.badge + ' ' + a.url + ' ' + a.kind).toLowerCase().includes(q);
     });
-    document.getElementById('st-total').textContent = APPS.length;
+    document.getElementById('st-total').textContent = String(ALL_APPS.length);
 
     const groups = GRADES.filter(gr => activeGrade === 'all' || String(gr.id) === activeGrade).map(gr => {
       const items = visible.filter(a => a.g === gr.id);
@@ -425,26 +310,33 @@ button { cursor: pointer; border: none; background: none; }
           <div class="grade-head" style="--gc:${gr.color};--gc-soft:${gr.soft};">
             <h2 class="grade-title"><span class="grade-dot" style="background:${gr.color};"></span>${gr.title} <span class="rtl" style="font-size:14px;color:var(--text-muted);font-weight:700;">(${gr.fa})</span></h2>
             <div style="display:flex;align-items:center;gap:10px;">
-              <span class="grade-meta">${items.length} app${items.length > 1 ? 's' : ''}</span>
+              <span class="grade-meta">${items.length} apps</span>
               <a class="grade-page-link" href="./prospect${gr.id}/">Grade Page →</a>
             </div>
           </div>
           <div class="cards-grid">
             ${items.map(a => {
               const kindCls = a.kind === 'review' ? 'badge-review' : a.kind === 'game' ? 'badge-game' : 'badge-lesson';
-              const p = getAppProgress(a);
-              const pills = [];
-              if (p && p.stars > 0) pills.push(`<span class="badge badge-prog">⭐ ${p.stars}</span>`);
-              if (p && p.learned > 0) pills.push(`<span class="badge badge-prog">✓ ${p.learned}${a.lsMode === 'std' ? '/22' : ''}</span>`);
-              if (p && p.bestB > 0) pills.push(`<span class="badge badge-prog">⚡ ${p.bestB}</span>`);
+              let pills = [];
+              if (a.kind === 'lesson') {
+                const p = H.getLessonProg(a);
+                if (p.stars > 0) pills.push(`<span class="badge badge-prog">⭐ ${p.stars}</span>`);
+                if (p.learned > 0) pills.push(`<span class="badge badge-prog">✓ ${p.learned}${a.lsMode === 'std' ? '/22' : ''}</span>`);
+                if (p.best > 0) pills.push(`<span class="badge badge-prog">Best ${p.best}%</span>`);
+              } else if (a.badge === 'Arcade') {
+                const p = H.getArcadeProg(a);
+                if (p.stars > 0) pills.push(`<span class="badge badge-prog">⭐ ${p.stars}</span>`);
+                if (p.bestB > 0) pills.push(`<span class="badge badge-prog">⚡ ${p.bestB}</span>`);
+              } else {
+                const p = H.getReviewProg(a);
+                if (p.stars > 0) pills.push(`<span class="badge badge-prog">⭐ ${p.stars}</span>`);
+              }
               return `
                 <article class="app-card" style="--card-accent:${gr.color};--card-soft:${gr.soft};">
                   <div>
                     <div class="card-top">
                       <div class="card-icon">${a.icon}</div>
-                      <div class="badges">
-                        <span class="badge ${kindCls}">${esc(a.label)}</span>
-                      </div>
+                      <div class="badges"><span class="badge ${kindCls}">${esc(a.badge)}</span></div>
                     </div>
                     <div style="margin-top:12px;">
                       <h3 class="card-title">${esc(a.title)}</h3>
@@ -454,18 +346,23 @@ button { cursor: pointer; border: none; background: none; }
                     </div>
                   </div>
                   <div class="card-actions">
-                    <a class="open-btn" href="${a.url}">Open App →</a>
-                    <a class="repo-link" href="${a.code}" target="_blank" rel="noopener">Code</a>
+                    <a class="open-btn" href="${a.url}">${H.t('Open App →', 'ورود ←')}</a>
+                    <div class="card-right-btns">
+                      <button type="button" class="qr-chip" data-qr-url="${esc(a.url)}" data-qr-title="P${a.g} • ${esc(a.title)}" data-qr-fa="${esc(a.fa)}" title="Printable QR Code">📱 QR</button>
+                    </div>
                   </div>
                 </article>`;
             }).join('')}
           </div>
         </section>`;
     }).filter(Boolean);
-
-    document.getElementById('catalog').innerHTML = groups.length ? groups.join('') : `<div class="empty">No matching lessons found. Try another keyword or grade filter.</div>`;
+    document.getElementById('catalog').innerHTML = groups.length ? groups.join('') : `<div class="empty">${H.t('No matching lessons found.', 'درسی یافت نشد.')}</div>`;
   }
 
+  document.getElementById('catalog').addEventListener('click', e => {
+    const qbtn = e.target.closest('[data-qr-url]');
+    if (qbtn) H.openQrModal(qbtn.getAttribute('data-qr-url'), qbtn.getAttribute('data-qr-title'), qbtn.getAttribute('data-qr-fa'));
+  });
   document.getElementById('grade-pills').addEventListener('click', e => {
     const btn = e.target.closest('.fpill'); if (!btn) return;
     activeGrade = btn.getAttribute('data-g');
@@ -473,54 +370,45 @@ button { cursor: pointer; border: none; background: none; }
     render();
   });
   document.getElementById('search-box').addEventListener('input', render);
+  document.getElementById('hub-qr-btn').addEventListener('click', () => H.openQrModal('./', 'Prospect English Hub', 'مرکز زبان انگلیسی پراسپکت (هفتم تا نهم)'));
+  document.getElementById('btn-share').addEventListener('click', () => H.openShareModal(null));
+  document.getElementById('btn-export').addEventListener('click', () => H.exportProgress());
+  document.getElementById('btn-import').addEventListener('click', () => document.getElementById('imp-file').click());
+  document.getElementById('imp-file').addEventListener('change', e => { H.importProgress(e.target.files[0], () => render()); e.target.value = ''; });
   document.getElementById('reset-prog-btn').addEventListener('click', () => {
-    if (!confirm('Clear saved stars and progress on this device?')) return;
+    if (!confirm(H.t('Clear saved stars, streak, and mistakes on this device?', 'تمام پیشرفت، توالی و اشتباهات روی این دستگاه پاک شود؟'))) return;
     try {
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const k = localStorage.key(i);
-        if (k && /^p[123]_(l\d|va|qc)_/.test(k)) localStorage.removeItem(k);
+        if (k && /^(p[123]_|prospect_(streak|last_app|mistakes))/.test(k)) localStorage.removeItem(k);
       }
     } catch (e) {}
     render();
   });
+  document.getElementById('spd-btn').addEventListener('click', () => A && A.cycleSpeed());
+  document.getElementById('lang-btn').addEventListener('click', () => { H.toggleLang(); applyLang(); render(); });
+  document.getElementById('theme-btn').addEventListener('click', () => H.toggleTheme());
 
-  // Check audio manifest count badge silently
   fetch('./audio/manifest.json').then(r => r.ok ? r.json() : null).then(d => {
     if (d && typeof d === 'object') {
       const n = Object.keys(d).length;
-      if (n > 0) document.getElementById('audio-status').textContent = n + ' clips';
+      if (n > 0) document.getElementById('st-clips').textContent = n.toLocaleString();
     }
   }).catch(() => {});
 
-  // PWA Service Worker + Install prompt
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   let deferredPrompt = null;
   const installBtn = document.getElementById('install-btn');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtn.style.display = 'inline-flex';
-  });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBtn.style.display = 'inline-flex'; });
   installBtn.addEventListener('click', async () => {
     if (!deferredPrompt) return;
     deferredPrompt.prompt();
     try { await deferredPrompt.userChoice; } catch (e) {}
-    deferredPrompt = null;
-    installBtn.style.display = 'none';
+    deferredPrompt = null; installBtn.style.display = 'none';
   });
 
-  const savedTheme = (() => { try { return localStorage.getItem('prospect_hub_theme') || 'light'; } catch (e) { return 'light'; } })();
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  document.getElementById('theme-btn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-  document.getElementById('theme-btn').addEventListener('click', () => {
-    const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', n);
-    document.getElementById('theme-btn').textContent = n === 'dark' ? '☀️' : '🌙';
-    try { localStorage.setItem('prospect_hub_theme', n); } catch (e) {}
-  });
-
+  H.setTheme(H.getTheme()); H.setLang(H.getLang()); applyLang();
+  if (A) document.getElementById('spd-btn').textContent = '🔊 ' + A.fmtSpeed(A.getSpeed());
   window.addEventListener('focus', renderDashboard);
   render();
 })();

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0D9488">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Listening Dictation Studio | Prospect English Hub</title>
+<link rel="stylesheet" href="../assets/hub.css">
+<style>
+  .dict-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:16px; margin-bottom:18px; box-shadow:var(--shadow-sm); }
+  .dict-controls label { display:block; font-size:11.5px; font-weight:800; color:var(--text-muted); margin-bottom:4px; }
+  .dict-controls select { width:100%; min-height:40px; padding:6px 10px; border-radius:11px; border:1px solid var(--border); background:var(--bg); font-weight:700; font-size:13.5px; }
+  .stage { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:26px 22px; box-shadow:var(--shadow-md); text-align:center; }
+  .play-big { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--indigo)); color:#fff; font-size:16px; font-weight:800; box-shadow:0 10px 24px -8px rgba(13,148,136,.5); transition:transform .16s var(--ease); }
+  .play-big:hover { transform:scale(1.04); }
+  .play-big.speaking { animation:pulseSpeak .9s ease-in-out infinite; }
+  @keyframes pulseSpeak { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+  .speed-row { display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .answer-tray { min-height:58px; margin:20px auto 12px; max-width:680px; padding:10px 14px; border-radius:16px; border:2px dashed var(--border); background:var(--bg); display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; }
+  .word-bank { max-width:680px; margin:0 auto 18px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .w-tile { padding:9px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); font-weight:700; font-size:14.5px; transition:all .15s var(--ease); }
+  .w-tile:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .w-tile.in-tray { background:var(--accent-tint); border-color:var(--accent); color:var(--accent); }
+  .w-tile.used { opacity:.35; pointer-events:none; }
+  .type-inp { width:100%; max-width:560px; min-height:48px; padding:10px 16px; border-radius:14px; border:2px solid var(--border); background:var(--bg); font-size:16px; font-weight:700; text-align:center; outline:none; margin:16px auto 12px; display:block; }
+  .type-inp:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-tint); }
+  .feedback { max-width:620px; margin:14px auto 0; padding:12px 16px; border-radius:14px; font-weight:700; font-size:14px; display:none; }
+  .feedback.ok { display:block; background:var(--p2-soft); color:var(--p2); border:1px solid rgba(5,150,105,.25); }
+  .feedback.bad { display:block; background:var(--rose-soft); color:var(--rose); border:1px solid rgba(225,29,72,.25); }
+  .hint-box { font-size:14px; color:var(--text-muted); margin-top:10px; font-weight:700; min-height:24px; }
+  .score-strip { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand">
+    <div class="brand-mark">🎧</div>
+    <div>
+      <div class="brand-title" id="hdr-title">Listening Dictation Studio</div>
+      <div class="brand-sub" id="hdr-sub">Multi-Voice Neural MP3 Practice</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="pill-btn spd" data-prospect-speed-btn id="spd-btn">🔊 1×</button>
+    <button type="button" class="pill-btn" data-lang-btn id="lang-btn">فا</button>
+    <a class="pill-btn" href="../mistakes/">🔁 <span class="lbl">Mistakes</span></a>
+    <a class="pill-btn" href="../">🏠 <span class="lbl">Hub</span></a>
+    <button type="button" class="pill-btn icon-only" data-theme-btn id="theme-btn">🌙</button>
+  </div>
+</div></header>
+
+<main class="container">
+  <div class="dict-controls">
+    <div>
+      <label id="lbl-grade">Grade</label>
+      <select id="sel-grade">
+        <option value="all">All Grades (7–9)</option>
+        <option value="1">Prospect 1 (Grade 7)</option>
+        <option value="2">Prospect 2 (Grade 8)</option>
+        <option value="3">Prospect 3 (Grade 9)</option>
+      </select>
+    </div>
+    <div>
+      <label id="lbl-type">Clip Type</label>
+      <select id="sel-type">
+        <option value="conv">Conversations (Multi-Voice)</option>
+        <option value="ex">Example Sentences</option>
+        <option value="word">Vocabulary Words</option>
+      </select>
+    </div>
+    <div>
+      <label id="lbl-mode">Answer Mode</label>
+      <select id="sel-mode">
+        <option value="tap">Tap Word Bank</option>
+        <option value="type">Type What You Hear</option>
+      </select>
+    </div>
+    <div style="display:flex;align-items:end;">
+      <button type="button" class="pill-btn primary" style="width:100%;min-height:40px;border-radius:11px;" id="start-btn">▶ New Round</button>
+    </div>
+  </div>
+
+  <div class="score-strip">
+    <span class="hchip" id="sc-stars">⭐ 0</span>
+    <span class="hchip" id="sc-streak">🔥 0 streak</span>
+    <span class="hchip" id="sc-done">0 / 10</span>
+  </div>
+
+  <section class="stage">
+    <div id="speaker-tag" class="hchip" style="margin-bottom:12px;display:none;"></div>
+    <div>
+      <button type="button" class="play-big" id="play-btn">🔊 Listen</button>
+    </div>
+    <div class="speed-row">
+      <button type="button" class="mini-btn" id="slow-btn">🐢 Slow (0.75×)</button>
+      <button type="button" class="mini-btn" id="hint-btn">💡 Persian Hint</button>
+      <button type="button" class="mini-btn" id="clear-btn">↺ Clear</button>
+    </div>
+    <div class="hint-box rtl" id="hint-box"></div>
+
+    <div id="tap-area">
+      <div class="answer-tray" id="tray"></div>
+      <div class="word-bank" id="bank"></div>
+    </div>
+    <div id="type-area" style="display:none;">
+      <input type="text" class="type-inp" id="type-inp" autocomplete="off" spellcheck="false" placeholder="Type what you hear...">
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
+      <button type="button" class="pill-btn primary" style="min-height:44px;padding:0 24px;font-size:14px;" id="check-btn">✓ Check Answer</button>
+      <button type="button" class="pill-btn" style="min-height:44px;padding:0 22px;font-size:14px;display:none;" id="next-btn">Next →</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <strong>Listening Dictation Studio</strong> • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan • <a href="../">← Hub</a>
+</footer>
+
+<script src="../assets/hub-data.js"></script>
+<script src="../assets/audio-player.js"></script>
+<script src="../assets/hub-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  const H = window.ProspectHub, A = window.StudioAudio, D = window.PROSPECT_DATA;
+  const norm = s => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  let pool = [], idx = 0, stars = 0, streak = 0, selected = [], tokens = [], checked = false;
+
+  function applyTexts() {
+    const fa = H.getLang() === 'fa';
+    document.getElementById('hdr-title').textContent = fa ? 'استودیوی دیکته و شنیداری' : 'Listening Dictation Studio';
+    document.getElementById('hdr-sub').textContent = fa ? 'تمرین با صداهای عصبی چندگوینده' : 'Multi-Voice Neural MP3 Practice';
+    document.getElementById('lbl-grade').textContent = fa ? 'پایه' : 'Grade';
+    document.getElementById('lbl-type').textContent = fa ? 'نوع صوت' : 'Clip Type';
+    document.getElementById('lbl-mode').textContent = fa ? 'روش پاسخ' : 'Answer Mode';
+    document.getElementById('start-btn').textContent = fa ? '▶ دور جدید' : '▶ New Round';
+    document.getElementById('play-btn').textContent = fa ? '🔊 پخش صوت' : '🔊 Listen';
+    document.getElementById('slow-btn').textContent = fa ? '🐢 آهسته (0.75×)' : '🐢 Slow (0.75×)';
+    document.getElementById('hint-btn').textContent = fa ? '💡 راهنمای فارسی' : '💡 Persian Hint';
+    document.getElementById('clear-btn').textContent = fa ? '↺ پاک کردن' : '↺ Clear';
+    document.getElementById('check-btn').textContent = fa ? '✓ بررسی پاسخ' : '✓ Check Answer';
+    document.getElementById('next-btn').textContent = fa ? 'بعدی →' : 'Next →';
+    document.getElementById('type-inp').placeholder = fa ? 'جمله انگلیسی را تایپ کنید...' : 'Type what you hear...';
+  }
+
+  function buildPool() {
+    const gSel = document.getElementById('sel-grade').value;
+    const type = document.getElementById('sel-type').value;
+    const items = [];
+    for (const [id, bank] of Object.entries(D.banks || {})) {
+      if (gSel !== 'all' && String(bank.g) !== gSel) continue;
+      if (type === 'conv') {
+        for (const c of (bank.conv || [])) if (c.en && c.en.split(/\s+/).length >= 2 && c.en.split(/\s+/).length <= 14) items.push({ en: c.en, fa: c.fa, g: bank.g, src: `P${bank.g} L${bank.n}`, speaker: c.s || '' });
+      } else if (type === 'ex') {
+        for (const v of (bank.vocab || [])) if (v.ex && v.ex.split(/\s+/).length >= 2 && v.ex.split(/\s+/).length <= 14) items.push({ en: v.ex, fa: v.exFa || v.fa, g: bank.g, src: `P${bank.g} L${bank.n}`, speaker: '' });
+      } else {
+        for (const v of (bank.vocab || [])) if (v.w && !v.w.includes('/')) items.push({ en: v.w, fa: v.fa, g: bank.g, src: `P${bank.g} L${bank.n}`, speaker: '' });
+      }
+    }
+    return shuffle(items).slice(0, 10);
+  }
+
+  function updateHud() {
+    document.getElementById('sc-stars').textContent = `⭐ ${stars}`;
+    document.getElementById('sc-streak').textContent = `🔥 ${streak}`;
+    document.getElementById('sc-done').textContent = `${Math.min(idx + 1, pool.length)} / ${pool.length}`;
+  }
+
+  function renderTap() {
+    const tray = document.getElementById('tray');
+    const bank = document.getElementById('bank');
+    tray.innerHTML = selected.length
+      ? selected.map((ti, pos) => `<button type="button" class="w-tile in-tray" data-pos="${pos}">${tokens[ti]}</button>`).join('')
+      : `<span style="font-size:13px;color:var(--text-soft);font-weight:600;">${H.t('Tap words below in order', 'کلمات زیر را به ترتیب انتخاب کنید')}</span>`;
+    bank.innerHTML = tokens.map((w, ti) => `<button type="button" class="w-tile ${selected.includes(ti) ? 'used' : ''}" data-ti="${ti}">${w}</button>`).join('');
+  }
+
+  function showItem() {
+    if (idx >= pool.length) {
+      document.getElementById('feedback').className = 'feedback ok';
+      document.getElementById('feedback').innerHTML = H.t(`🏆 Round Complete! You earned ⭐ ${stars} stars!`, `🏆 دور کامل شد! ⭐ ${stars} ستاره گرفتید!`);
+      document.getElementById('next-btn').style.display = 'none';
+      document.getElementById('check-btn').style.display = 'none';
+      return;
+    }
+    checked = false;
+    const it = pool[idx];
+    const mode = document.getElementById('sel-mode').value;
+    document.getElementById('hint-box').textContent = '';
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('next-btn').style.display = 'none';
+    document.getElementById('check-btn').style.display = 'inline-flex';
+    const spTag = document.getElementById('speaker-tag');
+    if (it.speaker) { spTag.style.display = 'inline-flex'; spTag.textContent = `🗣️ ${it.speaker} • ${it.src}`; }
+    else { spTag.style.display = 'inline-flex'; spTag.textContent = `📚 ${it.src}`; }
+
+    if (mode === 'tap') {
+      document.getElementById('tap-area').style.display = 'block';
+      document.getElementById('type-area').style.display = 'none';
+      const words = it.en.replace(/[.,!?"]/g, '').split(/\s+/).filter(Boolean);
+      if (words.length === 1) {
+        // Letter scramble for single-word dictation!
+        tokens = shuffle(words[0].split(''));
+      } else {
+        tokens = shuffle(words);
+      }
+      selected = [];
+      renderTap();
+    } else {
+      document.getElementById('tap-area').style.display = 'none';
+      document.getElementById('type-area').style.display = 'block';
+      document.getElementById('type-inp').value = '';
+      document.getElementById('type-inp').focus();
+    }
+    updateHud();
+    if (A) A.play(it.en, { btn: document.getElementById('play-btn') });
+  }
+
+  function check() {
+    if (checked || idx >= pool.length) return;
+    checked = true;
+    const it = pool[idx];
+    const mode = document.getElementById('sel-mode').value;
+    let user = '';
+    if (mode === 'tap') {
+      const isSingle = it.en.replace(/[.,!?"]/g, '').trim().split(/\s+/).length === 1;
+      user = selected.map(ti => tokens[ti]).join(isSingle ? '' : ' ');
+    } else {
+      user = document.getElementById('type-inp').value;
+    }
+    const ok = norm(user) === norm(it.en);
+    const fb = document.getElementById('feedback');
+    if (ok) {
+      stars += 3; streak++;
+      const k = `p${it.g}_dict_stars`;
+      try { localStorage.setItem(k, String((parseInt(localStorage.getItem(k) || '0', 10) || 0) + 3)); } catch (e) {}
+      if (window.StudioProgress) window.StudioProgress.touchStreak();
+      fb.className = 'feedback ok';
+      fb.textContent = H.t(`✅ Perfect! "${it.en}" (+3 ⭐)`, `✅ عالی! "${it.en}" (+۳ ⭐)`);
+      if (A) A.play('Correct!');
+    } else {
+      streak = 0;
+      H.addMistake({ en: it.en, fa: it.fa, g: it.g, src: `${it.src} Dictation` });
+      fb.className = 'feedback bad';
+      fb.innerHTML = H.t(`❌ Correct answer: <strong>${it.en}</strong> (Added to Review My Mistakes)`, `❌ پاسخ درست: <strong>${it.en}</strong> (به مرور اشتباهات اضافه شد)`);
+      if (A) A.play('Try again!');
+    }
+    document.getElementById('check-btn').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'inline-flex';
+    updateHud();
+  }
+
+  function startRound() {
+    stars = 0; idx = 0; pool = buildPool();
+    if (!pool.length) {
+      document.getElementById('feedback').className = 'feedback bad';
+      document.getElementById('feedback').textContent = 'No clips found for this filter.';
+      return;
+    }
+    showItem();
+  }
+
+  document.getElementById('bank').addEventListener('click', e => {
+    const b = e.target.closest('[data-ti]'); if (!b || checked) return;
+    selected.push(Number(b.getAttribute('data-ti'))); renderTap();
+  });
+  document.getElementById('tray').addEventListener('click', e => {
+    const b = e.target.closest('[data-pos]'); if (!b || checked) return;
+    selected.splice(Number(b.getAttribute('data-pos')), 1); renderTap();
+  });
+  document.getElementById('play-btn').addEventListener('click', () => { if (pool[idx] && A) A.play(pool[idx].en, { btn: document.getElementById('play-btn') }); });
+  document.getElementById('slow-btn').addEventListener('click', () => { if (pool[idx] && A) A.play(pool[idx].en, { slow: true, btn: document.getElementById('play-btn') }); });
+  document.getElementById('hint-btn').addEventListener('click', () => { if (pool[idx]) document.getElementById('hint-box').textContent = pool[idx].fa || '—'; });
+  document.getElementById('clear-btn').addEventListener('click', () => { if (checked) return; selected = []; document.getElementById('type-inp').value = ''; renderTap(); });
+  document.getElementById('check-btn').addEventListener('click', check);
+  document.getElementById('next-btn').addEventListener('click', () => { idx++; showItem(); });
+  document.getElementById('type-inp').addEventListener('keydown', e => { if (e.key === 'Enter') { if (checked) { idx++; showItem(); } else check(); } });
+  document.getElementById('start-btn').addEventListener('click', startRound);
+  document.getElementById('sel-grade').addEventListener('change', startRound);
+  document.getElementById('sel-type').addEventListener('change', startRound);
+  document.getElementById('sel-mode').addEventListener('change', () => { if (pool[idx]) showItem(); });
+
+  document.getElementById('spd-btn').addEventListener('click', () => A && A.cycleSpeed());
+  document.getElementById('lang-btn').addEventListener('click', () => { H.toggleLang(); applyTexts(); if (pool[idx]) renderTap(); });
+  document.getElementById('theme-btn').addEventListener('click', () => H.toggleTheme());
+
+  H.setTheme(H.getTheme()); H.setLang(H.getLang()); applyTexts();
+  if (A) document.getElementById('spd-btn').textContent = '🔊 ' + A.fmtSpeed(A.getSpeed());
+  startRound();
+})();
+</script>
+</body>
+</html>

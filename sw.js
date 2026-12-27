@@ -1,13 +1,19 @@
-const CACHE = 'prospect-hub-v2';
+const CACHE = 'prospect-hub-v3';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
   './assets/icon.svg',
+  './assets/hub.css',
+  './assets/hub-data.js',
+  './assets/hub-core.js',
+  './assets/qr.js',
   './assets/audio-player.js',
   './prospect1/',
   './prospect2/',
   './prospect3/',
+  './dictation/',
+  './mistakes/',
   './print-exam/'
 ];
 
@@ -43,7 +49,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Network-first with cache fallback for HTML/JS/JSON
+  // Network-first with cache fallback for HTML/CSS/JS/JSON
   e.respondWith(
     fetch(e.request).then(res => {
       if (res && res.ok) {

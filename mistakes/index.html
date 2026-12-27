@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#E11D48">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Review My Mistakes | Prospect English Hub</title>
+<link rel="stylesheet" href="../assets/hub.css">
+<style>
+  .deck-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:13px; margin-top:16px; }
+  .m-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:16px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:10px; }
+  .m-en { font-size:17px; font-weight:800; }
+  .m-fa { font-size:13.5px; color:var(--text-muted); font-weight:600; }
+  .drill-box { background:var(--surface); border:1.5px solid var(--accent); border-radius:24px; padding:26px 20px; text-align:center; box-shadow:var(--shadow-md); margin-bottom:20px; display:none; }
+  .drill-box.open { display:block; }
+  .opts-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:560px; margin:16px auto 0; }
+  @media (max-width:520px){ .opts-grid{grid-template-columns:1fr;} }
+  .opt-btn { padding:12px 14px; border-radius:14px; border:1.5px solid var(--border); background:var(--bg); font-weight:700; font-size:14px; transition:all .15s; }
+  .opt-btn:hover { border-color:var(--accent); background:var(--accent-tint); }
+  .opt-btn.right { background:var(--p2-soft); border-color:var(--p2); color:var(--p2); }
+  .opt-btn.wrong { background:var(--rose-soft); border-color:var(--rose); color:var(--rose); }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand">
+    <div class="brand-mark" style="background:linear-gradient(135deg,var(--rose),var(--amber));">🔁</div>
+    <div>
+      <div class="brand-title" id="hdr-title">Review My Mistakes</div>
+      <div class="brand-sub" id="hdr-sub">Spaced Practice Deck</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="pill-btn spd" data-prospect-speed-btn id="spd-btn">🔊 1×</button>
+    <button type="button" class="pill-btn" data-lang-btn id="lang-btn">فا</button>
+    <a class="pill-btn" href="../dictation/">🎧 <span class="lbl">Dictation</span></a>
+    <a class="pill-btn" href="../">🏠 <span class="lbl">Hub</span></a>
+    <button type="button" class="pill-btn icon-only" data-theme-btn id="theme-btn">🌙</button>
+  </div>
+</div></header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-kicker" id="kicker">Smart Review • 2 Correct = Mastered</div>
+      <h1 id="hero-h1">Your Personal <span style="color:var(--rose);">Mistakes Deck</span></h1>
+      <p id="hero-p">Every word or sentence missed in Dictation or quizzes lands here automatically. Answer it right twice to master it and clear your deck!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <button type="button" class="pill-btn primary" id="drill-btn">⚡ Start Review Quiz</button>
+        <button type="button" class="pill-btn" id="seed-btn">📚 Add Challenge Words</button>
+        <button type="button" class="pill-btn" id="clear-btn">🗑 Clear Deck</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip"><div class="stat-num" id="st-cnt" style="color:var(--rose);">0</div><div class="stat-lbl" id="st-lbl">To Review</div></div>
+    </div>
+  </section>
+
+  <section class="drill-box" id="drill-box">
+    <div class="hchip" id="d-src" style="margin-bottom:10px;"></div>
+    <div style="font-size:22px;font-weight:900;margin-bottom:8px;" id="d-q"></div>
+    <button type="button" class="mini-btn" id="d-play">🔊 Listen</button>
+    <div class="opts-grid" id="d-opts"></div>
+    <div id="d-fb" style="margin-top:12px;font-weight:800;font-size:14px;"></div>
+    <div style="margin-top:12px;">
+      <button type="button" class="pill-btn primary" id="d-next" style="display:none;">Next →</button>
+      <button type="button" class="pill-btn" id="d-close">Close</button>
+    </div>
+  </section>
+
+  <div id="deck"></div>
+</main>
+
+<footer class="footer">
+  <strong>Review My Mistakes</strong> • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan • <a href="../">← Hub</a>
+</footer>
+
+<script src="../assets/hub-data.js"></script>
+<script src="../assets/audio-player.js"></script>
+<script src="../assets/hub-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  const H = window.ProspectHub, A = window.StudioAudio, D = window.PROSPECT_DATA;
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let drillList = [], di = 0, locked = false;
+
+  function applyLang() {
+    const fa = H.getLang() === 'fa';
+    document.getElementById('hdr-title').textContent = fa ? 'مرور اشتباهات من' : 'Review My Mistakes';
+    document.getElementById('hdr-sub').textContent = fa ? 'تکرار هوشمند لغات سخت' : 'Spaced Practice Deck';
+    document.getElementById('kicker').textContent = fa ? 'مرور هوشمند • ۲ پاسخ درست = تسلط کامل' : 'Smart Review • 2 Correct = Mastered';
+    document.getElementById('hero-h1').innerHTML = fa ? 'کارت‌های <span style="color:var(--rose);">مرور اشتباهات</span>' : 'Your Personal <span style="color:var(--rose);">Mistakes Deck</span>';
+    document.getElementById('hero-p').textContent = fa ? 'هر کلمه یا جمله‌ای که در دیکته یا آزمون اشتباه بزنید اینجا ذخیره می‌شود. دو بار درست جواب دهید تا حذف شود!' : 'Every word or sentence missed in Dictation or quizzes lands here automatically. Answer it right twice to master it and clear your deck!';
+    document.getElementById('drill-btn').textContent = fa ? '⚡ شروع تمرین مرور' : '⚡ Start Review Quiz';
+    document.getElementById('seed-btn').textContent = fa ? '📚 افزودن لغات چالشی' : '📚 Add Challenge Words';
+    document.getElementById('clear-btn').textContent = fa ? '🗑 پاک کردن لیست' : '🗑 Clear Deck';
+    document.getElementById('st-lbl').textContent = fa ? 'برای مرور' : 'To Review';
+  }
+
+  function render() {
+    const list = H.getMistakes();
+    document.getElementById('st-cnt').textContent = list.length;
+    const deck = document.getElementById('deck');
+    if (!list.length) {
+      deck.innerHTML = `<div class="empty">${H.t('🎉 Your Mistakes Deck is empty! Practice in Listening Dictation or click "Add Challenge Words" above to drill key vocabulary.', '🎉 لیست اشتباهات شما خالی است! در استودیوی دیکته تمرین کنید یا روی «افزودن لغات چالشی» بزنید.')}</div>`;
+      return;
+    }
+    deck.innerHTML = `<div class="deck-grid">${list.map((m, i) => `
+      <article class="m-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span class="badge">${m.src || 'Practice'}</span>
+          <span class="badge badge-game">✗ ${m.count || 1} • ✓ ${m.rightStreak || 0}/2</span>
+        </div>
+        <div class="m-en">${m.en}</div>
+        <div class="m-fa rtl">${m.fa || ''}</div>
+        <div style="display:flex;gap:6px;margin-top:auto;">
+          <button type="button" class="mini-btn" data-play="${i}">🔊 Listen</button>
+          <button type="button" class="mini-btn" data-del="${i}">✓ Mastered</button>
+        </div>
+      </article>`).join('')}</div>`;
+  }
+
+  function allVocab() {
+    const out = [];
+    for (const b of Object.values(D.banks || {})) for (const v of (b.vocab || [])) if (v.w && v.fa) out.push({ en: v.w, fa: v.fa, g: b.g, src: `P${b.g} L${b.n}` });
+    return out;
+  }
+
+  function showDrill() {
+    if (di >= drillList.length) {
+      document.getElementById('drill-box').classList.remove('open');
+      H.showToast(H.t('🎉 Review round finished!', '🎉 تمرین مرور تمام شد!'));
+      render(); return;
+    }
+    locked = false;
+    const it = drillList[di];
+    const pool = allVocab().filter(x => x.en !== it.en && x.fa && x.fa !== it.fa);
+    const distractors = shuffle(pool).slice(0, 3).map(x => x.fa);
+    const opts = shuffle([it.fa || it.en, ...distractors]);
+    document.getElementById('d-src').textContent = `${it.src || 'Review'} • ${di + 1}/${drillList.length}`;
+    document.getElementById('d-q').textContent = it.en;
+    document.getElementById('d-fb').textContent = '';
+    document.getElementById('d-next').style.display = 'none';
+    document.getElementById('d-opts').innerHTML = opts.map(o => `<button type="button" class="opt-btn rtl" data-ans="${encodeURIComponent(o)}">${o}</button>`).join('');
+    document.getElementById('d-play').onclick = () => A && A.play(it.en);
+    if (A) A.play(it.en);
+  }
+
+  document.getElementById('d-opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt-btn'); if (!b || locked) return;
+    locked = true;
+    const it = drillList[di];
+    const pick = decodeURIComponent(b.getAttribute('data-ans'));
+    const right = it.fa || it.en;
+    if (pick === right) {
+      b.classList.add('right');
+      const mastered = H.markMistakeRight(it.en);
+      document.getElementById('d-fb').textContent = mastered ? H.t('🏆 Mastered & removed from deck!', '🏆 کامل یاد گرفتید و حذف شد!') : H.t('✅ Right! 1 more time to master.', '✅ درست! یک بار دیگر تا تسلط کامل.');
+      if (A) A.play('Great job!');
+    } else {
+      b.classList.add('wrong');
+      H.addMistake(it);
+      document.getElementById('d-fb').textContent = H.t(`❌ Answer: ${right}`, `❌ پاسخ درست: ${right}`);
+      if (A) A.play('Try again!');
+    }
+    document.getElementById('d-next').style.display = 'inline-flex';
+    render();
+  });
+
+  document.getElementById('d-next').addEventListener('click', () => { di++; showDrill(); });
+  document.getElementById('d-close').addEventListener('click', () => document.getElementById('drill-box').classList.remove('open'));
+  document.getElementById('drill-btn').addEventListener('click', () => {
+    const list = H.getMistakes().filter(m => m.fa);
+    if (!list.length) { H.showToast(H.t('Add challenge words first or practice Dictation!', 'ابتدا لغات چالشی را اضافه کنید!')); return; }
+    drillList = shuffle(list).slice(0, 10); di = 0;
+    document.getElementById('drill-box').classList.add('open');
+    showDrill();
+  });
+  document.getElementById('seed-btn').addEventListener('click', () => {
+    shuffle(allVocab()).slice(0, 8).forEach(v => H.addMistake(v));
+    render();
+    H.showToast(H.t('📚 Added 8 challenge words!', '📚 ۸ واژه چالشی اضافه شد!'));
+  });
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    if (!confirm(H.t('Clear all items from your Mistakes Deck?', 'همه موارد از لیست حذف شوند؟'))) return;
+    H.clearMistakes(); render();
+  });
+  document.getElementById('deck').addEventListener('click', e => {
+    const p = e.target.closest('[data-play]');
+    const d = e.target.closest('[data-del]');
+    const list = H.getMistakes();
+    if (p && list[Number(p.getAttribute('data-play'))]) A && A.play(list[Number(p.getAttribute('data-play'))].en);
+    if (d && list[Number(d.getAttribute('data-del'))]) { H.removeMistake(list[Number(d.getAttribute('data-del'))].en); render(); }
+  });
+
+  document.getElementById('spd-btn').addEventListener('click', () => A && A.cycleSpeed());
+  document.getElementById('lang-btn').addEventListener('click', () => { H.toggleLang(); applyLang(); render(); });
+  document.getElementById('theme-btn').addEventListener('click', () => H.toggleTheme());
+  H.setTheme(H.getTheme()); H.setLang(H.getLang()); applyLang();
+  if (A) document.getElementById('spd-btn').textContent = '🔊 ' + A.fmtSpeed(A.getSpeed());
+  render();
+})();
+</script>
+</body>
+</html>
