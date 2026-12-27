@@ -197,6 +197,16 @@
 
   <!-- Interactive Study & Teacher Tools -->
   <section class="quick-tools" aria-label="Study and teacher tools">
+    <a class="qt-card" href="./grammar-basics/">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+        <div class="qt-icon" style="background:var(--p3-soft);">📐</div>
+        <div style="min-width:0;">
+          <div style="font-size:14px;font-weight:800;" id="t-qt-gram">Grammar Basics Lab</div>
+          <div style="font-size:11.5px;color:var(--text-muted);" id="t-qt-gram-d">8 core pillars for G7–9, 24 drills &amp; map.</div>
+        </div>
+      </div>
+      <span style="font-weight:800;color:var(--p3);font-size:13px;">→</span>
+    </a>
     <a class="qt-card" href="./dictation/">
       <div style="display:flex;align-items:center;gap:11px;min-width:0;">
         <div class="qt-icon">🎧</div>
@@ -311,6 +321,10 @@
     document.getElementById('bz-hear-lbl').textContent = fa ? 'پخش صدا' : 'Hear Word';
     document.getElementById('t-qt-dict').textContent = fa ? 'استودیوی دیکته و شنیداری' : 'Listening Dictation Studio';
     document.getElementById('t-qt-dict-d').textContent = fa ? 'پخش صوت چندگوینده، ساختن یا تایپ جمله.' : 'Hear multi-voice MP3s, build or type sentences.';
+    if (document.getElementById('t-qt-gram')) {
+      document.getElementById('t-qt-gram').textContent = fa ? 'آزمایشگاه پایه گرامر' : 'Grammar Basics Lab';
+      document.getElementById('t-qt-gram-d').textContent = fa ? '۸ اصل پایه برای هفتم تا نهم، ۲۴ تمرین و نقشه ۲۱ درس.' : '8 core pillars for G7–9, 24 drills & map.';
+    }
     document.getElementById('t-qt-mis').textContent = fa ? 'مرور اشتباهات من' : 'Review My Mistakes';
     document.getElementById('t-qt-mis-d').textContent = fa ? 'تکرار هوشمند کلمات اشتباه‌شده.' : 'Spaced practice deck for missed words.';
     document.getElementById('t-qt-ex').textContent = fa ? 'آزمون‌ساز ۲۰ نمره' : '20-Point Exam Builder';
@@ -421,6 +435,7 @@
                       <h3 class="card-title">${esc(a.title)}</h3>
                       <div class="card-fa rtl">${esc(a.fa)}</div>
                       <p class="card-desc">${esc(a.desc)}</p>
+                      ${a.grammar ? `<div style="margin-top:6px;font-size:11px;font-weight:800;color:var(--accent);">📐 ${esc(a.grammar)}</div>` : ''}
                       ${pills.length ? `<div class="card-prog-row">${pills.join('')}</div>` : ''}
                     </div>
                   </div>

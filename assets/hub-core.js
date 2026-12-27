@@ -718,7 +718,8 @@
           </div>
           <div class="pv-tabs">
             <button type="button" class="pv-tab active" data-pvtab="card">🃏 Flashcards</button>
-            <button type="button" class="pv-tab" data-pvtab="dlg">🎙️ Multi-Voice Dialogue</button>
+            <button type="button" class="pv-tab" data-pvtab="dlg">🎙️ Dialogue</button>
+            <button type="button" class="pv-tab" data-pvtab="gram">📐 Grammar &amp; Function</button>
           </div>
           <div id="pv-pane-card">
             <div class="flip-stage" id="pv-flip">
@@ -742,6 +743,7 @@
             </div>
           </div>
           <div id="pv-pane-dlg" style="display:none;max-height:240px;overflow-y:auto;"></div>
+          <div id="pv-pane-gram" style="display:none;max-height:260px;overflow-y:auto;"></div>
           <div class="pv-foot">
             <div style="display:flex;align-items:center;gap:6px;">
               <span id="pv-prog" style="font-size:12px;font-weight:800;color:var(--text-muted);"></span>
@@ -782,10 +784,28 @@
         bd.querySelectorAll('.pv-tab').forEach(x => x.classList.toggle('active', x === tb));
         bd.querySelector('#pv-pane-card').style.display = k === 'card' ? 'block' : 'none';
         bd.querySelector('#pv-pane-dlg').style.display = k === 'dlg' ? 'block' : 'none';
+        bd.querySelector('#pv-pane-gram').style.display = k === 'gram' ? 'block' : 'none';
       };
     });
     bd.querySelector('#pv-pane-card').style.display = 'block';
     bd.querySelector('#pv-pane-dlg').style.display = 'none';
+    bd.querySelector('#pv-pane-gram').style.display = 'none';
+
+    // Populate Grammar & Function tab
+    const gPane = bd.querySelector('#pv-pane-gram');
+    const inSub = /\/prospect[123]\//.test((global.location && global.location.pathname) || '') || /\/grammar-basics\//.test((global.location && global.location.pathname) || '');
+    const gbHref = inSub ? '../grammar-basics/' : './grammar-basics/';
+    gPane.innerHTML = `
+      <div style="display:grid;gap:8px;font-size:12.5px;">
+        <div style="padding:9px 11px;border-radius:12px;background:var(--bg);border:1px solid var(--border);"><strong>Theme:</strong> ${meta.theme || meta.title}</div>
+        <div style="padding:9px 11px;border-radius:12px;background:var(--bg);border:1px solid var(--border);"><strong>Function:</strong> ${meta.func || ''}<div class="rtl" style="color:var(--text-muted);font-size:11.5px;margin-top:2px;">${meta.funcFa || ''}</div></div>
+        <div style="padding:9px 11px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:800;">📐 ${meta.grammar || ''}</div>
+        ${(meta.patterns || []).map(pt => `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:11px;background:var(--bg);border:1px solid var(--border);"><div><div style="font-weight:800;">${pt[0]}</div><div class="rtl" style="font-size:11.5px;color:var(--text-muted);">${pt[1]}</div></div><button type="button" class="mini-btn" data-gsay="${encodeURIComponent(pt[0])}">🔊</button></div>`).join('')}
+        <a class="mini-btn gold" href="${gbHref}" style="justify-content:center;padding:8px;">📐 Open Grammar Basics Lab →</a>
+      </div>`;
+    gPane.querySelectorAll('[data-gsay]').forEach(btn => {
+      btn.onclick = () => { if (global.StudioAudio) global.StudioAudio.play(decodeURIComponent(btn.dataset.gsay), { btn }); };
+    });
 
     bd.querySelector('#pv-flip').onclick = () => {
       bd.querySelector('#pv-flip-in').classList.toggle('flipped');

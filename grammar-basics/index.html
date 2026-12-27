@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4F46E5">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Grammar Basics Lab (Grades 7–9) | Mohammad Amin Fallah</title>
+<link rel="stylesheet" href="../assets/hub.css">
+<style>
+  :root { --accent: #4F46E5; --accent-soft: #EEF2FF; --accent-tint: rgba(79,70,229,0.12); }
+  [data-theme="dark"] { --accent: #818CF8; --accent-soft: rgba(129,140,248,0.18); --accent-tint: rgba(129,140,248,0.16); }
+  .g-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .gtab { padding:9px 16px; border-radius:999px; border:1.5px solid var(--border); background:var(--surface); font-size:13px; font-weight:800; color:var(--text-muted); transition:all .16s; }
+  .gtab.active { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 5px 14px -6px rgba(79,70,229,.5); }
+  .pillar-nav { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+  .p-chip { padding:7px 12px; border-radius:12px; border:1px solid var(--border); background:var(--surface); font-size:12px; font-weight:800; color:var(--text-muted); transition:all .15s; }
+  .p-chip:hover { border-color:var(--accent); color:var(--accent); }
+  .p-chip.active { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  .lab-card { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:22px; box-shadow:var(--shadow-sm); margin-bottom:18px; }
+  .formula-box { background:var(--bg); border:1.5px dashed var(--accent); border-radius:16px; padding:14px 16px; margin:12px 0; text-align:center; font-size:15px; font-weight:900; }
+  .tok { display:inline-block; padding:3px 9px; border-radius:8px; margin:2px; font-size:13.5px; }
+  .tok-s { background:#DBEAFE; color:#1E40AF; }
+  .tok-v { background:#CCFBF1; color:#0F766E; }
+  .tok-o { background:#FEF3C7; color:#92400E; }
+  .tok-a { background:#F3E8FF; color:#6B21A8; }
+  [data-theme="dark"] .tok-s { background:rgba(59,130,246,.22); color:#93C5FD; }
+  [data-theme="dark"] .tok-v { background:rgba(20,184,166,.22); color:#5EEAD4; }
+  [data-theme="dark"] .tok-o { background:rgba(245,158,11,.22); color:#FCD34D; }
+  [data-theme="dark"] .tok-a { background:rgba(168,85,247,.22); color:#D8B4FE; }
+  .rule-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:12px 0; }
+  .rule-tile { background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:13px; }
+  .rule-tile h4 { font-size:13.5px; font-weight:900; margin-bottom:4px; }
+  .ex-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; border-radius:12px; background:var(--bg); border:1px solid var(--border); margin-top:7px; font-size:13px; font-weight:700; }
+  .pick-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .pk-btn { padding:7px 13px; border-radius:10px; border:1.5px solid var(--border); background:var(--bg); font-size:13px; font-weight:800; transition:all .14s; }
+  .pk-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .live-sent { font-size:19px; font-weight:900; padding:14px; border-radius:16px; background:var(--accent-soft); color:var(--text); text-align:center; margin-top:10px; }
+  .pyr-wrap { max-width:420px; margin:14px auto; display:flex; flex-direction:column; gap:6px; align-items:center; }
+  .pyr-tier { border-radius:14px; padding:11px 14px; text-align:center; font-weight:800; font-size:13px; }
+  .verb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); gap:9px; margin-top:12px; }
+  .v-card { cursor:pointer; background:var(--bg); border:1.5px solid var(--border); border-radius:14px; padding:11px 8px; text-align:center; transition:all .16s; }
+  .v-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .v-card.open { background:var(--accent-soft); border-color:var(--accent); }
+  .freq-slider { width:100%; accent-color:var(--accent); margin:10px 0; }
+  .lesson-chip { display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:999px; background:var(--surface-2); font-size:11.5px; font-weight:700; margin:2px; }
+  .lesson-chip:hover { background:var(--accent-soft); color:var(--accent); }
+  .map-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:13px; }
+  .map-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:15px; display:flex; flex-direction:column; gap:7px; box-shadow:var(--shadow-sm); }
+  .qz-box { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:22px; max-width:720px; margin:0 auto; box-shadow:var(--shadow-md); }
+  .qz-opts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:14px 0; }
+  @media (max-width:540px){ .qz-opts{grid-template-columns:1fr;} }
+  .qz-opt { padding:12px 14px; border-radius:13px; border:1.5px solid var(--border); background:var(--bg); font-weight:800; font-size:14px; text-align:center; transition:all .14s; }
+  .qz-opt:hover { border-color:var(--accent); background:var(--accent-tint); }
+  .qz-opt.ok { background:var(--p2-soft); border-color:var(--p2); color:var(--p2); }
+  .qz-opt.bad { background:var(--rose-soft); border-color:var(--rose); color:var(--rose); }
+  .print-only { display:none; }
+  @media print {
+    .topbar, .g-tabs, .pillar-nav, .no-print, .footer, #prospect-float-pill { display:none!important; }
+    .print-only { display:block!important; }
+    body { background:#fff!important; background-image:none!important; color:#0F172A!important; }
+    .container { padding:0!important; max-width:100%!important; }
+    .lab-card { box-shadow:none!important; border:1px solid #CBD5E1!important; break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand">
+    <div class="brand-mark" style="background:linear-gradient(135deg,#4F46E5,#0D9488);">📐</div>
+    <div>
+      <div class="brand-title" id="hdr-title">Grammar Basics Lab</div>
+      <div class="brand-sub" id="hdr-sub">Universal Guide • Grades 7–9 (Prospect 1–3)</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="pill-btn pill-stat-xp" id="top-xp">⚡ 0 XP</span>
+    <button type="button" class="pill-btn spd" data-prospect-speed-btn id="spd-btn">🔊 1×</button>
+    <button type="button" class="pill-btn" data-lang-btn id="lang-btn">فا</button>
+    <button type="button" class="pill-btn" onclick="window.print()">🖨️ <span class="lbl">Cheat Sheet</span></button>
+    <a class="pill-btn" href="../">🏠 <span class="lbl">Hub</span></a>
+    <button type="button" class="pill-btn icon-only" id="gb-qr-btn">📱</button>
+    <button type="button" class="pill-btn icon-only" data-theme-btn id="theme-btn">🌙</button>
+  </div>
+</div></header>
+
+<main class="container">
+  <section class="hero no-print">
+    <div class="hero-content">
+      <div class="hero-kicker" id="t-kick">✨ Shared Foundation for All 3 Grades</div>
+      <h1 id="t-h1">Master the <span style="color:var(--accent);">8 Pillars</span> of Prospect Grammar</h1>
+      <p id="t-p">Understand how English sentences actually work across Grades 7, 8 &amp; 9 — with interactive builders, bilingual Persian tips, neural MP3 audio, a 24-question diagnostic quiz, and a complete 21-lesson curriculum map.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip"><div class="stat-num" style="color:var(--accent);">8</div><div class="stat-lbl">Core Pillars</div></div>
+      <div class="stat-chip"><div class="stat-num" style="color:var(--p2);">20</div><div class="stat-lbl">Irregular Verbs</div></div>
+      <div class="stat-chip"><div class="stat-num" style="color:var(--amber);">24</div><div class="stat-lbl">Quiz Drills</div></div>
+    </div>
+  </section>
+
+  <nav class="g-tabs no-print">
+    <button type="button" class="gtab active" data-tab="lab">📚 Interactive Pillars (8)</button>
+    <button type="button" class="gtab" data-tab="quiz">⚡ Grammar Quiz (24)</button>
+    <button type="button" class="gtab" data-tab="map">🗺️ 21-Lesson Curriculum Map</button>
+  </nav>
+
+  <!-- TAB 1: INTERACTIVE PILLARS -->
+  <section id="tab-lab">
+    <div class="pillar-nav no-print" id="pillar-nav"></div>
+    <div id="pillar-stage"></div>
+  </section>
+
+  <!-- TAB 2: DIAGNOSTIC QUIZ -->
+  <section id="tab-quiz" style="display:none;">
+    <div class="pick-row" style="justify-content:center;margin-bottom:14px;" id="qz-filter"></div>
+    <div class="qz-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <span class="badge badge-review" id="qz-tag">Pillar</span>
+        <span class="badge" style="background:var(--amber-soft);color:var(--amber);" id="qz-combo">Combo ×1</span>
+        <span style="font-size:12.5px;font-weight:800;color:var(--text-muted);" id="qz-cnt">1/24</span>
+      </div>
+      <div style="font-size:19px;font-weight:900;text-align:center;margin:10px 0;" id="qz-q"></div>
+      <div style="text-align:center;"><button type="button" class="mini-btn" id="qz-say">🔊 Listen</button></div>
+      <div class="qz-opts" id="qz-opts"></div>
+      <div id="qz-fb" style="padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;display:none;"></div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-3d" id="qz-next" style="display:none;">Next →</button>
+        <button type="button" class="pill-btn" id="qz-restart">🔄 Restart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 21-LESSON CURRICULUM MAP -->
+  <section id="tab-map" style="display:none;">
+    <div class="controls" style="margin-bottom:14px;">
+      <div class="filter-pills" id="map-pills">
+        <button type="button" class="fpill active" data-mg="all">All 21 Lessons</button>
+        <button type="button" class="fpill" data-mg="1">Prospect 1 (G7)</button>
+        <button type="button" class="fpill" data-mg="2">Prospect 2 (G8)</button>
+        <button type="button" class="fpill" data-mg="3">Prospect 3 (G9)</button>
+      </div>
+    </div>
+    <div class="map-grid" id="map-grid"></div>
+  </section>
+
+  <!-- Compact 1-Page Printable Cheat Sheet (print only) -->
+  <section class="print-only" id="print-cheat">
+    <h1 style="font-size:20px;text-align:center;margin-bottom:6px;">Prospect 1–3 Grammar Basics Cheat Sheet (Grades 7–9)</h1>
+    <p style="font-size:11px;text-align:center;margin-bottom:12px;">Made by Mohammad Amin Fallah — EFL Teacher, Ardakan • aminfallah801-a11y.github.io</p>
+    <div id="print-body" style="column-count:2;column-gap:16px;font-size:11px;line-height:1.45;"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <strong>Grammar Basics Lab (Grades 7–9)</strong> • Made by <strong>Mohammad Amin Fallah</strong> — EFL Teacher, Ardakan • <a href="../">← Back to Hub</a>
+</footer>
+
+<script src="../assets/hub-data.js"></script>
+<script src="../assets/qr.js"></script>
+<script src="../assets/audio-player.js"></script>
+<script src="../assets/hub-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = window.PROSPECT_DATA, H = window.ProspectHub, A = window.StudioAudio;
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const IRREG = [
+    ['go','went','رفتن'],['come','came','آمدن'],['see','saw','دیدن'],['buy','bought','خرید'],['eat','ate','خوردن'],
+    ['drink','drank','نوشیدن'],['fall','fell','افتادن'],['break','broke','شکستن'],['cut','cut','بریدن'],['hurt','hurt','درد گرفتن'],
+    ['take','took','بردن / گرفتن'],['give','gave','دادن'],['make','made','ساختن'],['write','wrote','نوشتن'],['read','read','خواندن'],
+    ['sleep','slept','خوابیدن'],['have','had','داشتن'],['get','got','گرفتن'],['feel','felt','احساس کردن'],['find','found','پیدا کردن']
+  ];
+
+  const WH_ITEMS = [
+    ['Who', 'چه کسی', 'Who is that boy?', 'آن پسر کیست؟', 'Person'],
+    ['What', 'چه چیزی', "What's your name?", 'اسمت چیست؟', 'Thing / Info'],
+    ['Where', 'کجا', 'Where are you from?', 'اهل کجا هستی؟', 'Place'],
+    ['When', 'چه زمانی', 'When does Yalda start?', 'یلدا کی شروع می‌شود؟', 'Date / Time'],
+    ['Why', 'چرا', 'Why are you late?', 'چرا دیر کردی؟', 'Reason'],
+    ['How', 'چطور', 'How are you today?', 'امروز حالت چطور است؟', 'Manner / State'],
+    ['How old', 'چند ساله', 'How old is your brother?', 'برادرت چند ساله است؟', 'Age'],
+    ['How many', 'چند تا', 'How many rooms are there?', 'چند اتاق هست؟', 'Number'],
+    ['What time', 'چه ساعتی', 'What time are you going?', 'چه ساعتی می‌روی؟', 'Clock Time']
+  ];
+
+  const QUIZ = [
+    { p:'tobe', q:'Ali and Reza ___ classmates.', ans:'are', opts:['am','is','are','be'], why:'Plural subject (they) takes "are". / فاعل جمع (علی و رضا = آنها) فعل are می‌گیرد.' },
+    { p:'tobe', q:'My mother ___ a nurse.', ans:'is', opts:['am','is','are','do'], why:'Singular third person (she) takes "is". / فاعل مفرد (she) فعل is می‌گیرد.' },
+    { p:'tobe', q:'I ___ from Ardakan, Iran.', ans:'am', opts:['am','is','are','have'], why:'Always use "I am". / همراه ضمیر I همیشه am می‌آید.' },
+    { p:'articles', q:'He is ___ engineer.', ans:'an', opts:['a','an','are','some'], why:'"engineer" starts with a vowel sound (e), so use "an". / قبل از صدای مصوت (a,e,i,o,u) از an استفاده می‌کنیم.' },
+    { p:'articles', q:'There ___ two parks in my city.', ans:'are', opts:['is','are','am','be'], why:'Plural noun "two parks" needs "There are". / برای اسم جمع از There are استفاده می‌شود.' },
+    { p:'articles', q:'Is there ___ museum near here?', ans:'a', opts:['a','an','are','many'], why:'Singular consonant sound "museum" needs "a". / اسم مفرد با حرف بی‌صدا ← a.' },
+    { p:'modals', q:'Can you ___ a bicycle?', ans:'ride', opts:['ride','rides','riding','rode'], why:'After "can", always use the base verb! / بعد از can همیشه شکل ساده فعل می‌آید.' },
+    { p:'modals', q:'Sara ___ a bad toothache.', ans:'has', opts:['have','has','is','can'], why:'He/She/It uses "has" for illnesses. / برای he/she/it از has استفاده می‌شود.' },
+    { p:'modals', q:'They ___ speak French very well.', ans:'can', opts:['can','is','are','has'], why:'Use "can" + base verb for abilities. / برای بیان توانایی از can استفاده می‌کنیم.' },
+    { p:'present', q:'He ___ French and Persian.', ans:'speaks', opts:['speak','speaks','speaking','spoke'], why:'Simple Present with he/she/it adds -s. / در حال ساده برای he/she/it فعل -s می‌گیرد.' },
+    { p:'present', q:'___ you have any hobbies?', ans:'Do', opts:['Do','Does','Are','Is'], why:'Questions with "you" use "Do". / برای سوالی کردن you در حال ساده از Do استفاده می‌کنیم.' },
+    { p:'present', q:'Nowruz is ___ wonderful.', ans:'always', opts:['always','never','do','does'], why:'Frequency adverbs come AFTER "am/is/are". / قید تکرار بعد از am/is/are قرار می‌گیرد.' },
+    { p:'present', q:'She ___ visits her grandparents on Fridays.', ans:'usually', opts:['usually','is','am','are'], why:'Frequency adverbs come BEFORE main verbs. / قید تکرار قبل از فعل اصلی می‌آید.' },
+    { p:'cont', q:'Look! He is ___ a gray suit.', ans:'wearing', opts:['wear','wears','wearing','wore'], why:'Present Continuous = am/is/are + verb-ing. / حال استمراری: am/is/are + ing.' },
+    { p:'cont', q:'We ___ staying at a quiet hotel.', ans:'are', opts:['is','am','are','do'], why:'"We" takes "are + -ing". / با فاعل we از are استفاده می‌کنیم.' },
+    { p:'cont', q:'Spelling: swim + -ing =', ans:'swimming', opts:['swiming','swimming','swims','swam'], why:'CVC short vowel doubles the last letter: swim → swimming. / حرف آخر دو برابر می‌شود.' },
+    { p:'prep', q:'I go to the gym ___ Sundays.', ans:'on', opts:['in','on','at','to'], why:'Days of the week always use "on". / قبل از روزهای هفته حرف اضافه on می‌آید.' },
+    { p:'prep', q:'The festival is ___ spring.', ans:'in', opts:['in','on','at','by'], why:'Seasons and months use "in". / قبل از فصل‌ها و ماه‌ها از in استفاده می‌کنیم.' },
+    { p:'prep', q:'The bank opens ___ 8 o’clock.', ans:'at', opts:['in','on','at','for'], why:'Exact clock times use "at". / قبل از ساعت دقیق از at استفاده می‌کنیم.' },
+    { p:'past', q:'Did you ___ your weekend?', ans:'enjoy', opts:['enjoy','enjoyed','enjoys','enjoying'], why:'After "Did", the main verb returns to base form! / بعد از Did فعل به شکل ساده برمی‌گردد.' },
+    { p:'past', q:'Last summer I ___ and broke my leg.', ans:'fell', opts:['fall','fell','falled','falling'], why:'"fall" is irregular: fall → fell. / فعل بی‌قاعده: fall → fell.' },
+    { p:'past', q:'She ___ to Mashhad yesterday.', ans:'went', opts:['go','goes','went','goed'], why:'"go" is irregular: go → went. / گذشته بی‌قاعده go ← went.' },
+    { p:'wh', q:'___ is your best friend at school?', ans:'Who', opts:['Who','Where','When','How old'], why:'Ask about a person with "Who". / برای پرسیدن درباره شخص از Who استفاده می‌کنیم.' },
+    { p:'wh', q:'___ are you from? — Iran.', ans:'Where', opts:['Who','What','Where','When'], why:'Ask about a place/country with "Where". / برای پرسیدن درباره مکان از Where استفاده می‌کنیم.' }
+  ];
+
+  const linkedLessonsHtml = (ids) => (ids || []).map(id => {
+    const l = D.lessons.find(x => x.id === id);
+    if (!l) return '';
+    return `<a class="lesson-chip" href="../prospect${l.g}/lesson${l.n}/">${l.icon} P${l.g} L${l.n}: ${esc(l.title)}</a>`;
+  }).join('');
+
+  const exRow = (en, fa) => `<div class="ex-row"><div><div>${esc(en)}</div><div class="rtl" style="font-size:11.5px;color:var(--text-muted);font-weight:600;">${esc(fa)}</div></div><button type="button" class="mini-btn" data-say="${encodeURIComponent(en)}">🔊</button></div>`;
+
+  let activePillar = 'tobe';
+  let qFilter = 'all', qPool = shuffle(QUIZ), qi = 0, combo = 1, qLocked = false;
+
+  function renderPillarNav() {
+    document.getElementById('pillar-nav').innerHTML = D.grammarPillars.map(p =>
+      `<button type="button" class="p-chip ${p.id === activePillar ? 'active' : ''}" data-pid="${p.id}">${p.icon} ${esc(p.title)} <span style="opacity:.65;">(${p.grades})</span></button>`
+    ).join('');
+  }
+
+  function renderPillar() {
+    const p = D.grammarPillars.find(x => x.id === activePillar);
+    const stage = document.getElementById('pillar-stage');
+    const links = `<div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);"><span style="font-size:11.5px;font-weight:800;color:var(--text-muted);margin-right:6px;">Used in:</span>${linkedLessonsHtml(p.lessons)}</div>`;
+    let body = '';
+
+    if (p.id === 'tobe') {
+      body = `
+        <p style="font-size:13.5px;color:var(--text-muted);">The verb <strong>to be (بودن)</strong> changes depending on the subject. Click any pronoun below to build a live sentence!</p>
+        <div class="formula-box"><span class="tok tok-s">Subject</span> + <span class="tok tok-v">am / is / are</span> + <span class="tok tok-o">Name / Job / Adjective / Place</span></div>
+        <div class="pick-row" id="tb-picks">
+          ${[['I','am','from Ardakan.','من اهل اردکان هستم.'],['He','is','a polite student.','او دانش‌آموز مؤدبی است.'],['She','is','in the kitchen.','او در آشپزخانه است.'],['It','is','cold in winter.','در زمستان هوا سرد است.'],['We','are','classmates.','ما همکلاسی هستیم.'],['You','are','very helpful!','تو خیلی کمک‌رسان هستی!'],['They','are','friends.','آنها دوست هستند.']].map((r,i)=>`<button type="button" class="pk-btn ${i===0?'active':''}" data-tb="${i}">${r[0]}</button>`).join('')}
+        </div>
+        <div class="live-sent" id="tb-out"></div>
+        <div style="text-align:center;margin-top:8px;"><button type="button" class="mini-btn gold" id="tb-say">🔊 Listen</button></div>
+        <div class="rule-grid">
+          <div class="rule-tile"><h4>Positive (+)</h4><p style="font-size:12.5px;">I am • He/She/It is • We/You/They are</p></div>
+          <div class="rule-tile"><h4>Negative (−)</h4><p style="font-size:12.5px;">Add <strong>not</strong>: isn’t, aren’t, I’m not</p></div>
+          <div class="rule-tile"><h4>Question (?)</h4><p style="font-size:12.5px;">Swap! <strong>Is he</strong>…? / <strong>Are you</strong>…?</p></div>
+        </div>`;
+    } else if (p.id === 'articles') {
+      body = `
+        <div class="rule-grid">
+          <div class="rule-tile"><h4>a vs an</h4><p style="font-size:12.5px;"><strong>an</strong> before vowel sound (a, e, i, o, u): <em>an apple, an engineer, an hour</em>.<br><strong>a</strong> before consonant sound: <em>a book, a doctor</em>.</p></div>
+          <div class="rule-tile"><h4>Plurals (+s / +es)</h4><p style="font-size:12.5px;">book → books • box → boxes • city → cities • man → men • child → children.</p></div>
+          <div class="rule-tile"><h4>There is / There are</h4><p style="font-size:12.5px;">Singular: <strong>There is</strong> a mosque.<br>Plural: <strong>There are</strong> two parks.</p></div>
+        </div>
+        ${exRow('He is an engineer.', 'او یک مهندس است.')}
+        ${exRow('Is there a museum in your city?', 'آیا در شهرتان موزه هست؟')}
+        ${exRow('There are many trees in the village.', 'در روستا درختان زیادی هست.')}`;
+    } else if (p.id === 'modals') {
+      body = `
+        <div class="formula-box"><span class="tok tok-s">Subject</span> + <span class="tok tok-v">can / can’t</span> + <span class="tok tok-o">Base Verb (NO -s / NO to!)</span></div>
+        <div class="pick-row" id="md-picks">
+          <button type="button" class="pk-btn active" data-md="pos">Positive (+)</button>
+          <button type="button" class="pk-btn" data-md="neg">Negative (−)</button>
+          <button type="button" class="pk-btn" data-md="q">Question (?)</button>
+        </div>
+        <div class="live-sent" id="md-out"></div>
+        <div class="rule-grid" style="margin-top:12px;">
+          <div class="rule-tile"><h4>have vs has (Health!)</h4><p style="font-size:12.5px;">I / You / We / They → <strong>have</strong> a headache.<br>He / She / It → <strong>has</strong> a toothache.</p></div>
+          <div class="rule-tile"><h4>Polite Requests (G9 L4)</h4><p style="font-size:12.5px;"><strong>Can / Could you</strong> help me, please?</p></div>
+        </div>
+        ${exRow('Can you draw?', 'آیا می‌توانی نقاشی بکشی؟')}
+        ${exRow('I have a headache.', 'من سردرد دارم.')}`;
+    } else if (p.id === 'present') {
+      body = `
+        <div class="formula-box"><span class="tok tok-s">He / She / It</span> + <span class="tok tok-v">Verb + s/es</span> &nbsp;|&nbsp; <span class="tok tok-s">I / You / We / They</span> + <span class="tok tok-v">Base Verb</span></div>
+        <div class="rule-tile" style="margin:12px 0;">
+          <h4>Frequency Adverb Slider (قیدهای تکرار) — <span id="fq-lbl" style="color:var(--accent);">always (100%)</span></h4>
+          <input type="range" min="0" max="4" value="4" step="1" class="freq-slider" id="fq-slider">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text-muted);"><span>never 0%</span><span>sometimes</span><span>often</span><span>usually</span><span>always 100%</span></div>
+          <div class="live-sent" id="fq-out" style="font-size:16px;"></div>
+          <p class="rtl" style="font-size:12px;color:var(--text-muted);margin-top:6px;">قانون طلایی: قید تکرار <strong>قبل از فعل اصلی</strong> (She always helps) و <strong>بعد از am/is/are</strong> (Nowruz is always wonderful) می‌آید!</p>
+        </div>
+        ${exRow('He speaks French and Persian.', 'او فرانسوی و فارسی صحبت می‌کند.')}
+        ${exRow('Do you have any hobbies?', 'آیا سرگرمی داری؟')}
+        ${exRow('I enjoy watching movies.', 'از فیلم دیدن لذت می‌برم.')}`;
+    } else if (p.id === 'cont') {
+      body = `
+        <div class="formula-box"><span class="tok tok-s">Subject</span> + <span class="tok tok-v">am / is / are</span> + <span class="tok tok-o">Verb-ing</span></div>
+        <div class="rule-grid">
+          <div class="rule-tile"><h4>Normal (+ing)</h4><p style="font-size:12.5px;">wear → <strong>wearing</strong><br>play → <strong>playing</strong></p></div>
+          <div class="rule-tile"><h4>Drop final -e</h4><p style="font-size:12.5px;">make → <strong>making</strong><br>write → <strong>writing</strong></p></div>
+          <div class="rule-tile"><h4>Double last letter (CVC)</h4><p style="font-size:12.5px;">swim → <strong>swimming</strong><br>run → <strong>running</strong></p></div>
+        </div>
+        ${exRow("He's wearing a gray suit.", 'او کت و شلوار خاکستری پوشیده است.')}
+        ${exRow('We are staying at a quiet hotel.', 'ما در یک هتل آرام اقامت داریم.')}`;
+    } else if (p.id === 'prep') {
+      body = `
+        <p style="font-size:13.5px;color:var(--text-muted);text-align:center;">The famous <strong>IN → ON → AT</strong> pyramid (from <em>biggest</em> to <em>most specific</em>):</p>
+        <div class="pyr-wrap">
+          <div class="pyr-tier" style="width:100%;background:#DBEAFE;color:#1E3A8A;">IN (بزرگ و کلی) — Years, Months, Seasons, Parts of day, Cities, Rooms<br><span style="font-weight:600;font-size:12px;">in 2026 • in Mehr • in spring • in the morning • in Isfahan • in the kitchen</span></div>
+          <div class="pyr-tier" style="width:82%;background:#CCFBF1;color:#134E4A;">ON (متوسط) — Days, Dates, Streets<br><span style="font-weight:600;font-size:12px;">on Sundays • on Friday • on Azadi Street</span></div>
+          <div class="pyr-tier" style="width:64%;background:#FEF3C7;color:#78350F;">AT (دقیق و مشخص) — Clock times, Addresses, night/noon<br><span style="font-weight:600;font-size:12px;">at 8 o’clock • at 25 Bahar St. • at night</span></div>
+        </div>
+        ${exRow('I go to the gym on Sundays.', 'یکشنبه‌ها به باشگاه می‌روم.')}
+        ${exRow('The bank opens at eight o’clock.', 'بانک ساعت هشت باز می‌شود.')}`;
+    } else if (p.id === 'past') {
+      body = `
+        <div class="formula-box"><span class="tok tok-s">Subject</span> + <span class="tok tok-v">Verb-ed / V2</span> &nbsp;|&nbsp; <span class="tok tok-a">Did + S + Base Verb?</span></div>
+        <div class="rule-grid">
+          <div class="rule-tile"><h4>was / were</h4><p style="font-size:12.5px;">I/He/She/It → <strong>was</strong><br>We/You/They → <strong>were</strong></p></div>
+          <div class="rule-tile"><h4>Did / Didn’t Trap!</h4><p style="font-size:12.5px;">After <strong>did / didn’t</strong>, ALWAYS use base verb:<br>✅ Did you <strong>enjoy</strong>? (NOT enjoyed!)</p></div>
+          <div class="rule-tile"><h4>Time Markers</h4><p style="font-size:12.5px;">yesterday • last week • last summer • ago</p></div>
+        </div>
+        <h4 style="font-size:13.5px;font-weight:900;margin-top:12px;">20 Essential Irregular Verbs (tap to flip &amp; hear!)</h4>
+        <div class="verb-grid" id="v-grid">
+          ${IRREG.map((v, i) => `<button type="button" class="v-card" data-vi="${i}"><div style="font-size:15px;font-weight:900;">${v[0]}</div><div class="v-ans" style="display:none;margin-top:3px;"><div style="color:var(--accent);font-weight:900;">→ ${v[1]}</div><div class="rtl" style="font-size:11.5px;color:var(--text-muted);">${v[2]}</div></div></button>`).join('')}
+        </div>`;
+    } else if (p.id === 'wh') {
+      body = `
+        <div class="rule-grid">
+          ${WH_ITEMS.map(w => `<div class="rule-tile"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:var(--accent);font-size:15px;">${w[0]}</strong><span class="badge">${w[4]}</span></div><div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:700;margin:2px 0 6px;">${w[1]}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12px;font-weight:700;"><span>${esc(w[2])}</span><button type="button" class="mini-btn" style="padding:3px 7px;" data-say="${encodeURIComponent(w[2])}">🔊</button></div></div>`).join('')}
+        </div>`;
+    }
+
+    stage.innerHTML = `<article class="lab-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;"><div><h2 style="font-size:20px;font-weight:900;">${p.icon} ${esc(p.title)}</h2><div class="rtl" style="font-size:13px;color:var(--text-muted);font-weight:700;">${esc(p.fa)}</div></div><span class="badge badge-review">${p.grades}</span></div>${body}${links}</article>`;
+
+    // Bind dynamic interactive controls
+    if (p.id === 'tobe') {
+      const data = [['I','am','from Ardakan.','من اهل اردکان هستم.'],['He','is','a polite student.','او دانش‌آموز مؤدبی است.'],['She','is','in the kitchen.','او در آشپزخانه است.'],['It','is','cold in winter.','در زمستان هوا سرد است.'],['We','are','classmates.','ما همکلاسی هستیم.'],['You','are','very helpful!','تو خیلی کمک‌رسان هستی!'],['They','are','friends.','آنها دوست هستند.']];
+      let cur = data[0];
+      const draw = () => { document.getElementById('tb-out').innerHTML = `<span class="tok tok-s">${cur[0]}</span> <span class="tok tok-v">${cur[1]}</span> <span class="tok tok-o">${cur[2]}</span><div class="rtl" style="font-size:13px;color:var(--text-muted);margin-top:4px;">${cur[3]}</div>`; };
+      draw();
+      document.getElementById('tb-picks').addEventListener('click', e => {
+        const b = e.target.closest('[data-tb]'); if (!b) return;
+        cur = data[Number(b.dataset.tb)];
+        document.querySelectorAll('#tb-picks .pk-btn').forEach(x => x.classList.toggle('active', x === b));
+        draw(); if (A) A.play(`${cur[0]} ${cur[1]} ${cur[2]}`);
+      });
+      document.getElementById('tb-say').onclick = () => A && A.play(`${cur[0]} ${cur[1]} ${cur[2]}`);
+    }
+    if (p.id === 'modals') {
+      const forms = {
+        pos: `<span class="tok tok-s">She</span> <span class="tok tok-v">can</span> <span class="tok tok-o">swim.</span><div class="rtl" style="font-size:13px;color:var(--text-muted);margin-top:4px;">او می‌تواند شنا کند.</div>`,
+        neg: `<span class="tok tok-s">She</span> <span class="tok tok-v">can’t</span> <span class="tok tok-o">swim.</span><div class="rtl" style="font-size:13px;color:var(--text-muted);margin-top:4px;">او نمی‌تواند شنا کند.</div>`,
+        q: `<span class="tok tok-v">Can</span> <span class="tok tok-s">she</span> <span class="tok tok-o">swim?</span><div class="rtl" style="font-size:13px;color:var(--text-muted);margin-top:4px;">آیا او می‌تواند شنا کند؟</div>`
+      };
+      document.getElementById('md-out').innerHTML = forms.pos;
+      document.getElementById('md-picks').addEventListener('click', e => {
+        const b = e.target.closest('[data-md]'); if (!b) return;
+        document.querySelectorAll('#md-picks .pk-btn').forEach(x => x.classList.toggle('active', x === b));
+        document.getElementById('md-out').innerHTML = forms[b.dataset.md];
+      });
+    }
+    if (p.id === 'present') {
+      const lv = [['never','0%','هرگز'],['sometimes','40%','گاهی اوقات'],['often','65%','اغلب'],['usually','85%','معمولاً'],['always','100%','همیشه']];
+      const upd = (v) => {
+        const x = lv[Number(v)];
+        document.getElementById('fq-lbl').textContent = `${x[0]} (${x[1]})`;
+        document.getElementById('fq-out').innerHTML = `She <span class="tok tok-a">${x[0]}</span> helps others. &nbsp;|&nbsp; She is <span class="tok tok-a">${x[0]}</span> polite.<div class="rtl" style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${x[2]}</div>`;
+      };
+      upd(4);
+      document.getElementById('fq-slider').addEventListener('input', e => upd(e.target.value));
+    }
+    if (p.id === 'past') {
+      document.getElementById('v-grid').addEventListener('click', e => {
+        const c = e.target.closest('[data-vi]'); if (!c) return;
+        const v = IRREG[Number(c.dataset.vi)];
+        c.classList.toggle('open');
+        c.querySelector('.v-ans').style.display = c.classList.contains('open') ? 'block' : 'none';
+        if (A) A.play(`${v[0]}, ${v[1]}`);
+      });
+    }
+    stage.querySelectorAll('[data-say]').forEach(btn => btn.onclick = () => A && A.play(decodeURIComponent(btn.dataset.say), { btn }));
+  }
+
+  // ---- Tab 2: Quiz ----
+  function renderQzFilter() {
+    document.getElementById('qz-filter').innerHTML = `<button type="button" class="pk-btn ${qFilter==='all'?'active':''}" data-qf="all">All 8 Pillars</button>` +
+      D.grammarPillars.map(p => `<button type="button" class="pk-btn ${qFilter===p.id?'active':''}" data-qf="${p.id}">${p.icon} ${esc(p.title.split(' ')[0])}</button>`).join('');
+  }
+  function startQuiz() {
+    const src = qFilter === 'all' ? QUIZ : QUIZ.filter(x => x.p === qFilter);
+    qPool = shuffle(src); qi = 0; combo = 1; showQ();
+  }
+  function showQ() {
+    if (qi >= qPool.length) {
+      document.getElementById('qz-q').innerHTML = '🏆 Round Complete! Great Grammar!';
+      document.getElementById('qz-opts').innerHTML = '';
+      document.getElementById('qz-next').style.display = 'none';
+      H.burstConfetti(); return;
+    }
+    qLocked = false;
+    const item = qPool[qi];
+    const pil = D.grammarPillars.find(x => x.id === item.p);
+    document.getElementById('qz-tag').textContent = (pil ? pil.icon + ' ' + pil.title : item.p);
+    document.getElementById('qz-combo').textContent = `Combo ×${combo}`;
+    document.getElementById('qz-cnt').textContent = `${qi + 1}/${qPool.length}`;
+    document.getElementById('qz-q').textContent = item.q;
+    document.getElementById('qz-fb').style.display = 'none';
+    document.getElementById('qz-next').style.display = 'none';
+    document.getElementById('qz-opts').innerHTML = shuffle(item.opts).map(o => `<button type="button" class="qz-opt" data-a="${esc(o)}">${esc(o)}</button>`).join('');
+    document.getElementById('qz-say').onclick = () => A && A.play(item.q.replace('___', item.ans));
+  }
+  document.getElementById('qz-opts').addEventListener('click', e => {
+    const b = e.target.closest('.qz-opt'); if (!b || qLocked) return;
+    qLocked = true;
+    const item = qPool[qi];
+    const fb = document.getElementById('qz-fb');
+    const ok = b.dataset.a === item.ans;
+    if (ok) {
+      b.classList.add('ok');
+      const gain = 5 * combo; combo = Math.min(3, combo + 1);
+      fb.style.display = 'block'; fb.style.background = 'var(--p2-soft)'; fb.style.color = 'var(--p2)';
+      fb.textContent = `✅ +${gain} XP — ${item.why}`;
+      H.addBonusXP(gain, b);
+    } else {
+      combo = 1; b.classList.add('bad'); H.chime('bad');
+      fb.style.display = 'block'; fb.style.background = 'var(--rose-soft)'; fb.style.color = 'var(--rose)';
+      fb.textContent = `❌ Answer: ${item.ans} — ${item.why}`;
+      H.addMistake({ en: item.q.replace('___', item.ans), fa: item.why.split(' / ')[1] || '', g: 0, src: 'Grammar Lab' });
+    }
+    document.getElementById('top-xp').textContent = '⚡ ' + H.getXPInfo().total + ' XP';
+    document.getElementById('qz-next').style.display = 'inline-flex';
+  });
+  document.getElementById('qz-next').addEventListener('click', () => { qi++; showQ(); });
+  document.getElementById('qz-restart').addEventListener('click', startQuiz);
+  document.getElementById('qz-filter').addEventListener('click', e => {
+    const b = e.target.closest('[data-qf]'); if (!b) return;
+    qFilter = b.dataset.qf; renderQzFilter(); startQuiz();
+  });
+
+  // ---- Tab 3: 21-Lesson Curriculum Map ----
+  let mapGrade = 'all';
+  function renderMap() {
+    const list = D.lessons.filter(l => mapGrade === 'all' || String(l.g) === mapGrade);
+    document.getElementById('map-grid').innerHTML = list.map(l => {
+      const col = l.g === 1 ? 'var(--p1)' : l.g === 2 ? 'var(--p2)' : 'var(--p3)';
+      return `<article class="map-card" style="border-top:4px solid ${col};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span style="font-size:15px;font-weight:900;">${l.icon} P${l.g} L${l.n}: ${esc(l.title)}</span>
+          <span class="badge">${esc(l.theme || '')}</span>
+        </div>
+        <div class="rtl" style="font-size:12px;color:var(--text-muted);font-weight:700;">${esc(l.fa)}</div>
+        <div style="font-size:12.5px;"><strong>Function:</strong> ${esc(l.func || '')}</div>
+        <div class="rtl" style="font-size:11.5px;color:var(--text-muted);">${esc(l.funcFa || '')}</div>
+        <div style="font-size:12px;padding:6px 9px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;">📐 ${esc(l.grammar || '')}</div>
+        <div style="display:flex;gap:6px;margin-top:auto;padding-top:6px;">
+          <a class="open-btn" style="background:${col};padding:6px 12px;font-size:12px;" href="../prospect${l.g}/lesson${l.n}/">Open →</a>
+          <button type="button" class="mini-btn" data-pv="${l.id}" data-url="../prospect${l.g}/lesson${l.n}/">🃏 Preview</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  document.getElementById('map-grid').addEventListener('click', e => {
+    const pv = e.target.closest('[data-pv]'); if (pv) H.openLessonPreview(pv.dataset.pv, pv.dataset.url);
+  });
+  document.getElementById('map-pills').addEventListener('click', e => {
+    const b = e.target.closest('[data-mg]'); if (!b) return;
+    mapGrade = b.dataset.mg;
+    document.querySelectorAll('#map-pills .fpill').forEach(x => x.classList.toggle('active', x === b));
+    renderMap();
+  });
+
+  // ---- Print Cheat Sheet ----
+  document.getElementById('print-body').innerHTML = `
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>1. to be:</strong> I am | He/She/It is | We/You/They are. Neg: isn't/aren't. Q: Is he…?</div>
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>2. a/an &amp; There is/are:</strong> <em>an</em> before vowel sound (an engineer). There is (singular) / There are (plural).</div>
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>3. can / have:</strong> can/can't + base verb (Can you draw?). he/she/it <em>has</em> a headache; I/you/they <em>have</em>.</div>
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>4. Simple Present:</strong> he/she/it + -s (speaks). Q: Do/Does. Adverbs: <em>never(0%)→sometimes→often→usually→always(100%)</em> — BEFORE main verb, AFTER am/is/are.</div>
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>5. Present Continuous:</strong> am/is/are + V-ing (wear→wearing, make→making, swim→swimming).</div>
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>6. in / on / at:</strong> IN (years/months/seasons/cities/rooms) • ON (days/dates/streets) • AT (clock time/address/night).</div>
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>7. Simple Past:</strong> was/were; regular +ed; after <em>did/didn't</em> use BASE verb. Key irregulars: ${IRREG.slice(0,12).map(v=>v[0]+'→'+v[1]).join(', ')}.</div>
+    <div style="break-inside:avoid;margin-bottom:10px;"><strong>8. Wh- Questions:</strong> Who (person), What (thing), Where (place), When (time), Why (reason), How old (age), How many (count), What time (clock).</div>`;
+
+  // Top tabs & nav
+  document.querySelectorAll('.gtab').forEach(btn => btn.addEventListener('click', () => {
+    const k = btn.dataset.tab;
+    document.querySelectorAll('.gtab').forEach(x => x.classList.toggle('active', x === btn));
+    document.getElementById('tab-lab').style.display = k === 'lab' ? 'block' : 'none';
+    document.getElementById('tab-quiz').style.display = k === 'quiz' ? 'block' : 'none';
+    document.getElementById('tab-map').style.display = k === 'map' ? 'block' : 'none';
+  }));
+  document.getElementById('pillar-nav').addEventListener('click', e => {
+    const b = e.target.closest('[data-pid]'); if (!b) return;
+    activePillar = b.dataset.pid; renderPillarNav(); renderPillar();
+  });
+  document.getElementById('gb-qr-btn').addEventListener('click', () => H.openQrModal('./', 'Grammar Basics Lab', 'آزمایشگاه پایه گرامر (هفتم تا نهم)'));
+  document.getElementById('spd-btn').addEventListener('click', () => A && A.cycleSpeed());
+  document.getElementById('lang-btn').addEventListener('click', () => { H.toggleLang(); });
+  document.getElementById('theme-btn').addEventListener('click', () => H.toggleTheme());
+
+  H.setTheme(H.getTheme()); H.setLang(H.getLang());
+  if (A) document.getElementById('spd-btn').textContent = '🔊 ' + A.fmtSpeed(A.getSpeed());
+  document.getElementById('top-xp').textContent = '⚡ ' + H.getXPInfo().total + ' XP';
+  renderPillarNav(); renderPillar(); renderQzFilter(); startQuiz(); renderMap();
+})();
+</script>
+</body>
+</html>
