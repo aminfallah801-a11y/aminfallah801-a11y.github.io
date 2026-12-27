@@ -545,6 +545,286 @@
     svgEl.setAttribute('stroke-dashoffset', String((c * (1 - Math.max(0, Math.min(100, pct)) / 100)).toFixed(1)));
   }
 
+  // ---- v4 Journey Helpers: XP, Level, Weekly Goal, Daily Quests, Chime, Owl, Confetti, Lesson Preview ----
+  const XP_KEY = 'prospect_bonus_xp';
+  const QUEST_KEY = 'prospect_daily_quests';
+  let audioCtx = null;
+
+  function todayId() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function chime(kind) {
+    try {
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const t0 = audioCtx.currentTime;
+      if (kind === 'ok') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, t0);
+        osc.frequency.exponentialRampToValueAtTime(783.99, t0 + 0.14);
+        gain.gain.setValueAtTime(0.09, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.28);
+        osc.start(); osc.stop(t0 + 0.29);
+      } else if (kind === 'bad') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, t0);
+        osc.frequency.exponentialRampToValueAtTime(165, t0 + 0.18);
+        gain.gain.setValueAtTime(0.07, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+        osc.start(); osc.stop(t0 + 0.23);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, t0);
+        gain.gain.setValueAtTime(0.04, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.08);
+        osc.start(); osc.stop(t0 + 0.09);
+      }
+    } catch (e) {}
+  }
+
+  function floatXP(text, targetEl) {
+    const el = document.createElement('div');
+    el.className = 'xp-toast';
+    el.textContent = text;
+    const r = targetEl && targetEl.getBoundingClientRect ? targetEl.getBoundingClientRect() : { left: global.innerWidth / 2, top: 140, width: 0 };
+    el.style.left = Math.max(16, Math.min(global.innerWidth - 96, r.left + r.width / 2 - 28)) + 'px';
+    el.style.top = Math.max(24, r.top) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 980);
+  }
+
+  function burstConfetti() {
+    const colors = ['#0D9488', '#4F46E5', '#F59E0B', '#059669', '#E11D48', '#7C3AED'];
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.background = colors[i % colors.length];
+      p.style.left = (global.innerWidth / 2) + 'px';
+      p.style.top = (global.innerHeight * 0.36) + 'px';
+      document.body.appendChild(p);
+      const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+      const dist = 80 + Math.random() * 150;
+      const anim = p.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist + 75}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+      ], { duration: 750 + Math.random() * 280, easing: 'cubic-bezier(.22,1,.36,1)' });
+      anim.onfinish = () => p.remove();
+    }
+  }
+
+  function getXPInfo() {
+    const p = getAllProgress();
+    const bonus = rNum(XP_KEY);
+    const total = p.stars * 5 + p.words * 3 + p.streak.count * 10 + bonus;
+    const level = Math.floor(total / 150) + 1;
+    const titles = ['Starter', 'Listener', 'Word Builder', 'Word Traveler', 'Dialogue Pro', 'Quiz Ace', 'Grammar Hero', 'Prospect Master'];
+    const rank = titles[Math.min(titles.length - 1, level - 1)];
+    const goal = Math.max(250, Math.ceil((total + 1) / 250) * 250);
+    return { total, bonus, level, rank, goal, pct: Math.min(100, Math.round((total / goal) * 100)) };
+  }
+
+  function addBonusXP(amt, el) {
+    try { localStorage.setItem(XP_KEY, String(rNum(XP_KEY) + amt)); } catch (e) {}
+    if (global.StudioProgress && global.StudioProgress.touchStreak) global.StudioProgress.touchStreak();
+    chime('ok');
+    floatXP(`+${amt} XP`, el);
+    try { global.dispatchEvent(new CustomEvent('prospect:xp')); } catch (e) {}
+  }
+
+  function getDailyQuests() {
+    const tId = todayId();
+    try {
+      const saved = JSON.parse(localStorage.getItem(QUEST_KEY) || '{}');
+      if (saved.date === tId && Array.isArray(saved.items)) return saved.items;
+    } catch (e) {}
+    const items = [
+      { id: 'flip', en: 'Flip a preview flashcard', fa: 'یک فلش‌کارت پیش‌نمایش را برگردان', xp: 15, done: false },
+      { id: 'blitz', en: 'Win 1 Vocab Blitz question', fa: '۱ سوال آزمون سرعتی درست بزن', xp: 20, done: false },
+      { id: 'dlg', en: 'Listen to a dialogue clip', fa: 'یک خط مکالمه صوتی گوش کن', xp: 15, done: false }
+    ];
+    try { localStorage.setItem(QUEST_KEY, JSON.stringify({ date: tId, items })); } catch (e) {}
+    return items;
+  }
+
+  function completeQuest(qid, el) {
+    const items = getDailyQuests();
+    const q = items.find(x => x.id === qid);
+    if (!q || q.done) return false;
+    q.done = true;
+    try { localStorage.setItem(QUEST_KEY, JSON.stringify({ date: todayId(), items })); } catch (e) {}
+    addBonusXP(q.xp, el);
+    if (items.every(x => x.done)) burstConfetti();
+    try { global.dispatchEvent(new CustomEvent('prospect:quest')); } catch (e) {}
+    return true;
+  }
+
+  function owlSVG() {
+    return `<svg viewBox="0 0 96 96" aria-hidden="true">
+      <ellipse cx="48" cy="57" rx="28" ry="26" fill="var(--accent)" opacity="0.95"/>
+      <path d="M27 37 L21 19 L39 29 Z" fill="var(--accent)"/>
+      <path d="M69 37 L75 19 L57 29 Z" fill="var(--accent)"/>
+      <ellipse cx="48" cy="64" rx="17" ry="15" fill="#FFFFFF" opacity="0.94"/>
+      <path d="M21 53 Q12 65 25 72 Q26 61 28 55 Z" fill="var(--indigo)"/>
+      <path d="M75 53 Q84 65 71 72 Q70 61 68 55 Z" fill="var(--indigo)"/>
+      <circle cx="38" cy="46" r="9.5" fill="#FFFFFF"/>
+      <circle cx="58" cy="46" r="9.5" fill="#FFFFFF"/>
+      <circle cx="39.5" cy="46" r="4.5" fill="#0F172A"/>
+      <circle cx="59.5" cy="46" r="4.5" fill="#0F172A"/>
+      <circle cx="41" cy="44.2" r="1.7" fill="#FFFFFF"/>
+      <circle cx="61" cy="44.2" r="1.7" fill="#FFFFFF"/>
+      <path d="M44 52 L52 52 L48 59 Z" fill="#F59E0B"/>
+      <path d="M28 24 L48 15 L68 24 L48 33 Z" fill="#0F172A"/>
+      <line x1="68" y1="24" x2="73" y2="34" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="73" cy="35" r="2.6" fill="#F59E0B"/>
+    </svg>`;
+  }
+
+  // ---- Interactive 3D Flashcard + Multi-Voice Dialogue Preview Modal ----
+  function openLessonPreview(lessonId, launchUrl) {
+    const D = global.PROSPECT_DATA;
+    if (!D || !D.banks || !D.banks[lessonId]) {
+      global.location.href = launchUrl;
+      return;
+    }
+    const meta = D.lessons.find(l => l.id === lessonId) || { icon: '📘', title: D.banks[lessonId].title, fa: D.banks[lessonId].fa, g: D.banks[lessonId].g, n: D.banks[lessonId].n };
+    const bank = D.banks[lessonId];
+    const lp = getLessonProg(meta);
+    const words = (bank.vocab && bank.vocab.length ? bank.vocab : [{ w: meta.title, fa: meta.fa, ex: '', exFa: '' }]).slice(0, 8);
+    const conv = (bank.conv || []).slice(0, 6);
+    let fcIdx = 0;
+
+    let bd = document.getElementById('prospect-preview-modal');
+    if (!bd) {
+      bd = document.createElement('div');
+      bd.id = 'prospect-preview-modal';
+      bd.className = 'modal-backdrop';
+      bd.innerHTML = `
+        <div class="modal-box preview-box">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:11px;">
+              <div id="pv-ic" style="width:46px;height:46px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;"></div>
+              <div>
+                <div id="pv-meta" style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;"></div>
+                <h3 id="pv-title" style="margin:0;"></h3>
+                <div id="pv-fa" class="rtl" style="font-size:12.5px;color:var(--text-muted);font-weight:700;"></div>
+              </div>
+            </div>
+            <button type="button" id="pv-close" class="pill-btn icon-only" style="width:32px;min-height:32px;">✕</button>
+          </div>
+          <div class="pv-tabs">
+            <button type="button" class="pv-tab active" data-pvtab="card">🃏 Flashcards</button>
+            <button type="button" class="pv-tab" data-pvtab="dlg">🎙️ Multi-Voice Dialogue</button>
+          </div>
+          <div id="pv-pane-card">
+            <div class="flip-stage" id="pv-flip">
+              <div class="flip-inner" id="pv-flip-in">
+                <div class="flip-face">
+                  <div style="font-size:11px;font-weight:700;color:var(--text-soft);margin-bottom:4px;">Tap to flip • برای ترجمه بزنید</div>
+                  <div id="pv-w-en" style="font-size:23px;font-weight:900;"></div>
+                  <div id="pv-w-ex" style="font-size:12px;color:var(--text-muted);margin-top:4px;"></div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div id="pv-w-fa" class="rtl" style="font-size:23px;font-weight:900;color:var(--accent);"></div>
+                  <div id="pv-w-exfa" class="rtl" style="font-size:12px;color:var(--text-muted);margin-top:4px;font-weight:600;"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <button type="button" class="mini-btn" id="pv-prev">← Prev</button>
+              <button type="button" class="mini-btn gold" id="pv-hear">🔊 Listen</button>
+              <span id="pv-idx" style="font-size:12px;font-weight:800;color:var(--text-muted);"></span>
+              <button type="button" class="mini-btn" id="pv-next">Next →</button>
+            </div>
+          </div>
+          <div id="pv-pane-dlg" style="display:none;max-height:240px;overflow-y:auto;"></div>
+          <div class="pv-foot">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="pv-prog" style="font-size:12px;font-weight:800;color:var(--text-muted);"></span>
+              <button type="button" class="mini-btn" id="pv-qr">📱 QR</button>
+            </div>
+            <a id="pv-go" class="btn-3d" href="#">🚀 Open Full Lesson</a>
+          </div>
+        </div>`;
+      document.body.appendChild(bd);
+      bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+      bd.querySelector('#pv-close').addEventListener('click', () => bd.classList.remove('open'));
+    }
+
+    const renderFC = () => {
+      const w = words[fcIdx % words.length];
+      bd.querySelector('#pv-flip-in').classList.remove('flipped');
+      bd.querySelector('#pv-w-en').textContent = (w.emoji ? w.emoji + ' ' : '') + w.w;
+      bd.querySelector('#pv-w-ex').textContent = w.ex || '';
+      bd.querySelector('#pv-w-fa').textContent = w.fa || '';
+      bd.querySelector('#pv-w-exfa').textContent = w.exFa || '';
+      bd.querySelector('#pv-idx').textContent = `${(fcIdx % words.length) + 1}/${words.length}`;
+    };
+
+    bd.querySelector('#pv-ic').textContent = meta.icon;
+    bd.querySelector('#pv-meta').textContent = `Prospect ${meta.g} • Lesson ${meta.n}`;
+    bd.querySelector('#pv-title').textContent = meta.title;
+    bd.querySelector('#pv-fa').textContent = meta.fa;
+    bd.querySelector('#pv-prog').textContent = lp.stars > 0 ? `⭐ ${lp.stars}${lp.learned ? ' • ' + lp.learned + '/22' : ''}` : 'Ready to start!';
+    bd.querySelector('#pv-go').href = launchUrl;
+    bd.querySelector('#pv-go').textContent = t('🚀 Open Full Lesson', '🚀 ورود به درس کامل');
+    bd.querySelector('#pv-qr').onclick = () => openQrModal(launchUrl, `P${meta.g} L${meta.n}: ${meta.title}`, meta.fa);
+
+    // Reset tabs to Flashcards
+    bd.querySelectorAll('.pv-tab').forEach(tb => {
+      tb.classList.toggle('active', tb.dataset.pvtab === 'card');
+      tb.onclick = () => {
+        const k = tb.dataset.pvtab;
+        bd.querySelectorAll('.pv-tab').forEach(x => x.classList.toggle('active', x === tb));
+        bd.querySelector('#pv-pane-card').style.display = k === 'card' ? 'block' : 'none';
+        bd.querySelector('#pv-pane-dlg').style.display = k === 'dlg' ? 'block' : 'none';
+      };
+    });
+    bd.querySelector('#pv-pane-card').style.display = 'block';
+    bd.querySelector('#pv-pane-dlg').style.display = 'none';
+
+    bd.querySelector('#pv-flip').onclick = () => {
+      bd.querySelector('#pv-flip-in').classList.toggle('flipped');
+      if (!completeQuest('flip', bd.querySelector('#pv-flip'))) chime('tap');
+    };
+    bd.querySelector('#pv-hear').onclick = () => {
+      const w = words[fcIdx % words.length];
+      if (global.StudioAudio) global.StudioAudio.play(w.w);
+    };
+    bd.querySelector('#pv-prev').onclick = () => { fcIdx = (fcIdx + words.length - 1) % words.length; renderFC(); };
+    bd.querySelector('#pv-next').onclick = () => { fcIdx = (fcIdx + 1) % words.length; renderFC(); };
+
+    const dlgPane = bd.querySelector('#pv-pane-dlg');
+    if (conv.length) {
+      dlgPane.innerHTML = conv.map((c, i) => `
+        <div class="pv-dlg-item">
+          <span class="pv-sp ${i % 2 ? 'alt' : ''}">${c.s || 'S' + ((i % 2) + 1)}</span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:13px;font-weight:700;">${c.en}</div>
+            <div class="rtl" style="font-size:12px;color:var(--text-muted);">${c.fa || ''}</div>
+            <div style="font-size:11px;color:var(--text-soft);margin-top:2px;">🎙️ ${(c.v || 'AvaNeural').replace('en-US-', '')}</div>
+          </div>
+          <button type="button" class="mini-btn" data-say="${encodeURIComponent(c.en)}" style="flex-shrink:0;">🔊</button>
+        </div>`).join('');
+      dlgPane.querySelectorAll('[data-say]').forEach(btn => {
+        btn.onclick = () => {
+          if (global.StudioAudio) global.StudioAudio.play(decodeURIComponent(btn.dataset.say), { btn });
+          completeQuest('dlg', btn);
+        };
+      });
+    } else {
+      dlgPane.innerHTML = `<div style="padding:18px;text-align:center;font-size:13px;color:var(--text-muted);">Open the full lesson to explore the dialogue!</div>`;
+    }
+
+    renderFC();
+    bd.classList.add('open');
+    chime('tap');
+  }
+
   global.ProspectHub = {
     getLang, setLang, toggleLang, t,
     getTheme, setTheme, toggleTheme,
@@ -555,6 +835,9 @@
     exportProgress, importProgress,
     buildShareText, copyShareText, downloadReportCard,
     openShareModal, openQrModal,
-    showToast, renderRing
+    showToast, renderRing,
+    chime, floatXP, burstConfetti,
+    getXPInfo, addBonusXP, getDailyQuests, completeQuest,
+    owlSVG, openLessonPreview
   };
 })(window);

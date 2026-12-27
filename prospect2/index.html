@@ -13,7 +13,7 @@
   :root { --accent: #059669; --accent-soft: #ECFDF5; --accent-tint: #0596691a; }
   [data-theme="dark"] { --accent: #34D399; --accent-soft: #05966928; --accent-tint: #34D39924; }
   .brand-mark { background: linear-gradient(135deg,#059669,#0284C7); }
-  .hero { background: linear-gradient(135deg, #0596691f, rgba(79,70,229,0.08)); }
+  .hero { background: radial-gradient(circle at 86% 18%, #05966924, transparent 44%), radial-gradient(circle at 12% 88%, rgba(79,70,229,0.14), transparent 45%), var(--surface); }
   .ring-fg { stroke: var(--accent); }
 </style>
 </head>
@@ -27,10 +27,10 @@
     </div>
   </div>
   <div class="top-actions">
-    <button type="button" class="pill-btn spd" data-prospect-speed-btn id="spd-btn">🔊 1×</button>
+    <span class="pill-btn pill-stat-fire" id="top-streak" title="Daily Streak">🔥 0</span>
+    <span class="pill-btn pill-stat-xp" id="top-xp" title="Total XP">⚡ 0 XP</span>
+    <button type="button" class="pill-btn spd" data-prospect-speed-btn id="spd-btn" title="Audio speed">🔊 1×</button>
     <button type="button" class="pill-btn" data-lang-btn id="lang-btn">فا</button>
-    <a class="pill-btn" href="../dictation/">🎧 <span class="lbl">Dictation</span></a>
-    <a class="pill-btn" href="../print-exam/">🖨️ <span class="lbl">Exam</span></a>
     <a class="pill-btn" href="../">🏠 <span class="lbl">Hub</span></a>
     <button type="button" class="pill-btn icon-only" id="g-qr-btn" title="Grade QR">📱</button>
     <button type="button" class="pill-btn icon-only" data-theme-btn id="theme-btn">🌙</button>
@@ -44,58 +44,122 @@
     <a class="g-link " href="../prospect3/">Prospect 3 (G9)</a>
   </nav>
 
+  <!-- Story Hero: Study Owl + Resume + Daily Quests -->
   <section class="hero">
-    <div class="hero-content">
-      <div class="hero-kicker" id="t-kick">✨ 7/7 Lessons • Multi-Voice Audio</div>
-      <h1>Prospect 2 <span style="color:var(--accent);">Grade 8</span> <span class="rtl" style="font-size:0.72em;color:var(--text-muted);">(پایه هشتم)</span></h1>
-      <p id="t-desc">Interactive bilingual lessons, game arcades, multi-voice dialogues, dictation practice, and progress tracking for Grade 8.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
-        <a class="pill-btn primary" href="./lesson1/" id="t-start">Start Lesson 1 →</a>
-        <button type="button" class="pill-btn" id="copy-btn">🔗 Copy Link</button>
-        <button type="button" class="pill-btn" id="share-btn">📸 Report Card</button>
+    <div class="hero-v4">
+      <div class="hero-story">
+        <button type="button" class="owl-btn float-soft" id="owl-btn" title="Tap me!"></button>
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="owl-quote" id="owl-quote">"Ready for Grade 8, Explorer?"</span>
+            <span style="font-size:12px;font-weight:800;color:var(--text-muted);" id="lv-pill">Lv. 1 • Starter</span>
+          </div>
+          <h1 id="hero-h1">Prospect 2 <span style="color:var(--accent);">Grade 8</span> <span class="rtl" style="font-size:.7em;color:var(--text-muted);">(پایه هشتم)</span></h1>
+          <p id="hero-p" style="margin-bottom:12px;">Tap any circle on your journey to preview 3D flashcards &amp; multi-voice dialogues, or play the 30s Vocab Blitz.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <a class="btn-3d" id="hero-resume" href="./lesson1/">▶ Start Lesson 1</a>
+            <button type="button" class="pill-btn" id="hero-warmup" style="min-height:40px;padding:0 14px;">⚡ 30s Warm-Up</button>
+            <button type="button" class="pill-btn" id="share-btn" style="min-height:40px;padding:0 14px;">📸 Report Card</button>
+          </div>
+        </div>
       </div>
+
+      <aside class="quest-panel">
+        <div class="quest-head">
+          <span id="q-hdr">Today's Quests</span>
+          <span id="q-cnt" style="color:var(--accent);">0 / 3</span>
+        </div>
+        <div id="quest-list" style="display:grid;gap:6px;"></div>
+        <div class="wk-wrap">
+          <div class="wk-top"><span style="color:var(--text-muted);" id="wk-lbl">XP Goal</span><span id="wk-val">0 / 250 XP</span></div>
+          <div class="wk-bar"><div class="wk-fill" id="wk-fill"></div></div>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <section class="continue-card" id="cont-card">
-    <div class="cont-left">
-      <div class="cont-ic">▶️</div>
-      <div>
-        <div class="cont-kicker" id="t-cont-k">Continue Grade 8</div>
-        <div class="cont-title" id="cont-title">Lesson</div>
+  <!-- Main 2-Column Journey Layout -->
+  <section class="journey-layout">
+    <!-- Left: Winding Path OR Full Grid -->
+    <div class="journey-panel">
+      <div class="journey-top">
+        <div>
+          <h2 style="font-size:18px;font-weight:900;line-height:1.25;" id="map-title">Your Grade 8 Learning Path</h2>
+          <p style="font-size:12px;color:var(--text-muted);" id="map-sub">Tap any lesson to preview flashcards &amp; multi-voice dialogue before launching.</p>
+        </div>
+        <div class="view-toggle">
+          <button type="button" class="vt-btn active" id="vt-path">🗺️ Path</button>
+          <button type="button" class="vt-btn" id="vt-grid">▦ Grid</button>
+        </div>
+      </div>
+
+      <!-- Winding Path View -->
+      <div id="path-view">
+        <div class="path-shell" id="path-shell">
+          <svg class="path-svg-bg" id="path-svg"></svg>
+          <div class="path-nodes" id="path-nodes"></div>
+        </div>
+      </div>
+
+      <!-- Classic Grid View (All Lessons + Arcades + Reviews + Search) -->
+      <div id="grid-view" style="display:none;">
+        <div class="controls" style="margin-bottom:14px;">
+          <input id="search-box" class="search-inp" type="search" autocomplete="off" placeholder="Search Grade 8 lessons or فارسی...">
+          <span class="grade-meta" id="count-lbl"></span>
+        </div>
+        <div id="grid-content"></div>
       </div>
     </div>
-    <a class="cont-btn" id="cont-link" href="./lesson1/">Resume →</a>
+
+    <!-- Right Sidebar: Playable 30s Vocab Blitz + Stickers + Shortcuts -->
+    <aside class="j-side">
+      <div class="side-card" id="blitz-card">
+        <div class="side-head">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;" id="bz-kick">Playable Warm-Up</div>
+            <h3 style="font-size:15px;font-weight:900;" id="bz-title">30-Second Vocab Blitz</h3>
+          </div>
+          <span class="badge" id="bz-combo" style="background:var(--amber-soft);color:var(--amber);">Combo ×1</span>
+        </div>
+        <div class="blitz-prompt">
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);" id="bz-src">Grade 8</div>
+          <div class="blitz-word" id="bz-word">...</div>
+          <button type="button" class="mini-btn" id="bz-hear">
+            <span class="wave-row" id="bz-waves"><span class="wave-bar"></span><span class="wave-bar" style="animation-delay:.12s"></span><span class="wave-bar" style="animation-delay:.24s"></span></span>
+            <span id="bz-hear-lbl">Hear Word</span>
+          </button>
+        </div>
+        <div class="blitz-opts" id="bz-opts"></div>
+        <div id="bz-fb" style="text-align:center;font-size:12.5px;font-weight:800;min-height:18px;margin-top:8px;"></div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-head">
+          <h3 style="font-size:14.5px;font-weight:900;" id="st-title">Sticker Collection</h3>
+          <span style="font-size:12px;font-weight:800;color:var(--text-muted);" id="st-cnt">0/8</span>
+        </div>
+        <div class="sticker-grid" id="sticker-grid"></div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-head"><h3 style="font-size:14.5px;font-weight:900;" id="sc-title">Study Shortcuts</h3></div>
+        <div class="shortcut-grid">
+          <a class="sc-btn" href="../dictation/"><span>🎧</span><span id="sc-dict">Dictation</span></a>
+          <a class="sc-btn" href="../mistakes/"><span>🔁</span><span><span id="sc-mis">Mistakes</span> (<span id="mis-cnt">0</span>)</span></a>
+          <a class="sc-btn" href="../print-exam/"><span>🖨️</span><span id="sc-exam">20-Pt Exam</span></a>
+          <button type="button" class="sc-btn" id="copy-btn"><span>🔗</span><span id="sc-copy">Copy Link</span></button>
+        </div>
+      </div>
+
+      <div class="side-card" style="text-align:center;">
+        <div class="ring-wrap" style="margin:0 auto 8px;width:92px;height:92px;">
+          <svg viewBox="0 0 108 108" style="width:92px;height:92px;"><circle class="ring-bg" cx="54" cy="54" r="46"></circle><circle class="ring-fg" id="ring-fg" cx="54" cy="54" r="46"></circle></svg>
+          <div class="ring-center"><div class="ring-pct" id="ring-pct" style="font-size:17px;">0%</div><div class="ring-lbl" id="g-prog-lbl">0/7</div></div>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:var(--text-muted);" id="g-stats-line">⭐ 0 • 📖 0 words</div>
+      </div>
+    </aside>
   </section>
-
-  <section class="prog-dash">
-    <div class="prog-top-row">
-      <div class="prog-title" id="t-ph">📊 Grade 8 Progress</div>
-      <div class="prog-actions">
-        <a class="mini-btn" href="../mistakes/">🔁 Mistakes (<span id="mis-cnt">0</span>)</a>
-      </div>
-    </div>
-    <div class="prog-body">
-      <div class="ring-wrap">
-        <svg viewBox="0 0 108 108"><circle class="ring-bg" cx="54" cy="54" r="46"></circle><circle class="ring-fg" id="ring-fg" cx="54" cy="54" r="46"></circle></svg>
-        <div class="ring-center"><div class="ring-pct" id="ring-pct">0%</div><div class="ring-lbl">Started</div></div>
-      </div>
-      <div class="prog-metrics">
-        <div class="pm-box"><div class="pm-val" id="pm-stars" style="color:var(--amber);">⭐ 0</div><div class="pm-lbl">Grade Stars</div></div>
-        <div class="pm-box"><div class="pm-val" id="pm-started" style="color:var(--accent);">0 / 7</div><div class="pm-lbl">Lessons</div></div>
-        <div class="pm-box"><div class="pm-val" id="pm-words" style="color:var(--indigo);">0</div><div class="pm-lbl">Words Learned</div></div>
-        <div class="pm-box"><div class="pm-val" id="pm-arcade" style="color:var(--rose);">🎮 0</div><div class="pm-lbl">Arcade Stars</div></div>
-      </div>
-    </div>
-    <div class="badges-strip" id="badges-strip"></div>
-  </section>
-
-  <div class="controls">
-    <input id="search-box" class="search-inp" type="search" autocomplete="off" placeholder="Search Grade 8 lessons or فارسی...">
-    <span class="grade-meta" id="count-lbl"></span>
-  </div>
-
-  <div id="content"></div>
 </main>
 
 <footer class="footer">
@@ -112,52 +176,170 @@
   const GID = 2, D = window.PROSPECT_DATA, H = window.ProspectHub, A = window.StudioAudio;
   const rel = u => u.replace('./prospect' + GID + '/', './');
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  const SECTIONS = [
-    { en: '📖 Lessons (Complete!)', fa: 'همه درس‌های پایه هشتم', items: D.lessons.filter(l => l.g === GID).map(l => ({ ...l, kind: 'lesson', badge: 'Lesson ' + l.n, localUrl: rel(l.url) })) },
-    { en: '🎮 Game Arcades & Reviews', fa: 'بازی‌ها و مرورها', items: [
-      ...D.arcades.filter(a => a.g === GID).map(a => ({ ...a, kind: 'game', localUrl: rel(a.url) })),
-      ...D.reviews.filter(r => r.g === GID).map(r => ({ ...r, localUrl: rel(r.url) }))
-    ]}
+  const lessons = D.lessons.filter(l => l.g === GID).map(l => ({ ...l, kind: 'lesson', badge: 'Lesson ' + l.n, localUrl: rel(l.url) }));
+  const arcades = D.arcades.filter(a => a.g === GID).map(a => ({ ...a, kind: 'game', localUrl: rel(a.url) }));
+  const reviews = D.reviews.filter(r => r.g === GID).map(r => ({ ...r, localUrl: rel(r.url) }));
+
+  // Build grade vocab pool for 30s Vocab Blitz
+  const vocabPool = [];
+  for (const l of lessons) {
+    const b = D.banks[l.id];
+    if (b && b.vocab) for (const v of b.vocab) if (v.w && v.fa && !v.w.includes('/')) vocabPool.push({ ...v, src: 'L' + l.n + ': ' + l.title, g: GID });
+  }
+  let qList = shuffle(vocabPool), qi = 0, combo = 1, qLocked = false;
+  const OWL_QUOTES = [
+    '"Ready for Grade 8, Explorer?"',
+    '"Try 0.75× speed if a sentence is fast!"',
+    '"Flip a flashcard to earn +15 bonus XP!"',
+    '"Win 1 Vocab Blitz to keep your streak!"'
   ];
+  let qIdxQuote = 0;
 
   function applyLang() {
     const fa = H.getLang() === 'fa';
-    document.getElementById('t-kick').textContent = fa ? '✨ همه درس‌ها کامل • صدای چندگوینده' : '✨ 7/7 Lessons • Multi-Voice Audio';
-    document.getElementById('t-desc').textContent = fa ? 'درس‌های دوزبانه و آفلاین، بازی‌ها، مکالمات چندگوینده، دیکته و کارنامه پیشرفت برای پایه هشتم.' : 'Interactive bilingual lessons, game arcades, multi-voice dialogues, dictation practice, and progress tracking for Grade 8.';
-    document.getElementById('t-start').textContent = fa ? 'شروع درس ۱ ←' : 'Start Lesson 1 →';
-    document.getElementById('t-ph').textContent = fa ? '📊 پیشرفت پایه هشتم' : '📊 Grade 8 Progress';
+    document.getElementById('hero-h1').innerHTML = fa ? 'پراسپکت 2 <span style="color:var(--accent);">پایه هشتم</span>' : 'Prospect 2 <span style="color:var(--accent);">Grade 8</span> <span class="rtl" style="font-size:.7em;color:var(--text-muted);">(پایه هشتم)</span>';
+    document.getElementById('hero-p').textContent = fa ? 'روی هر دایره در مسیر بزنید تا فلش‌کارت سه‌بعدی و مکالمه چندگوینده را ببینید، یا چالش سرعتی بازی کنید.' : 'Tap any circle on your journey to preview 3D flashcards & multi-voice dialogues, or play the 30s Vocab Blitz.';
+    document.getElementById('q-hdr').textContent = fa ? 'مأموریت‌های امروز' : "Today's Quests";
+    document.getElementById('wk-lbl').textContent = fa ? 'هدف XP' : 'XP Goal';
+    document.getElementById('map-title').textContent = fa ? 'مسیر یادگیری پایه هشتم' : 'Your Grade 8 Learning Path';
+    document.getElementById('map-sub').textContent = fa ? 'برای پیش‌نمایش فلش‌کارت و صدا روی هر درس بزنید.' : 'Tap any lesson to preview flashcards & multi-voice dialogue before launching.';
+    document.getElementById('vt-path').textContent = fa ? '🗺️ مسیر' : '🗺️ Path';
+    document.getElementById('vt-grid').textContent = fa ? '▦ شبکه' : '▦ Grid';
+    document.getElementById('bz-kick').textContent = fa ? 'چالش سرعتی زنده' : 'Playable Warm-Up';
+    document.getElementById('bz-title').textContent = fa ? 'آزمون ۳۰ ثانیه‌ای لغات' : '30-Second Vocab Blitz';
+    document.getElementById('bz-hear-lbl').textContent = fa ? 'پخش صدا' : 'Hear Word';
+    document.getElementById('st-title').textContent = fa ? 'کلکسیون استیکرها' : 'Sticker Collection';
+    document.getElementById('sc-title').textContent = fa ? 'میانبرهای مطالعه' : 'Study Shortcuts';
+    document.getElementById('sc-dict').textContent = fa ? 'دیکته' : 'Dictation';
+    document.getElementById('sc-mis').textContent = fa ? 'اشتباهات' : 'Mistakes';
+    document.getElementById('sc-exam').textContent = fa ? 'آزمون ۲۰' : '20-Pt Exam';
+    document.getElementById('sc-copy').textContent = fa ? 'کپی لینک' : 'Copy Link';
     document.getElementById('search-box').placeholder = fa ? 'جستجو در درس‌های پایه هشتم...' : 'Search Grade 8 lessons or فارسی...';
   }
 
-  function render() {
+  function updateHUD() {
     const p = H.getAllProgress(GID);
+    const xp = H.getXPInfo();
     const pct = Math.round((p.started / p.totalLessons) * 100);
+    document.getElementById('top-streak').textContent = '🔥 ' + p.streak.count;
+    document.getElementById('top-xp').textContent = '⚡ ' + xp.total + ' XP';
+    document.getElementById('lv-pill').textContent = 'Lv. ' + xp.level + ' • ' + xp.rank;
+    document.getElementById('wk-val').textContent = xp.total + ' / ' + xp.goal + ' XP';
+    document.getElementById('wk-fill').style.width = xp.pct + '%';
     H.renderRing(document.getElementById('ring-fg'), pct);
     document.getElementById('ring-pct').textContent = pct + '%';
-    document.getElementById('pm-stars').textContent = '⭐ ' + p.stars;
-    document.getElementById('pm-started').textContent = p.started + ' / ' + p.totalLessons;
-    document.getElementById('pm-words').textContent = String(p.words);
-    document.getElementById('pm-arcade').textContent = '🎮 ' + p.arcadeStars;
+    document.getElementById('g-prog-lbl').textContent = p.started + '/' + p.totalLessons;
+    document.getElementById('g-stats-line').textContent = '⭐ ' + p.stars + ' • 📖 ' + p.words + ' words';
     document.getElementById('mis-cnt').textContent = String(p.mistakesCount);
+
     const fa = H.getLang() === 'fa';
-    document.getElementById('badges-strip').innerHTML = p.badges.map(b => '<span class="ach-badge ' + (b.ok ? 'unlocked' : '') + '">' + b.icon + ' ' + (fa ? b.fa : b.en) + '</span>').join('');
+    const qs = H.getDailyQuests();
+    document.getElementById('q-cnt').textContent = qs.filter(x => x.done).length + ' / ' + qs.length;
+    document.getElementById('quest-list').innerHTML = qs.map(q =>
+      '<button type="button" class="q-item ' + (q.done ? 'done' : '') + '" data-qhint="' + q.id + '"><span>' + (q.done ? '✅' : '⬜') + ' <span class="q-txt ' + (fa ? 'rtl' : '') + '">' + (fa ? q.fa : q.en) + '</span></span><span style="flex-shrink:0;">+' + q.xp + '</span></button>'
+    ).join('');
 
+    const earned = p.badges.filter(b => b.ok).length;
+    document.getElementById('st-cnt').textContent = earned + '/' + p.badges.length;
+    document.getElementById('sticker-grid').innerHTML = p.badges.map(b =>
+      '<div class="sticker-tile ' + (b.ok ? 'unlocked' : '') + '"><div class="sticker-ic">' + b.icon + '</div><div class="sticker-lbl">' + (fa ? b.fa : b.en) + '</div></div>'
+    ).join('');
+
+    // Resume CTA: last visited in this grade or first unstarted lesson
     const last = H.getLastApp();
-    const cc = document.getElementById('cont-card');
+    const nextUnstarted = lessons.find(l => !H.getLessonProg(l).started) || lessons[0];
+    const rBtn = document.getElementById('hero-resume');
     if (last && Number(last.grade) === GID) {
-      cc.classList.add('show');
-      document.getElementById('cont-title').textContent = last.title;
-      document.getElementById('cont-link').href = rel(last.url);
-    } else cc.classList.remove('show');
+      rBtn.href = rel(last.url);
+      rBtn.textContent = (fa ? '▶ ادامه: ' : '▶ Resume: ') + (last.label || 'Lesson');
+    } else {
+      rBtn.href = nextUnstarted.localUrl;
+      rBtn.textContent = (fa ? '▶ شروع درس ' : '▶ Start Lesson ') + nextUnstarted.n;
+    }
+  }
 
+  function drawPathConnector() {
+    const shell = document.getElementById('path-shell');
+    const svg = document.getElementById('path-svg');
+    const orbs = shell.querySelectorAll('.j-orb-wrap');
+    if (!orbs.length || shell.offsetWidth === 0) return;
+    const sr = shell.getBoundingClientRect();
+    const pts = Array.from(orbs).map(el => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2, done: el.dataset.done === '1' };
+    });
+    svg.setAttribute('viewBox', '0 0 ' + sr.width + ' ' + sr.height);
+    let dAll = 'M ' + pts[0].x + ' ' + pts[0].y;
+    let dDone = '';
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
+      const seg = ' C ' + a.x + ' ' + my + ', ' + b.x + ' ' + my + ', ' + b.x + ' ' + b.y;
+      dAll += seg;
+      if (a.done) {
+        if (!dDone) dDone = 'M ' + a.x + ' ' + a.y;
+        dDone += seg;
+      }
+    }
+    svg.innerHTML =
+      '<path d="' + dAll + '" fill="none" stroke="var(--border)" stroke-width="10" stroke-linecap="round"/>' +
+      (dDone ? '<path d="' + dDone + '" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="9 9"/>' : '');
+  }
+
+  function renderPath() {
+    let foundCurrent = false;
+    const items = [
+      ...lessons.map(l => ({ ...l, isChest: false })),
+      { id: 'arcade_chest', isChest: true, icon: '🎮', title: 'Game Arcades (' + arcades.length + ')', fa: 'گنجینه بازی‌های تعاملی', localUrl: arcades[0].localUrl },
+      { id: 'review_chest', isChest: true, icon: '📘', title: 'Grammar & Reviews (' + reviews.length + ')', fa: 'مرور گرامر و تمرین‌ها', localUrl: reviews[0].localUrl }
+    ];
+    document.getElementById('path-nodes').innerHTML = items.map((it, i) => {
+      const align = it.isChest ? 'center' : (i % 2 === 0 ? 'left' : 'right');
+      const rev = align === 'right';
+      let st = 'ready', stars = 0, meta = '';
+      if (it.isChest) {
+        st = 'chest'; meta = '⚡ Bonus XP';
+      } else {
+        const lp = H.getLessonProg(it);
+        const done = lp.learned >= 12 || lp.best >= 60 || lp.stars >= 20;
+        if (done) { st = 'done'; stars = lp.learned >= 20 || lp.best >= 85 ? 3 : 2; }
+        else if (!foundCurrent) { st = 'current'; foundCurrent = true; stars = lp.started ? 1 : 0; }
+        else if (lp.started) { stars = 1; }
+        meta = ('★'.repeat(stars) + '☆'.repeat(3 - stars)) + (st === 'current' ? ' • UP NEXT' : (lp.stars ? ' • ⭐' + lp.stars : ''));
+      }
+      const dashOffset = st === 'done' ? 0 : st === 'current' ? 68 : st === 'chest' ? 110 : 195;
+      const ringCol = st === 'done' ? 'var(--p2)' : st === 'current' ? 'var(--accent)' : st === 'chest' ? '#F59E0B' : 'var(--border)';
+      return '<div class="p-row ' + align + '">' +
+        '<button type="button" class="j-node ' + st + (rev ? ' rev' : '') + '" ' + (it.isChest ? 'data-go="' + esc(it.localUrl) + '"' : 'data-pv="' + it.id + '" data-url="' + esc(it.localUrl) + '"') + '>' +
+          '<div class="j-orb-wrap" data-done="' + (st === 'done' ? '1' : '0') + '">' +
+            (st === 'current' ? '<span class="pulse-ring" style="position:absolute;inset:0;border-radius:50%;border:4px solid var(--accent);"></span>' : '') +
+            '<svg class="j-orb-ring" viewBox="0 0 70 70"><circle cx="35" cy="35" r="31" fill="none" stroke="var(--border)" stroke-width="4.5"/><circle cx="35" cy="35" r="31" fill="none" stroke="' + ringCol + '" stroke-width="4.5" stroke-dasharray="195" stroke-dashoffset="' + dashOffset + '" stroke-linecap="round"/></svg>' +
+            '<div class="j-orb">' + it.icon + '</div>' +
+          '</div>' +
+          '<div class="j-card">' +
+            '<div class="j-card-title">' + (it.isChest ? esc(it.title) : 'L' + it.n + ': ' + esc(it.title)) + '</div>' +
+            '<div class="j-card-fa rtl">' + esc(it.fa) + '</div>' +
+            '<div class="j-card-meta" style="color:' + (st === 'done' ? 'var(--p2)' : st === 'current' ? 'var(--accent)' : 'var(--amber)') + ';">' + meta + '</div>' +
+          '</div>' +
+        '</button></div>';
+    }).join('');
+    requestAnimationFrame(drawPathConnector);
+  }
+
+  function renderGrid() {
     const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
+    const fa = H.getLang() === 'fa';
+    const secs = [
+      { en: '📖 Lessons', fa: 'درس‌ها', list: lessons },
+      { en: '🎮 Game Arcades & Reviews', fa: 'بازی‌ها و مرورها', list: [...arcades, ...reviews] }
+    ];
     let total = 0;
-    const html = SECTIONS.map(sec => {
-      const items = sec.items.filter(a => !q || (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.badge).toLowerCase().includes(q));
+    const html = secs.map(sec => {
+      const items = sec.list.filter(a => !q || (a.title + ' ' + a.fa + ' ' + a.desc + ' ' + a.badge).toLowerCase().includes(q));
       total += items.length;
       if (!items.length) return '';
-      return '<section class="grade-block"><div class="grade-head" style="--gc:var(--accent);--gc-soft:var(--accent-soft);"><h2 class="grade-title">' + (fa ? sec.fa : sec.en) + '</h2><span class="grade-meta">' + items.length + '</span></div><div class="cards-grid">' +
+      return '<div style="margin-bottom:18px;"><h3 style="font-size:15px;font-weight:900;margin-bottom:10px;">' + (fa ? sec.fa : sec.en) + ' (' + items.length + ')</h3><div class="cards-grid">' +
         items.map(a => {
           const kindCls = a.kind === 'review' ? 'badge-review' : a.kind === 'game' ? 'badge-game' : 'badge-lesson';
           let pills = [];
@@ -165,25 +347,99 @@
             const lp = H.getLessonProg(a);
             if (lp.stars > 0) pills.push('<span class="badge badge-prog">⭐ ' + lp.stars + '</span>');
             if (lp.learned > 0) pills.push('<span class="badge badge-prog">✓ ' + lp.learned + (a.lsMode === 'std' ? '/22' : '') + '</span>');
-            if (lp.best > 0) pills.push('<span class="badge badge-prog">Best ' + lp.best + '%</span>');
           } else if (a.badge === 'Arcade') {
             const ap = H.getArcadeProg(a);
             if (ap.stars > 0) pills.push('<span class="badge badge-prog">⭐ ' + ap.stars + '</span>');
-            if (ap.bestB > 0) pills.push('<span class="badge badge-prog">⚡ ' + ap.bestB + '</span>');
-          } else {
-            const rp = H.getReviewProg(a);
-            if (rp.stars > 0) pills.push('<span class="badge badge-prog">⭐ ' + rp.stars + '</span>');
           }
-          return '<article class="app-card" style="--card-accent:var(--accent);--card-soft:var(--accent-soft);"><div><div class="card-top"><div class="card-icon">' + a.icon + '</div><div class="badges"><span class="badge ' + kindCls + '">' + esc(a.badge) + '</span></div></div><div style="margin-top:12px;"><h3 class="card-title">' + esc(a.title) + '</h3><div class="card-fa rtl">' + esc(a.fa) + '</div><p class="card-desc">' + esc(a.desc) + '</p>' + (pills.length ? '<div class="card-prog-row">' + pills.join('') + '</div>' : '') + '</div></div><div class="card-actions"><a class="open-btn" href="' + a.localUrl + '">' + H.t('Open App →', 'ورود ←') + '</a><button type="button" class="qr-chip" data-qr-url="' + esc(a.localUrl) + '" data-qr-title="P' + GID + ' • ' + esc(a.title) + '" data-qr-fa="' + esc(a.fa) + '">📱 QR</button></div></article>';
-        }).join('') + '</div></section>';
-    }).filter(Boolean);
+          return '<article class="app-card" style="--card-accent:var(--accent);--card-soft:var(--accent-soft);"><div><div class="card-top"><div class="card-icon">' + a.icon + '</div><div class="badges"><span class="badge ' + kindCls + '">' + esc(a.badge) + '</span></div></div><div style="margin-top:10px;"><h3 class="card-title">' + esc(a.title) + '</h3><div class="card-fa rtl">' + esc(a.fa) + '</div><p class="card-desc">' + esc(a.desc) + '</p>' + (pills.length ? '<div class="card-prog-row">' + pills.join('') + '</div>' : '') + '</div></div><div class="card-actions"><a class="open-btn" href="' + a.localUrl + '">' + H.t('Open →', 'ورود ←') + '</a><div class="card-right-btns">' + (a.kind === 'lesson' ? '<button type="button" class="qr-chip" data-pv="' + a.id + '" data-url="' + esc(a.localUrl) + '">🃏</button>' : '') + '<button type="button" class="qr-chip" data-qr-url="' + esc(a.localUrl) + '" data-qr-title="P' + GID + ' • ' + esc(a.title) + '" data-qr-fa="' + esc(a.fa) + '">📱</button></div></div></article>';
+        }).join('') + '</div></div>';
+    }).join('');
     document.getElementById('count-lbl').textContent = total + ' apps';
-    document.getElementById('content').innerHTML = html.length ? html.join('') : '<div class="empty">No matching apps.</div>';
+    document.getElementById('grid-content').innerHTML = html || '<div class="empty">No matching apps.</div>';
   }
 
-  document.getElementById('content').addEventListener('click', e => {
-    const qbtn = e.target.closest('[data-qr-url]');
-    if (qbtn) H.openQrModal(qbtn.getAttribute('data-qr-url'), qbtn.getAttribute('data-qr-title'), qbtn.getAttribute('data-qr-fa'));
+  function renderBlitz() {
+    if (!qList.length) return;
+    if (qi >= qList.length) { qList = shuffle(vocabPool); qi = 0; }
+    const item = qList[qi];
+    qLocked = false;
+    const dist = shuffle(vocabPool.filter(x => x.fa !== item.fa)).slice(0, 3).map(x => x.fa);
+    const opts = shuffle([item.fa, ...dist]);
+    document.getElementById('bz-src').textContent = item.src;
+    document.getElementById('bz-word').textContent = item.w;
+    document.getElementById('bz-combo').textContent = 'Combo ×' + combo;
+    document.getElementById('bz-fb').textContent = '';
+    document.getElementById('bz-opts').innerHTML = opts.map(o => '<button type="button" class="blitz-opt rtl" data-ans="' + encodeURIComponent(o) + '">' + esc(o) + '</button>').join('');
+  }
+
+  // Events
+  document.getElementById('owl-btn').innerHTML = H.owlSVG();
+  document.getElementById('owl-btn').addEventListener('click', function () {
+    qIdxQuote = (qIdxQuote + 1) % OWL_QUOTES.length;
+    document.getElementById('owl-quote').textContent = OWL_QUOTES[qIdxQuote];
+    H.addBonusXP(2, this);
+  });
+  document.getElementById('hero-warmup').addEventListener('click', () => document.getElementById('blitz-card').scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  document.getElementById('vt-path').addEventListener('click', () => {
+    document.getElementById('path-view').style.display = 'block';
+    document.getElementById('grid-view').style.display = 'none';
+    document.getElementById('vt-path').classList.add('active');
+    document.getElementById('vt-grid').classList.remove('active');
+    requestAnimationFrame(drawPathConnector);
+  });
+  document.getElementById('vt-grid').addEventListener('click', () => {
+    document.getElementById('path-view').style.display = 'none';
+    document.getElementById('grid-view').style.display = 'block';
+    document.getElementById('vt-grid').classList.add('active');
+    document.getElementById('vt-path').classList.remove('active');
+    renderGrid();
+  });
+  document.getElementById('path-nodes').addEventListener('click', e => {
+    const pv = e.target.closest('[data-pv]');
+    if (pv) { H.openLessonPreview(pv.dataset.pv, pv.dataset.url); return; }
+    const go = e.target.closest('[data-go]');
+    if (go) { location.href = go.dataset.go; }
+  });
+  document.getElementById('grid-content').addEventListener('click', e => {
+    const pv = e.target.closest('[data-pv]');
+    if (pv) { H.openLessonPreview(pv.dataset.pv, pv.dataset.url); return; }
+    const qr = e.target.closest('[data-qr-url]');
+    if (qr) H.openQrModal(qr.dataset.qrUrl, qr.dataset.qrTitle, qr.dataset.qrFa);
+  });
+  document.getElementById('quest-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-qhint]'); if (!b) return;
+    const h = b.dataset.qhint;
+    if (h === 'blitz') document.getElementById('blitz-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    else H.openLessonPreview(lessons[0].id, lessons[0].localUrl);
+  });
+  document.getElementById('bz-hear').addEventListener('click', () => {
+    if (!qList[qi] || !A) return;
+    const wr = document.getElementById('bz-waves'); wr.classList.add('playing');
+    A.play(qList[qi].w, { onEnd: () => wr.classList.remove('playing') });
+    setTimeout(() => wr.classList.remove('playing'), 1600);
+  });
+  document.getElementById('bz-opts').addEventListener('click', e => {
+    const btn = e.target.closest('.blitz-opt'); if (!btn || qLocked) return;
+    qLocked = true;
+    const item = qList[qi];
+    const ok = decodeURIComponent(btn.dataset.ans) === item.fa;
+    if (ok) {
+      btn.classList.add('ok');
+      const gain = 5 * combo;
+      combo = Math.min(3, combo + 1);
+      document.getElementById('bz-fb').style.color = 'var(--p2)';
+      document.getElementById('bz-fb').textContent = '🎉 +' + gain + ' XP!';
+      H.addBonusXP(gain, btn);
+      H.completeQuest('blitz', btn);
+    } else {
+      combo = 1;
+      btn.classList.add('bad', 'shake-x');
+      H.chime('bad');
+      H.addMistake({ en: item.w, fa: item.fa, g: GID, src: 'P' + GID + ' Warm-Up' });
+      document.getElementById('bz-fb').style.color = 'var(--rose)';
+      document.getElementById('bz-fb').textContent = item.fa;
+    }
+    setTimeout(() => { qi++; renderBlitz(); updateHUD(); }, 900);
   });
   document.getElementById('g-qr-btn').addEventListener('click', () => H.openQrModal('./', 'Prospect 2 — Grade 8', 'پایه هشتم'));
   document.getElementById('share-btn').addEventListener('click', () => H.openShareModal(GID));
@@ -191,15 +447,20 @@
     if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(() => {});
     H.showToast(H.t('🔗 Grade link copied!', '🔗 لینک پایه کپی شد!'));
   });
-  document.getElementById('search-box').addEventListener('input', render);
+  document.getElementById('search-box').addEventListener('input', renderGrid);
   document.getElementById('spd-btn').addEventListener('click', () => A && A.cycleSpeed());
-  document.getElementById('lang-btn').addEventListener('click', () => { H.toggleLang(); applyLang(); render(); });
+  document.getElementById('lang-btn').addEventListener('click', () => { H.toggleLang(); applyLang(); updateHUD(); renderPath(); renderGrid(); });
   document.getElementById('theme-btn').addEventListener('click', () => H.toggleTheme());
+
+  window.addEventListener('resize', () => { if (document.getElementById('path-view').style.display !== 'none') drawPathConnector(); });
+  window.addEventListener('prospect:xp', updateHUD);
+  window.addEventListener('prospect:quest', updateHUD);
+  window.addEventListener('focus', () => { updateHUD(); renderPath(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+
   H.setTheme(H.getTheme()); H.setLang(H.getLang()); applyLang();
   if (A) document.getElementById('spd-btn').textContent = '🔊 ' + A.fmtSpeed(A.getSpeed());
-  window.addEventListener('focus', render);
-  render();
+  updateHUD(); renderPath(); renderGrid(); renderBlitz();
 })();
 </script>
 </body>
